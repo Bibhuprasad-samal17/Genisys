@@ -1269,7 +1269,7 @@ function onPopState() {
 /*  Preloader + scene initialisation                                   */
 /* ------------------------------------------------------------------ */
 
-const PRELOADER_MIN_MS = 1900;
+const PRELOADER_MIN_MS = 2600;
 const PRELOADER_MAX_MS = 5800;
 const preloaderStart = performance.now();
 let preloaderFinished = false;
