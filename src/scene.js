@@ -431,6 +431,7 @@ export class InfiniteCanvas {
       mouse: { x: 0, y: 0 },
       lastMouse: { x: 0, y: 0 },
       scrollAccum: 0,
+      lastScrollProgress: 0,
       isDragging: false,
       lastTouches: [],
       lastTouchDist: 0,
@@ -887,6 +888,17 @@ export class InfiniteCanvas {
     this.planes = [];
     for (const entry of this.chunks.values()) {
       for (const p of entry.planes) this.planes.push(p);
+    }
+  }
+
+  setScrollProgress(progress) {
+    const p = clamp(progress, 0, 1);
+    const e = this.controls;
+    const delta = p - (e.lastScrollProgress || 0);
+    e.lastScrollProgress = p;
+    if (!this.interactive && Math.abs(delta) > 0.0001) {
+      // Negative z moves forward into the infinite artwork tunnel
+      e.scrollAccum -= delta * 28;
     }
   }
 

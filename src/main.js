@@ -187,7 +187,8 @@ function heroHTML() {
       `<span class="cc-sparkle absolute rounded-full" style="top:${s.top};left:${s.left};width:${s.size}px;height:${s.size}px;background-color:rgb(${s.rgb});box-shadow:0 0 ${s.glow}px rgb(${s.rgb});--delay:${s.delay};--dur:${s.dur}"></span>`
   ).join('');
 
-  return `<section class="relative w-full h-[100svh] overflow-hidden bg-transparent z-10">
+  return `<div id="cc-hero-scroll" class="relative w-full h-[320svh] bg-transparent">
+  <section class="sticky top-0 w-full h-[100svh] overflow-hidden bg-transparent z-10">
   <section id="cc-hero-inner" class="cc-hero-inner absolute inset-0 w-full h-full flex flex-col items-center justify-center overflow-hidden pointer-events-none z-20 opacity-100 scale-100">
     <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-5xl px-6 pointer-events-none">
       <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[190%] w-[150%] -translate-x-1/2 -translate-y-1/2" style="background:radial-gradient(closest-side at 50% 48%, rgba(11,19,43,0.92) 0%, rgba(11,19,43,0.86) 30%, rgba(11,19,43,0.6) 55%, rgba(11,19,43,0.24) 76%, rgba(11,19,43,0) 100%)"></div>
@@ -199,37 +200,21 @@ function heroHTML() {
         <p class="mt-3 font-mono text-[min(2.6vw,0.65rem)] sm:text-xs tracking-[0.15em] sm:tracking-[0.35em] whitespace-nowrap text-gray-400 uppercase select-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">16 Years of Code <span class="text-gray-600 mx-1">—</span> Infinite Possibilities</p>
         <h1 class="h-title font-artistic font-extrabold tracking-[0.02em] text-white select-none mt-2 leading-[0.95] uppercase whitespace-nowrap text-[clamp(1.25rem,5.6vw,4rem)] [text-shadow:0_2px_6px_rgba(0,0,0,0.65),0_10px_60px_rgba(0,0,0,0.85)]"><span class="text-[#5BC0BE]">&lt;</span>Genisys<span class="text-[#3A506B]">&gt;</span></h1>
       </div>
-      <p class="cc-hero-enter cc-hero-enter--desc h-desc font-mono text-sm sm:text-base text-gray-300 max-w-lg mb-10 leading-relaxed select-none pointer-events-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">Where developers <span class="text-blue-300">connect</span>, learn, and <span class="text-white font-semibold">build</span> the future - together.</p>
-      <div class="cc-hero-enter cc-hero-enter--ctas flex flex-row justify-center gap-4 pointer-events-auto">
-        <div tabindex="0" style="opacity: 1; transform: none;">
-          <a class="group relative inline-flex items-center gap-2 px-5 py-2.5 font-mono font-bold text-sm rounded-xl border border-[#5BC0BE]/50 bg-[#5BC0BE] hover:bg-[#49aba9] text-[#0B132B] transition-colors duration-200 overflow-hidden" href="/events">
-            <span class="relative z-10 flex items-center gap-1.5 text-[#0B132B]">
-              <span class="text-[#0B132B]/70 font-normal">cd</span>
-              ${typedHTML('./events', { className: 'text-[#0B132B] font-bold', twOn: 'load', speed: 55 })}
-              <span class="transition-transform duration-200 group-hover:translate-x-0.5 text-[#0B132B]/80">→</span>
-            </span>
-          </a>
-        </div>
-        <div tabindex="0" style="opacity: 1; transform: none;">
-          <a class="group relative inline-flex items-center gap-2 px-5 py-2.5 font-mono text-sm rounded-xl border border-[#3A506B]/60 bg-[#1C2541]/90 text-white hover:bg-[#3A506B]/60 hover:border-[#5BC0BE]/70 transition-colors duration-200 overflow-hidden" href="/about">
-            <span class="relative z-10 flex items-center gap-1.5">
-              <span class="text-blue-400/50 group-hover:text-blue-300/70 font-normal transition-colors duration-200">cd</span>
-              ${typedHTML('./about', {
-                className: 'text-white/70 group-hover:text-white transition-colors duration-200',
-                twOn: 'load',
-                speed: 55,
-                delay: 120,
-              })}
-            </span>
-          </a>
-        </div>
-      </div>
+      <p class="cc-hero-enter cc-hero-enter--desc h-desc font-mono text-sm sm:text-base text-gray-300 max-w-lg leading-relaxed select-none pointer-events-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">Where developers <span class="text-blue-300">connect</span>, learn, and <span class="text-white font-semibold">build</span> the future - together.</p>
     </div>
   </section>
-  <div class="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3">
-    <button type="button" id="cc-explore-btn" aria-label="Explore canvas" class="cc-explore-btn hidden md:inline-flex h-11 items-center gap-2 rounded-full border border-white/15 bg-black/55 px-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-white shadow-2xl shadow-black/40 backdrop-blur-md transition hover:border-blue-300/60 hover:bg-blue-500/15">${ICONS.maximize}Explore</button>
+  <div id="cc-hero-controls" class="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2.5">
+    <div id="cc-hero-progress" class="flex items-center gap-2.5 rounded-full border border-[#3A506B]/60 bg-[#0B132B]/75 px-3.5 py-1.5 backdrop-blur-md pointer-events-none">
+      <span id="cc-hero-scroll-hint" class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5BC0BE] whitespace-nowrap">Scroll to explore</span>
+      <span class="h-1 w-16 overflow-hidden rounded-full bg-[#3A506B]/50">
+        <span id="cc-hero-progress-fill" class="block h-full w-0 rounded-full bg-[#5BC0BE] transition-[width] duration-75 ease-out"></span>
+      </span>
+    </div>
+    <button type="button" id="cc-explore-btn" aria-label="Explore canvas" class="cc-explore-btn hidden md:inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-black/55 px-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-white shadow-2xl shadow-black/40 backdrop-blur-md transition hover:border-[#5BC0BE]/70 hover:bg-[#3A506B]/30">${ICONS.maximize}Explore</button>
   </div>
-</section>`;
+  <button type="button" id="cc-skip-hero" aria-label="Skip artwork animation" class="cc-skip-btn absolute bottom-6 right-5 sm:right-8 z-30 inline-flex h-10 items-center gap-2 rounded-full border border-[#3A506B]/70 bg-[#1C2541]/85 px-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white shadow-2xl shadow-black/40 backdrop-blur-md transition hover:border-[#5BC0BE] hover:bg-[#3A506B]/80 hover:text-[#5BC0BE] cursor-pointer">Skip <span aria-hidden="true">↓</span></button>
+  </section>
+</div>`;
 }
 
 function eventCardHTML(event, index = 0) {
@@ -269,7 +254,7 @@ function eventCardHTML(event, index = 0) {
 
 function eventsSectionHTML() {
   const cards = EVENTS.map((event, i) => eventCardHTML(event, i)).join('');
-  return `<section class="relative py-20 md:py-28 overflow-hidden" style="background-color:var(--bg-base)">
+  return `<section id="cc-events-section" class="relative py-20 md:py-28 overflow-hidden" style="background-color:var(--bg-base)">
   <div class="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-16">
     <div class="cc-reveal-section" data-reveal data-reveal-threshold="0.15">
       <div class="font-mono text-base font-semibold tracking-[0.18em] uppercase text-blue-400/80 mb-5 flex items-start gap-2 h-[1.5em]">
@@ -1071,6 +1056,8 @@ function enterExplore() {
   const heroInner = document.getElementById('cc-hero-inner');
   const mainWrap = document.getElementById('cc-main-wrap');
   const exploreBtn = document.getElementById('cc-explore-btn');
+  const heroControls = document.getElementById('cc-hero-controls');
+  const skipBtn = document.getElementById('cc-skip-hero');
   const route = document.getElementById('cc-route');
   const hud = document.getElementById('cc-hud');
 
@@ -1081,6 +1068,8 @@ function enterExplore() {
     exploreBtn.setAttribute('aria-hidden', 'true');
     exploreBtn.tabIndex = -1;
   }
+  if (heroControls) heroControls.classList.add('opacity-0', 'pointer-events-none');
+  if (skipBtn) skipBtn.classList.add('opacity-0', 'pointer-events-none');
   if (route) route.setAttribute('aria-hidden', 'true');
   applySceneMode(true);
   if (scene) scene.setInteractive(true);
@@ -1097,6 +1086,8 @@ function exitExplore() {
   const heroInner = document.getElementById('cc-hero-inner');
   const mainWrap = document.getElementById('cc-main-wrap');
   const exploreBtn = document.getElementById('cc-explore-btn');
+  const heroControls = document.getElementById('cc-hero-controls');
+  const skipBtn = document.getElementById('cc-skip-hero');
   const route = document.getElementById('cc-route');
   const hud = document.getElementById('cc-hud');
 
@@ -1107,6 +1098,8 @@ function exitExplore() {
     exploreBtn.removeAttribute('aria-hidden');
     exploreBtn.tabIndex = 0;
   }
+  if (heroControls) heroControls.classList.remove('opacity-0', 'pointer-events-none');
+  if (skipBtn) skipBtn.classList.remove('opacity-0', 'pointer-events-none');
   if (route) route.removeAttribute('aria-hidden');
   applySceneMode(false);
   if (scene) scene.setInteractive(false);
@@ -1206,6 +1199,15 @@ function onDocumentClick(e) {
   if (e.target.closest('#cc-explore-btn')) {
     e.preventDefault();
     enterExplore();
+    return;
+  }
+
+  if (e.target.closest('#cc-skip-hero')) {
+    e.preventDefault();
+    const eventsEl = document.getElementById('cc-events-section');
+    if (eventsEl) {
+      eventsEl.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
     return;
   }
 
@@ -1319,6 +1321,37 @@ function initScene() {
 /*  Boot                                                               */
 /* ------------------------------------------------------------------ */
 
+function updateHeroScroll() {
+  if (currentPath !== '/' || exploring) return;
+  const wrap = document.getElementById('cc-hero-scroll');
+  const heroInner = document.getElementById('cc-hero-inner');
+  const progressFill = document.getElementById('cc-hero-progress-fill');
+  const scrollHint = document.getElementById('cc-hero-scroll-hint');
+  if (!wrap || !heroInner) return;
+
+  const rect = wrap.getBoundingClientRect();
+  const maxScroll = Math.max(1, wrap.offsetHeight - window.innerHeight);
+  const progress = Math.min(1, Math.max(0, -rect.top / maxScroll));
+
+  // Fade out hero overlay between 0% and 22% scroll so the artwork canvas shines unobstructed
+  const fade = Math.min(1, Math.max(0, progress / 0.22));
+  heroInner.style.opacity = String(1 - fade);
+  heroInner.style.transform = `scale(${(1 - fade * 0.05).toFixed(3)})`;
+  heroInner.style.pointerEvents = fade > 0.5 ? 'none' : '';
+  const ctas = heroInner.querySelector('.cc-hero-enter--ctas');
+  if (ctas) ctas.style.pointerEvents = fade > 0.5 ? 'none' : 'auto';
+
+  if (progressFill) progressFill.style.width = `${(progress * 100).toFixed(1)}%`;
+  if (scrollHint) {
+    scrollHint.textContent =
+      progress < 0.08 ? 'Scroll to explore' : progress < 0.9 ? 'Exploring artworks' : 'Entering events';
+  }
+
+  if (scene && typeof scene.setScrollProgress === 'function') {
+    scene.setScrollProgress(progress);
+  }
+}
+
 function boot() {
   renderShell();
   scrollUI = initScrollUI();
@@ -1327,7 +1360,9 @@ function boot() {
   document.addEventListener('click', onDocumentClick);
   document.addEventListener('keydown', onDocumentKeyDown);
   window.addEventListener('resize', onWindowResize, { passive: true });
+  window.addEventListener('scroll', updateHeroScroll, { passive: true });
   window.addEventListener('popstate', onPopState);
+  updateHeroScroll();
   window.addEventListener('pagehide', () => {
     if (scene && typeof scene.dispose === 'function') scene.dispose();
   });
