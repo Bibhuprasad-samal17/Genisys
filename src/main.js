@@ -197,20 +197,20 @@ function heroHTML() {
           <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">${sparkles}</div>
           <img alt="Genisys — 16 Years" width="320" height="238" decoding="async" data-nimg="1" class="relative z-10 w-full h-auto select-none drop-shadow-[0_10px_60px_rgba(91,192,190,0.28)]" style="color:transparent" src="/images/Genisys-Photoroom.png" />
         </div>
-        <p class="mt-3 font-mono text-[min(2.6vw,0.65rem)] sm:text-xs tracking-[0.15em] sm:tracking-[0.35em] whitespace-nowrap text-gray-400 uppercase select-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">16 Years of Code <span class="text-gray-600 mx-1">—</span> Infinite Possibilities</p>
+        <p class="mt-3 font-mono text-[min(2.6vw,0.65rem)] sm:text-xs tracking-[0.15em] sm:tracking-[0.35em] whitespace-nowrap text-gray-400 uppercase select-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">From Syntax To Solution</p>
         <h1 class="h-title font-artistic font-extrabold tracking-[0.02em] text-white select-none mt-2 leading-[0.95] uppercase whitespace-nowrap text-[clamp(1.25rem,5.6vw,4rem)] [text-shadow:0_2px_6px_rgba(0,0,0,0.65),0_10px_60px_rgba(0,0,0,0.85)]"><span class="text-[#5BC0BE]">&lt;</span>Genisys<span class="text-[#3A506B]">&gt;</span></h1>
       </div>
-      <p class="cc-hero-enter cc-hero-enter--desc h-desc font-mono text-sm sm:text-base text-gray-300 max-w-lg leading-relaxed select-none pointer-events-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">Where developers <span class="text-blue-300">connect</span>, learn, and <span class="text-white font-semibold">build</span> the future - together.</p>
+      <p class="cc-hero-enter cc-hero-enter--desc h-desc font-mono text-sm sm:text-base text-gray-300 max-w-lg leading-relaxed select-none pointer-events-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">Where curiosity meets code, and late-night ideas turn into real-world impact.</p>
     </div>
   </section>
   <div id="cc-hero-controls" class="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2.5">
-    <div id="cc-hero-progress" class="flex items-center gap-2.5 rounded-full border border-[#3A506B]/60 bg-[#0B132B]/75 px-3.5 py-1.5 backdrop-blur-md pointer-events-none">
+    <button type="button" id="cc-explore-btn" aria-label="Explore canvas" class="cc-explore-btn inline-flex items-center gap-2.5 rounded-full border border-[#3A506B]/70 bg-[#0B132B]/80 px-4 py-2 backdrop-blur-md shadow-2xl shadow-black/40 transition hover:border-[#5BC0BE] hover:bg-[#1C2541]/90 cursor-pointer">
+      <span class="text-[#5BC0BE] inline-flex items-center">${ICONS.maximize}</span>
       <span id="cc-hero-scroll-hint" class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5BC0BE] whitespace-nowrap">Scroll to explore</span>
       <span class="h-1 w-16 overflow-hidden rounded-full bg-[#3A506B]/50">
         <span id="cc-hero-progress-fill" class="block h-full w-0 rounded-full bg-[#5BC0BE] transition-[width] duration-75 ease-out"></span>
       </span>
-    </div>
-    <button type="button" id="cc-explore-btn" aria-label="Explore canvas" class="cc-explore-btn hidden md:inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-black/55 px-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-white shadow-2xl shadow-black/40 backdrop-blur-md transition hover:border-[#5BC0BE]/70 hover:bg-[#3A506B]/30">${ICONS.maximize}Explore</button>
+    </button>
   </div>
   <button type="button" id="cc-skip-hero" aria-label="Skip artwork animation" class="cc-skip-btn absolute bottom-6 right-5 sm:right-8 z-30 inline-flex h-10 items-center gap-2 rounded-full border border-[#3A506B]/70 bg-[#1C2541]/85 px-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white shadow-2xl shadow-black/40 backdrop-blur-md transition hover:border-[#5BC0BE] hover:bg-[#3A506B]/80 hover:text-[#5BC0BE] cursor-pointer">Skip <span aria-hidden="true">↓</span></button>
   </section>
