@@ -38,7 +38,7 @@ export const SOCIALS = [
   },
 ];
 
-export const CONTRIBUTORS = ['VijeshVS', 'Snehal', 'Varun', 'Sumukha', 'Krishna', 'Vishruth', 'Sathvik'];
+export const CONTRIBUTORS = ['Bibhuprasad'];
 
 export const EVENTS = [
   {
@@ -109,10 +109,10 @@ export const VERTICALS = [
 ];
 
 export const STATS = [
-  { value: '10', label: 'Years of building', suffix: 'yrs' },
+  { value: '16', label: 'Years of building', suffix: 'yrs' },
   { value: '6', label: 'Technical verticals', suffix: 'tracks' },
-  { value: '65+', label: 'Artworks in the canvas', suffix: 'memories' },
-  { value: '2016', label: 'The year it began', suffix: 'since' },
+  { value: '50+', label: 'Artworks in the canvas', suffix: 'memories' },
+  { value: '2011', label: 'The year it began', suffix: 'since' },
 ];
 
 export const TEAM = [
@@ -151,10 +151,10 @@ export const MEMBERS = [
 ];
 
 export const TIMELINE = [
-  { year: '2016', title: 'The first commit', text: 'Students at SUIIT start a community where people learn by building together.' },
+  { year: '2011', title: 'The first commit', text: 'Students at SUIIT start a community where people learn by building together.' },
   { year: '2019', title: 'Six verticals take shape', text: 'AI/ML, Blockchain, CP, Cybersecurity, Development and Design give every interest a home.' },
   { year: '2023', title: 'A campus-wide community', text: 'Workshops, hackathons and open-source sprints bring together students across batches and branches.' },
-  { year: '2026', title: 'A decade of code', text: 'CloneFest 2.0, CodePulse and the 10-year celebration mark ten years of curiosity and collaboration.' },
+  { year: '2027', title: '16 years of code', text: 'HackVerse 2.0, Tech Parliament and our 16-year celebration mark sixteen years of curiosity and collaboration.' },
 ];
 
 export const PAGE_TITLES = {

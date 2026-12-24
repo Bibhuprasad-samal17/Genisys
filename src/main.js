@@ -194,9 +194,9 @@ function heroHTML() {
       <div class="cc-hero-enter cc-hero-enter--logo flex flex-col items-center mb-6 pointer-events-none">
         <div class="relative flex items-center justify-center w-[clamp(11rem,30vw,18rem)]">
           <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">${sparkles}</div>
-          <img alt="Genisys — 10 Years" width="320" height="238" decoding="async" data-nimg="1" class="relative z-10 w-full h-auto select-none drop-shadow-[0_10px_60px_rgba(91,192,190,0.28)]" style="color:transparent" src="/images/Genisys-Photoroom.png" />
+          <img alt="Genisys — 16 Years" width="320" height="238" decoding="async" data-nimg="1" class="relative z-10 w-full h-auto select-none drop-shadow-[0_10px_60px_rgba(91,192,190,0.28)]" style="color:transparent" src="/images/Genisys-Photoroom.png" />
         </div>
-        <p class="mt-3 font-mono text-[min(2.6vw,0.65rem)] sm:text-xs tracking-[0.15em] sm:tracking-[0.35em] whitespace-nowrap text-gray-400 uppercase select-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">A Decade of Code <span class="text-gray-600 mx-1">—</span> Infinite Possibilities</p>
+        <p class="mt-3 font-mono text-[min(2.6vw,0.65rem)] sm:text-xs tracking-[0.15em] sm:tracking-[0.35em] whitespace-nowrap text-gray-400 uppercase select-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">16 Years of Code <span class="text-gray-600 mx-1">—</span> Infinite Possibilities</p>
         <h1 class="h-title font-artistic font-extrabold tracking-[0.02em] text-white select-none mt-2 leading-[0.95] uppercase whitespace-nowrap text-[clamp(1.25rem,5.6vw,4rem)] [text-shadow:0_2px_6px_rgba(0,0,0,0.65),0_10px_60px_rgba(0,0,0,0.85)]"><span class="text-[#5BC0BE]">&lt;</span>Genisys<span class="text-[#3A506B]">&gt;</span></h1>
       </div>
       <p class="cc-hero-enter cc-hero-enter--desc h-desc font-mono text-sm sm:text-base text-gray-300 max-w-lg mb-10 leading-relaxed select-none pointer-events-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">Where developers <span class="text-blue-300">connect</span>, learn, and <span class="text-white font-semibold">build</span> the future - together.</p>
@@ -247,7 +247,7 @@ function eventCardHTML(event, index = 0) {
         </div>
       </div>
       <div class="px-5 pt-5 pb-6 flex flex-col flex-1">
-        ${event.anniversary ? '<span class="anniversary-badge">✦ 10 year celebration</span>' : ''}
+        ${event.anniversary ? '<span class="anniversary-badge">✦ 16 year celebration</span>' : ''}
         <h3 class="text-base sm:text-lg font-display font-bold text-white mb-4 line-clamp-2 leading-tight">${esc(event.title)}</h3>
         <div class="mb-3">
           <div class="text-sm font-condensed font-semibold text-white/90 leading-tight">${esc(event.date)}</div>
@@ -332,7 +332,7 @@ function footerHTML() {
     <div class="flex flex-col sm:flex-row justify-between items-center gap-5">
       <span class="font-artistic text-[10px] sm:text-xs font-semibold tracking-[0.05em] uppercase text-white/40 text-center">Genisys — The Web and Coding Society of Sambalpur University Institute Of Information Technology © 2026</span>
       <div class="font-artistic text-[9px] sm:text-[11px] font-semibold tracking-[0.03em] uppercase flex w-full sm:w-auto items-center gap-y-1.5 gap-x-0.5 flex-wrap justify-center">
-        <span class="text-site-500/70 mr-1">contributors</span>${contributors}
+        <span class="text-site-500/70 mr-1">Build by</span>${contributors}
       </div>
     </div>
   </div>
@@ -386,9 +386,9 @@ function renderAbout() {
 
   return `<div class="cc-subpage">
   ${subpageHero({
-    kicker: 'About · Est. 2016',
-    titleHtml: 'A decade of <em>building together</em>',
-    lead: 'Genisys — The Web and Coding Society of Sambalpur University Institute Of Information Technology — is a student developer community where curiosity becomes craft. For ten years we have brought together learners, builders, designers and problem-solvers across every branch of Sambalpur University Institute of Information Technology.',
+    kicker: 'About · Est. 2011',
+    titleHtml: '16 years of <em>building together</em>',
+    lead: 'Genisys — The Web and Coding Society of Sambalpur University Institute Of Information Technology — is a student developer community where curiosity becomes craft. For sixteen years we have brought together learners, builders, designers and problem-solvers across every branch of Sambalpur University Institute of Information Technology.',
   })}
   <div class="${container} pb-20 cc-stack">
     <section class="cc-reveal-section cc-grid cc-grid-4" data-reveal data-reveal-threshold="0.1">${stats}</section>
@@ -399,9 +399,9 @@ function renderAbout() {
         <p class="cc-copy">From exploring intelligent systems and secure technologies to solving algorithmic problems, building applications and shaping visual experiences — there is more than one way to contribute. Different interests. Different strengths. A shared willingness to learn.</p>
       </div>
       <div class="cc-glass cc-pad">
-        ${sectionHead('The decade', '2016 — <em>2026</em>')}
+        ${sectionHead('16 Years', '2011 — <em>2027</em>')}
         <p class="cc-copy">What began with a small group of students who wanted to learn by building is now a campus-wide community across six technical verticals.</p>
-        <p class="cc-copy">CloneFest 2.0, CodePulse 2026, AWS Builder Connect, Voyage to Ithaca CTF and THE DECADE celebrate ten years of ideas, effort and the people who made this community their own.</p>
+        <p class="cc-copy">Tech Parliament, Startup Bootcamp and HackVerse 2.0 celebrate sixteen years of ideas, effort and the people who made this community their own.</p>
         <div class="cc-cta-row"><a class="cc-btn-primary" href="/events">Explore events →</a><a class="cc-btn-ghost" href="/gallery">View gallery →</a></div>
       </div>
     </section>
@@ -410,7 +410,7 @@ function renderAbout() {
       <div class="cc-grid cc-grid-3">${verticals}</div>
     </section>
     <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.15">
-      ${sectionHead('Since 2016', 'A decade in <em>commits</em>')}
+      ${sectionHead('Since 2011', '16 years in <em>commits</em>')}
       <div class="cc-timeline">${timeline}</div>
     </section>
     <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/team">Meet the team →</a><a class="cc-btn-ghost" href="/contact">Get in touch →</a></section>
@@ -687,7 +687,7 @@ function renderGallery() {
   return `<div class="cc-subpage">
   ${subpageHero({
     kicker: 'Gallery · 65 artworks',
-    titleHtml: 'Fragments of <em>a decade</em>',
+    titleHtml: 'Fragments of <em>16 years</em>',
     lead: 'A living wall of moments from the Genisys canvas — click any artwork to open it full size.',
   })}
   <div class="${container} pb-20">
