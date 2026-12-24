@@ -140,11 +140,11 @@ function mobileMenuHTML() {
 
   return `<div class="md:hidden">
   <div class="sm-scope pointer-events-none z-[100] fixed top-0 left-0 w-screen h-screen overflow-hidden">
-    <div id="cc-mobile-menu" class="staggered-menu-wrapper pointer-events-none relative w-full h-full z-40" style="--sm-accent:#3b82f6" data-position="right">
+    <div id="cc-mobile-menu" class="staggered-menu-wrapper pointer-events-none relative w-full h-full z-40" style="--sm-accent:#5BC0BE" data-position="right">
       <div class="sm-prelayers absolute top-0 right-0 bottom-0 pointer-events-none z-[5]" aria-hidden="true">
-        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(37, 99, 235);"></div>
-        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(30, 58, 110);"></div>
-        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(7, 18, 49);"></div>
+        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(91, 192, 190);"></div>
+        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(58, 80, 107);"></div>
+        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(28, 37, 65);"></div>
       </div>
       <header class="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between px-4 pt-4 bg-transparent pointer-events-none z-20" aria-label="Main navigation header">
         <a class="sm-logo flex items-center gap-2 select-none pointer-events-auto rounded-full border border-site-400/20 bg-black/60 backdrop-blur-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.2)] px-3.5 py-1" aria-label="Home" href="/">
@@ -171,14 +171,14 @@ function mobileMenuHTML() {
 }
 
 const HERO_SPARKLES = [
-  { top: '4%', left: '86%', size: 5, rgb: '56, 189, 248', glow: 20, delay: '0s', dur: '2.6s' },
-  { top: '20%', left: '98%', size: 3, rgb: '251, 146, 60', glow: 12, delay: '0.4s', dur: '3.1s' },
-  { top: '-6%', left: '62%', size: 3, rgb: '167, 139, 250', glow: 12, delay: '0.8s', dur: '2.8s' },
-  { top: '88%', left: '10%', size: 4, rgb: '56, 189, 248', glow: 16, delay: '1.2s', dur: '3.3s' },
-  { top: '100%', left: '26%', size: 3, rgb: '251, 146, 60', glow: 12, delay: '1.6s', dur: '2.5s' },
-  { top: '46%', left: '-8%', size: 4, rgb: '34, 211, 238', glow: 16, delay: '2s', dur: '3.0s' },
-  { top: '6%', left: '-6%', size: 3, rgb: '167, 139, 250', glow: 12, delay: '2.4s', dur: '2.9s' },
-  { top: '78%', left: '94%', size: 3, rgb: '251, 146, 60', glow: 12, delay: '2.8s', dur: '3.2s' },
+  { top: '4%', left: '86%', size: 5, rgb: '91, 192, 190', glow: 20, delay: '0s', dur: '2.6s' },
+  { top: '20%', left: '98%', size: 3, rgb: '58, 80, 107', glow: 12, delay: '0.4s', dur: '3.1s' },
+  { top: '-6%', left: '62%', size: 3, rgb: '91, 192, 190', glow: 12, delay: '0.8s', dur: '2.8s' },
+  { top: '88%', left: '10%', size: 4, rgb: '91, 192, 190', glow: 16, delay: '1.2s', dur: '3.3s' },
+  { top: '100%', left: '26%', size: 3, rgb: '58, 80, 107', glow: 12, delay: '1.6s', dur: '2.5s' },
+  { top: '46%', left: '-8%', size: 4, rgb: '91, 192, 190', glow: 16, delay: '2s', dur: '3.0s' },
+  { top: '6%', left: '-6%', size: 3, rgb: '58, 80, 107', glow: 12, delay: '2.4s', dur: '2.9s' },
+  { top: '78%', left: '94%', size: 3, rgb: '91, 192, 190', glow: 12, delay: '2.8s', dur: '3.2s' },
 ];
 
 function heroHTML() {
@@ -190,28 +190,28 @@ function heroHTML() {
   return `<section class="relative w-full h-[100svh] overflow-hidden bg-transparent z-10">
   <section id="cc-hero-inner" class="cc-hero-inner absolute inset-0 w-full h-full flex flex-col items-center justify-center overflow-hidden pointer-events-none z-20 opacity-100 scale-100">
     <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-5xl px-6 pointer-events-none">
-      <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[190%] w-[150%] -translate-x-1/2 -translate-y-1/2" style="background:radial-gradient(closest-side at 50% 48%, rgba(2,4,12,0.92) 0%, rgba(2,4,12,0.86) 30%, rgba(2,4,12,0.6) 55%, rgba(2,4,12,0.24) 76%, rgba(2,4,12,0) 100%)"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[190%] w-[150%] -translate-x-1/2 -translate-y-1/2" style="background:radial-gradient(closest-side at 50% 48%, rgba(11,19,43,0.92) 0%, rgba(11,19,43,0.86) 30%, rgba(11,19,43,0.6) 55%, rgba(11,19,43,0.24) 76%, rgba(11,19,43,0) 100%)"></div>
       <div class="cc-hero-enter cc-hero-enter--logo flex flex-col items-center mb-6 pointer-events-none">
         <div class="relative flex items-center justify-center w-[clamp(11rem,30vw,18rem)]">
           <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">${sparkles}</div>
-          <img alt="Genisys — 10 Years" width="320" height="238" decoding="async" data-nimg="1" class="relative z-10 w-full h-auto select-none drop-shadow-[0_10px_60px_rgba(56,189,248,0.25)]" style="color:transparent" src="/images/Genisys-Photoroom.png" />
+          <img alt="Genisys — 10 Years" width="320" height="238" decoding="async" data-nimg="1" class="relative z-10 w-full h-auto select-none drop-shadow-[0_10px_60px_rgba(91,192,190,0.28)]" style="color:transparent" src="/images/Genisys-Photoroom.png" />
         </div>
         <p class="mt-3 font-mono text-[min(2.6vw,0.65rem)] sm:text-xs tracking-[0.15em] sm:tracking-[0.35em] whitespace-nowrap text-gray-400 uppercase select-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">A Decade of Code <span class="text-gray-600 mx-1">—</span> Infinite Possibilities</p>
-        <h1 class="h-title font-artistic font-extrabold tracking-[0.02em] text-white select-none mt-2 leading-[0.95] uppercase whitespace-nowrap text-[clamp(1.25rem,5.6vw,4rem)] [text-shadow:0_2px_6px_rgba(0,0,0,0.65),0_10px_60px_rgba(0,0,0,0.85)]"><span class="text-blue-400">&lt;</span>Genisys<span class="text-orange-400">&gt;</span></h1>
+        <h1 class="h-title font-artistic font-extrabold tracking-[0.02em] text-white select-none mt-2 leading-[0.95] uppercase whitespace-nowrap text-[clamp(1.25rem,5.6vw,4rem)] [text-shadow:0_2px_6px_rgba(0,0,0,0.65),0_10px_60px_rgba(0,0,0,0.85)]"><span class="text-[#5BC0BE]">&lt;</span>Genisys<span class="text-[#3A506B]">&gt;</span></h1>
       </div>
       <p class="cc-hero-enter cc-hero-enter--desc h-desc font-mono text-sm sm:text-base text-gray-300 max-w-lg mb-10 leading-relaxed select-none pointer-events-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">Where developers <span class="text-blue-300">connect</span>, learn, and <span class="text-white font-semibold">build</span> the future - together.</p>
       <div class="cc-hero-enter cc-hero-enter--ctas flex flex-row justify-center gap-4 pointer-events-auto">
         <div tabindex="0" style="opacity: 1; transform: none;">
-          <a class="group relative inline-flex items-center gap-2 px-5 py-2.5 font-mono font-bold text-sm rounded-xl border border-blue-500/40 bg-blue-600 hover:bg-blue-500 text-white transition-colors duration-200 overflow-hidden" href="/events">
-            <span class="relative z-10 flex items-center gap-1.5 text-white">
-              <span class="text-blue-200/70 font-normal">cd</span>
-              ${typedHTML('./events', { className: 'text-white font-bold', twOn: 'load', speed: 55 })}
-              <span class="transition-transform duration-200 group-hover:translate-x-0.5 text-blue-200">→</span>
+          <a class="group relative inline-flex items-center gap-2 px-5 py-2.5 font-mono font-bold text-sm rounded-xl border border-[#5BC0BE]/50 bg-[#5BC0BE] hover:bg-[#49aba9] text-[#0B132B] transition-colors duration-200 overflow-hidden" href="/events">
+            <span class="relative z-10 flex items-center gap-1.5 text-[#0B132B]">
+              <span class="text-[#0B132B]/70 font-normal">cd</span>
+              ${typedHTML('./events', { className: 'text-[#0B132B] font-bold', twOn: 'load', speed: 55 })}
+              <span class="transition-transform duration-200 group-hover:translate-x-0.5 text-[#0B132B]/80">→</span>
             </span>
           </a>
         </div>
         <div tabindex="0" style="opacity: 1; transform: none;">
-          <a class="group relative inline-flex items-center gap-2 px-5 py-2.5 font-mono text-sm rounded-xl border border-blue-500/30 bg-[#060b1a]/90 text-white hover:bg-[#0a1330]/95 hover:border-blue-400/50 transition-colors duration-200 overflow-hidden" href="/about">
+          <a class="group relative inline-flex items-center gap-2 px-5 py-2.5 font-mono text-sm rounded-xl border border-[#3A506B]/60 bg-[#1C2541]/90 text-white hover:bg-[#3A506B]/60 hover:border-[#5BC0BE]/70 transition-colors duration-200 overflow-hidden" href="/about">
             <span class="relative z-10 flex items-center gap-1.5">
               <span class="text-blue-400/50 group-hover:text-blue-300/70 font-normal transition-colors duration-200">cd</span>
               ${typedHTML('./about', {

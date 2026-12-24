@@ -1,4 +1,40 @@
 /* ------------------------------------------------------------------ */
+/*  Custom Theme Palette Override                                      */
+/*  #0B132B | #1C2541 | #3A506B | #5BC0BE                              */
+/* ------------------------------------------------------------------ */
+:root,
+html[data-theme='blue'] {
+  --site-100: 214 242 241 !important;
+  --site-200: 175 230 229 !important;
+  --site-300: 132 214 212 !important;
+  --site-400: 91 192 190 !important;
+  --site-500: 66 154 158 !important;
+  --site-600: 58 80 107 !important;
+  --site-700: 42 58 84 !important;
+  --site-800: 28 37 65 !important;
+  --site-950: 11 19 43 !important;
+
+  --accent: 91, 192, 190 !important;
+  --accent-hex: #5BC0BE !important;
+  --accent-secondary: 58, 80, 107 !important;
+
+  --bg-base: #0B132B !important;
+  --bg-card: #1C2541 !important;
+  --bg-card-rgb: 28, 37, 65 !important;
+  --bg-image-fallback: #1C2541 !important;
+  --bg-nav: #0B132B !important;
+  --bg-overlay: 11, 19, 43 !important;
+  --bg-preloader: #0B132B !important;
+  --bg-surface-dark: 28, 37, 65 !important;
+  --bg-terminal-header: #1C2541 !important;
+  --site-menu-rgb: 11, 19, 43 !important;
+
+  --gradient-separator: linear-gradient(to right, rgba(91, 192, 190, 0.55), rgba(58, 80, 107, 0.35), transparent) !important;
+  --gradient-text: linear-gradient(135deg, #ffffff 30%, #5BC0BE) !important;
+  --gradient-typewriter-text: linear-gradient(90deg, #5BC0BE 0%, #3A506B 100%) !important;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Local font faces (replaces the original Google Fonts @imports)     */
 /* ------------------------------------------------------------------ */
 @font-face {
@@ -481,8 +517,8 @@
     background-color 0.2s ease;
 }
 .cc-explore-btn:hover {
-  border-color: rgb(147 197 253 / 0.6);
-  background-color: rgb(59 130 246 / 0.15);
+  border-color: rgb(91 192 190 / 0.7);
+  background-color: rgb(58 80 107 / 0.35);
   transform: translateY(-1px);
 }
 .cc-explore-btn.is-hidden {
@@ -627,16 +663,16 @@ html.cc-menu-open {
   gap: 0.6rem;
   padding: 0.85rem 1.4rem;
   border-radius: 1rem;
-  background: rgb(37 99 235);
-  border: 1px solid rgb(59 130 246 / 0.45);
-  color: #fff;
+  background: #5BC0BE;
+  border: 1px solid rgb(91 192 190 / 0.6);
+  color: #0B132B;
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-weight: 700;
   font-size: 0.8rem;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .cc-btn-primary:hover {
-  background: rgb(59 130 246);
+  background: #49aba9;
   transform: translateY(-1px);
 }
 .cc-btn-ghost {
@@ -645,16 +681,16 @@ html.cc-menu-open {
   gap: 0.6rem;
   padding: 0.85rem 1.4rem;
   border-radius: 1rem;
-  background: rgba(6, 11, 26, 0.9);
-  border: 1px solid rgb(59 130 246 / 0.3);
-  color: rgb(255 255 255 / 0.8);
+  background: rgba(28, 37, 65, 0.9);
+  border: 1px solid rgb(58 80 107 / 0.7);
+  color: rgb(255 255 255 / 0.85);
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 0.8rem;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .cc-btn-ghost:hover {
-  background: rgba(10, 19, 48, 0.95);
-  border-color: rgb(96 165 250 / 0.5);
+  background: rgba(58, 80, 107, 0.6);
+  border-color: rgb(91 192 190 / 0.7);
   color: #fff;
 }
 
@@ -1460,7 +1496,8 @@ body.cc-explore-open {
   transition: background-color 0.2s ease;
 }
 .cc-lightbox-nav:hover {
-  background: rgba(37, 99, 235, 0.75);
+  background: rgba(91, 192, 190, 0.75);
+  color: #0B132B;
 }
 .cc-lightbox-prev {
   left: 1.2rem;
@@ -1545,18 +1582,18 @@ body.cc-explore-open {
   gap: 0.55rem;
   padding: 0.65rem 1rem;
   border-radius: 999px;
-  border: 1px solid rgb(var(--site-400) / 0.2);
-  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgb(var(--site-400) / 0.25);
+  background: rgba(58, 80, 107, 0.22);
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: rgb(191 219 254 / 0.9);
+  color: #5BC0BE;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .cc-contact-link:hover {
-  background: rgba(37, 99, 235, 0.25);
-  border-color: rgb(96 165 250 / 0.5);
+  background: rgba(91, 192, 190, 0.2);
+  border-color: rgb(91 192 190 / 0.65);
   color: #fff;
 }
 .cc-contact-form {
