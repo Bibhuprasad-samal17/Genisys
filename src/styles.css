@@ -1541,6 +1541,31 @@ body.cc-explore-open {
   }
 }
 
+/* gooey nav (site palette overrides) */
+.cc-gooey-nav {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}
+.cc-gooey-nav .gooey-nav__list {
+  flex-wrap: nowrap;
+}
+.cc-gooey-nav .gooey-nav__link {
+  font-weight: 700;
+}
+@media (max-width: 1279px) {
+  .cc-gooey-nav.gooey-nav--sm {
+    --gn-x: 10px;
+    --gn-font: 12px;
+  }
+}
+@media (max-width: 1023px) and (min-width: 768px) {
+  .cc-gooey-nav.gooey-nav--sm {
+    --gn-x: 7px;
+    --gn-gap: 0px;
+    --gn-font: 10.5px;
+  }
+}
+
 /* contact */
 .cc-contact-grid {
   display: grid;
