@@ -1,0 +1,228 @@
+.ig-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  outline: none;
+  background: var(--ig-bg, #0b132b);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ig-root.is-dragging {
+  cursor: grabbing;
+}
+
+.ig-root.is-hovering {
+  cursor: pointer;
+}
+
+.ig-root:focus-visible {
+  box-shadow: inset 0 0 0 2px rgb(91 192 190 / 0.65);
+}
+
+.ig-mount {
+  position: absolute;
+  inset: 0;
+}
+
+.ig-mount canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ig-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 46%, rgb(11 19 43 / 0.55) 100%),
+    linear-gradient(to bottom, rgb(11 19 43 / 0.18), transparent 22%, transparent 76%, rgb(11 19 43 / 0.44));
+}
+
+.ig-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  background: radial-gradient(circle at 50% 45%, rgb(28 37 65 / 0.65), rgb(11 19 43 / 0.94) 65%);
+  color: rgb(255 255 255 / 0.55);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.ig-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ig-loader-ring {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgb(91 192 190 / 0.22);
+  border-top-color: #5bc0be;
+  animation: ig-spin 0.9s linear infinite;
+}
+
+@keyframes ig-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ig-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.95rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(6 11 32 / 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgb(255 255 255 / 0.56);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.3s ease;
+}
+
+.ig-hud-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ig-hud kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.38rem;
+  border-radius: 0.32rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.86);
+  font-family: inherit;
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.ig-focus-pill {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  z-index: 4;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgb(91 192 190 / 0.35);
+  background: rgb(11 19 43 / 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #d7f5f4;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ig-focus-pill.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ig-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  place-items: center;
+  padding: 2rem;
+  background: radial-gradient(circle at 50% 45%, rgb(28 37 65 / 0.7), rgb(11 19 43 / 0.96) 70%);
+  color: rgb(255 255 255 / 0.65);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.ig-root.is-fallback .ig-fallback {
+  display: grid;
+}
+
+.ig-root.is-fallback .ig-mount,
+.ig-root.is-fallback .ig-loader,
+.ig-root.is-fallback .ig-hud {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .ig-hud {
+    bottom: 0.7rem;
+    gap: 0.3rem 0.65rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  .ig-hud kbd {
+    font-size: 0.46rem;
+  }
+
+  .ig-focus-pill {
+    top: 0.7rem;
+    padding: 0.42rem 0.7rem;
+    font-size: 0.52rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-loader-ring {
+    animation: none;
+  }
+
+  .ig-loader,
+  .ig-focus-pill,
+  .ig-hud {
+    transition: none;
+  }
+}

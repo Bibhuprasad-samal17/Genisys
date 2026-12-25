@@ -1600,6 +1600,48 @@ body.cc-explore-open {
   }
 }
 
+/* infinite gallery */
+.cc-infinite-gallery-lede {
+  max-width: 48rem;
+}
+.cc-infinite-shell {
+  position: relative;
+  margin-top: 1.7rem;
+  padding: 0.55rem;
+  border-radius: 1.85rem;
+  overflow: hidden;
+}
+.cc-infinite-gallery {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 66vh, 660px);
+  border-radius: 1.35rem;
+  overflow: hidden;
+  background: #0b132b;
+  isolation: isolate;
+}
+.cc-infinite-gallery::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: inherit;
+  border: 1px solid rgb(91 192 190 / 0.18);
+  box-shadow: inset 0 0 60px rgb(11 19 43 / 0.45);
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .cc-infinite-shell {
+    margin-top: 1.25rem;
+    padding: 0.35rem;
+    border-radius: 1.4rem;
+  }
+  .cc-infinite-gallery {
+    height: clamp(380px, 68vh, 560px);
+    border-radius: 1.1rem;
+  }
+}
+
 /* gooey nav (site palette overrides) */
 .cc-gooey-nav {
   font-family: 'Geist Mono', ui-monospace, monospace;

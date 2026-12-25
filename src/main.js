@@ -24,6 +24,7 @@ import { ANNIVERSARY_SPARKS } from './anniversarySparks.js';
 import { initScrollUI, initRouteAnimations, prefersReducedMotion } from './animations.js';
 import { mountGooeyNav } from './GooeyNavMount.jsx';
 import { mountCardSwap } from './CardSwapMount.jsx';
+import { mountInfiniteGallery } from './InfiniteGalleryMount.jsx';
 
 /* ------------------------------------------------------------------ */
 /*  Small helpers                                                      */
@@ -684,12 +685,22 @@ function renderGallery() {
 
   return `<div class="cc-subpage">
   ${subpageHero({
-    kicker: 'Gallery · 65 artworks',
+    kicker: `Gallery · ${ARTWORKS.length} artworks`,
     titleHtml: 'Fragments of <em>16 years</em>',
-    lead: 'A living wall of moments from the Genisys canvas — click any artwork to open it full size.',
+    lead: 'A living wall of moments from the Genisys canvas — drift through the infinite 3D field or open any artwork full size.',
   })}
-  <div class="${container} pb-20">
-    <div class="cc-gallery-grid cc-reveal-section" data-reveal data-reveal-threshold="0.03">${items}</div>
+  <div class="${container} pb-20 cc-stack">
+    <section class="cc-infinite-gallery-section cc-reveal-section" data-reveal data-reveal-threshold="0.08">
+      ${sectionHead('Infinite Gallery · 3D', 'Drift through the <em>field</em>')}
+      <p class="cc-lede cc-infinite-gallery-lede">An endless field of Genisys artworks suspended in 3D. Drag to drift, scroll or pinch to fly, and click any piece to bring it into focus.</p>
+      <div class="cc-infinite-shell cc-glass">
+        <div id="cc-infinite-gallery" class="cc-infinite-gallery"></div>
+      </div>
+    </section>
+    <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.03">
+      ${sectionHead('Archive', 'The full <em>collection</em>')}
+      <div class="cc-gallery-grid">${items}</div>
+    </section>
   </div>
   ${lightbox}
 </div>`;
@@ -780,6 +791,17 @@ function setupGalleryLightbox(root) {
     nextBtn.removeEventListener('click', onNext);
     document.removeEventListener('keydown', onKeyDown);
     document.body.style.overflow = '';
+  };
+}
+
+function setupGallery(root) {
+  const cleanupLightbox = setupGalleryLightbox(root);
+  const galleryMount = root.querySelector('#cc-infinite-gallery');
+  const cleanupGallery = galleryMount ? mountInfiniteGallery(galleryMount, ARTWORKS) : null;
+
+  return () => {
+    if (typeof cleanupGallery === 'function') cleanupGallery();
+    if (typeof cleanupLightbox === 'function') cleanupLightbox();
   };
 }
 
@@ -919,7 +941,7 @@ function resolveRoute(path) {
   }
   if (path === '/events') return { title: PAGE_TITLES[path], html: `${renderEventsPage()}${footerHTML()}` };
   if (path === '/gallery') {
-    return { title: PAGE_TITLES[path], html: `${renderGallery()}${footerHTML()}`, setup: setupGalleryLightbox };
+    return { title: PAGE_TITLES[path], html: `${renderGallery()}${footerHTML()}`, setup: setupGallery };
   }
   if (path === '/contact') {
     return { title: PAGE_TITLES[path], html: `${renderContact()}${footerHTML()}`, setup: setupContactForm };

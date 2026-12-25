@@ -12,6 +12,7 @@ Built as a lightweight single-page application using **Vite** and **Three.js**, 
 - **3D WebGL Canvas**: [Three.js](https://threejs.org/) (`^0.181.0`)
 - **Nav Bar**: [React](https://react.dev/) + React Bits `GooeyNav` component (mounted as an island inside the vanilla JS shell)
 - **Achievements Projects**: React Bits `CardSwap` component with `@hugeicons/react` + `@hugeicons/core-free-icons`
+- **Infinite Gallery**: Three.js 3D image field (`src/InfiniteGallery.jsx`), API-compatible with the React Bits Pro Infinite Gallery and mounted as a React island on `/gallery`
 - **Styling**: Custom CSS variables (`src/styles.css`) + pre-compiled utility stylesheet (`public/site.css`)
 - **Routing**: Lightweight client-side History API router in `src/main.js`
 - **Fonts**: Self-hosted local fonts (`Clash Display`, `Geist Mono`, `Unbounded`, `Silkscreen`, `Orbitron`)
@@ -56,6 +57,8 @@ genisys/
 ├── index.html                  # App entry HTML, SEO meta, preloads & CSS typing preloader
 ├── package.json                # Project metadata, scripts & dependencies (three, vite)
 ├── package-lock.json           # Locked dependency versions
+├── components.json             # shadcn configuration with React Bits Pro registry + license header
+├── tsconfig.json               # shadcn-compatible path aliases (@/* -> ./src/*)
 ├── vite.config.js              # Vite configuration (base path, dev/preview ports, build target)
 ├── README.md                   # Project documentation (this file)
 │
@@ -95,6 +98,9 @@ genisys/
 │   ├── CardSwap.jsx            # React Bits CardSwap component (project card stack)
 │   ├── CardSwap.css            # CardSwap component styles
 │   ├── CardSwapMount.jsx       # Mounts CardSwap on the Achievements page
+│   ├── InfiniteGallery.jsx     # Standalone Three.js Infinite Gallery (React Bits Pro-compatible props)
+│   ├── InfiniteGallery.css     # Infinite Gallery HUD, loader, focus pill & fallback styles
+│   ├── InfiniteGalleryMount.jsx # Mounts Infinite Gallery on /gallery with GENISYS palette
 │   └── styles.css              # Theme color palette overrides, custom components, layout & animations
 │
 └── dist/                       # Generated production build output (created by `npm run build`)
@@ -126,6 +132,17 @@ The site uses a cohesive dark navy & teal palette defined in `src/styles.css` (o
 - Scrolling fades out the hero overlay and drives `scene.setScrollProgress(progress)` to glide through the 3D artwork canvas.
 - Clicking the **`Scroll to explore`** pill (`#cc-explore-btn`) enters free interactive canvas explore mode (`drag` to pan, `WASD` to move, `Q/E` for up/down, `scroll` to zoom, `Esc` to exit).
 - A **`Skip ↓`** button (`#cc-skip-hero`) in the bottom-right corner smoothly scrolls directly to the Events section.
+
+### Infinite Gallery (`src/InfiniteGallery.jsx`)
+- The `/gallery` page opens with an interactive 3D field of all artworks, followed by the full archive grid and lightbox.
+- **Controls**: drag or swipe to drift, scroll or pinch to fly forward/back, click an artwork (or press `Enter`) to focus it, then click again / backdrop / `Esc` to return. Arrow keys or `A/D` pan, `W/S` or `+/-` fly, and pointer movement adds subtle parallax.
+- The component accepts the documented React Bits Pro Infinite Gallery props (`images`, `density`, `imageSize`, `cellSize`, `viewRange`, `fogNear`, `fogFar`, `dragSpeed`, `driftAmount`, `friction`, `autoZoom`, `imageRadius`, `focusDim`, `hoverClarity`, `edge`, `theme`, `backgroundColor`, `fogColor`, `allowPageScroll`, `dpr`, `onImageClick`, etc.) and respects `prefers-reduced-motion`.
+- Artwork textures use the rounded-corner / teal-edge shader and fog matched to the site palette (`#0B132B`, `#1C2541`, `#3A506B`, `#5BC0BE`), so gallery content updates automatically when `ARTWORKS` changes.
+- `components.json` is preconfigured for `@reactbits-starter` and `@reactbits-pro` registries via `Authorization: Bearer ${REACTBITS_LICENSE_KEY}`. To install the official Pro component instead of the bundled standalone implementation, set `REACTBITS_LICENSE_KEY` in `.env.local` (already git-ignored) and run:
+  ```bash
+  npx shadcn@latest add @reactbits-starter/infinite-gallery-tw
+  ```
+  Note: the project does not use Tailwind, so the `-tw` output needs either Tailwind setup or adaptation to the existing CSS tokens.
 
 ### Updating Artworks
 1. Replace or add image files inside `public/artworks/`.
