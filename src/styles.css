@@ -1230,94 +1230,153 @@ body.cc-explore-open {
   margin-top: 0.3rem;
 }
 
-/* leaderboard */
-.cc-leaderboard {
-  padding: clamp(1rem, 2vw, 1.6rem) clamp(1.1rem, 2.6vw, 2.2rem);
+/* achievements */
+.cc-achievement-card {
+  height: 100%;
+  padding: clamp(1.25rem, 2.4vw, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
 }
-.cc-leader-row {
-  display: grid;
-  grid-template-columns: 42px 46px minmax(0, 1fr) auto;
+.cc-achievement-value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-family: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #fff;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.cc-achievement-value small {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(91 192 190 / 0.75);
+  -webkit-text-fill-color: rgb(91 192 190 / 0.75);
+}
+
+/* projects card swap */
+.cc-projects-swap {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  margin-top: 1.8rem;
+}
+.cc-card-swap .card-swap-slot {
+  box-shadow:
+    0 30px 60px -24px rgba(0, 0, 0, 0.78),
+    0 10px 24px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(91, 192, 190, 0.16);
+}
+.cc-card-swap .card-swap-card {
+  background: linear-gradient(160deg, #1C2541 0%, #0B132B 100%);
+  color: #f4f1f1;
+}
+.cc-card-swap .card-swap-shade {
+  background: #0B132B;
+}
+.cc-project-card__body {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  overflow: hidden;
+}
+.cc-project-card__body::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -25%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 192, 190, 0.22), transparent 68%);
+  pointer-events: none;
+}
+.cc-project-card__top {
+  position: relative;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  padding: 1.05rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
-.cc-leader-row:last-child {
-  border-bottom: 0;
+.cc-project-card__index {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #5BC0BE;
 }
-.cc-leader-rank {
+.cc-project-card__tag {
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(91, 192, 190, 0.3);
+  background: rgba(91, 192, 190, 0.1);
+  color: #d7f5f4;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cc-project-card__title {
+  position: relative;
+  font-family: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.cc-project-card__desc {
+  position: relative;
+  font-size: 0.8rem;
+  line-height: 1.75;
+  color: rgba(244, 241, 241, 0.65);
+}
+.cc-project-card__footer {
+  position: relative;
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.cc-project-card__stat {
   font-family: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.35);
-  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: #5BC0BE;
 }
-.cc-leader-row:first-child .cc-leader-rank {
-  color: #fbbf24;
-}
-.cc-avatar.cc-leader-avatar {
-  width: 42px;
-  height: 42px;
-  font-size: 0.7rem;
-}
-.cc-leader-main {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-.cc-leader-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.1;
-}
-.cc-leader-trail {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.48);
-  letter-spacing: 0.04em;
-}
-.cc-leader-main .cc-bar {
-  margin-top: 0.45rem;
-}
-.cc-leader-points {
-  font-family: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  color: #fff;
-  text-align: right;
+.cc-project-card__period {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
   white-space: nowrap;
 }
-.cc-leader-points small {
-  display: block;
-  margin-top: 0.25rem;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 0.58rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.4);
-  text-transform: uppercase;
-}
 @media (max-width: 640px) {
-  .cc-leader-row {
-    grid-template-columns: 34px minmax(0, 1fr) auto;
-    gap: 0.7rem;
-    padding: 0.9rem 0;
+  .cc-projects-swap {
+    height: 470px;
   }
-  .cc-leader-avatar {
-    display: none;
-  }
-  .cc-leader-points {
-    font-size: 0.82rem;
-  }
-  .cc-leader-name {
-    font-size: 0.98rem;
+  .cc-project-card__body {
+    padding: 1.35rem;
   }
 }
 

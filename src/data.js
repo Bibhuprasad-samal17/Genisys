@@ -8,7 +8,7 @@ export const NAV_LINKS = [
   { label: './about', href: '/about', key: 'about' },
   { label: './team', href: '/team', key: 'team' },
   { label: './members', href: '/members', key: 'members' },
-  { label: './leaderboard', href: '/leaderboard', key: 'leaderboard' },
+  { label: './achievements', href: '/achievements', key: 'achievements' },
   { label: './events', href: '/events', key: 'events' },
   { label: './gallery', href: '/gallery', key: 'gallery' },
 ];
@@ -126,15 +126,116 @@ export const TEAM = [
   { name: 'Events & Operations', role: 'Operations Crew', dept: 'Hackathons, workshops and logistics', tag: 'OPS' },
 ];
 
-export const LEADERBOARD = [
-  { rank: 1, name: 'VijeshVS', points: 2480, badge: 'MVP', trail: 'Open Source' },
-  { rank: 2, name: 'Snehal', points: 2310, badge: 'CTF Ace', trail: 'Cybersecurity' },
-  { rank: 3, name: 'Varun', points: 2140, badge: 'Builder', trail: 'Development' },
-  { rank: 4, name: 'Sumukha', points: 1980, badge: 'Problem Solver', trail: 'Competitive Programming' },
-  { rank: 5, name: 'Krishna', points: 1825, badge: 'ML Engineer', trail: 'AI / ML' },
-  { rank: 6, name: 'Vishruth', points: 1690, badge: 'Designer', trail: 'Design' },
-  { rank: 7, name: 'Sathvik', points: 1535, badge: 'Explorer', trail: 'Blockchain' },
-  { rank: 8, name: 'Anika', points: 1410, badge: 'Organiser', trail: 'Events' },
+export const ACHIEVEMENTS = [
+  {
+    mark: '01',
+    value: '16',
+    suffix: 'years',
+    title: 'Building since 2011',
+    text: 'Sixteen years of students learning together, shipping projects and carrying the club forward.',
+  },
+  {
+    mark: '02',
+    value: '1,200+',
+    suffix: 'students',
+    title: 'AWS Builder Connect',
+    text: 'Helped SUIIT students register on the AWS Builder Center platform and step into the wider developer ecosystem.',
+  },
+  {
+    mark: '03',
+    value: '56',
+    suffix: 'squads',
+    title: 'CloneFest 2.0',
+    text: 'An open-source sprint where teams studied existing software and reimagined what it could become.',
+  },
+  {
+    mark: '04',
+    value: '₹30k',
+    suffix: 'prize pool',
+    title: 'Voyage to Ithaca CTF',
+    text: 'A tenth-anniversary capture-the-flag challenge spanning cryptography, forensics, reverse engineering and binary exploitation.',
+  },
+  {
+    mark: '05',
+    value: '50+',
+    suffix: 'artworks',
+    title: 'Interactive canvas',
+    text: 'A live 3D gallery that turns club memories and student creativity into an explorable tunnel of artwork.',
+  },
+  {
+    mark: '06',
+    value: '6',
+    suffix: 'verticals',
+    title: 'Technical tracks',
+    text: 'AI/ML, Blockchain, Competitive Programming, Cybersecurity, Development and Design give every learner a place.',
+  },
+];
+
+export const PROJECTS = [
+  {
+    title: 'HackVerse 2.0',
+    tag: 'Hackathon',
+    description:
+      'A full-day hackathon at SUIIT bringing student builders together to turn ideas into working projects under pressure.',
+    stat: '₹15,000 prize pool',
+    period: 'Feb 2026',
+  },
+  {
+    title: 'Voyage to Ithaca CTF',
+    tag: 'Capture The Flag',
+    description:
+      'A tenth-anniversary cybersecurity competition inspired by Homer’s Odyssey, with challenges from cryptography to binary exploitation.',
+    stat: '₹30,000 prize pool',
+    period: 'Oct 2026',
+  },
+  {
+    title: 'Tech Parliament 2026',
+    tag: 'Campus Tech Event',
+    description:
+      'A day where ideas collide and reasoning prevails, hosted with AWS SBG SUIIT to explore the technology shaping our future.',
+    stat: 'Seminar Hall',
+    period: 'Oct 2026',
+  },
+  {
+    title: 'Startup Bootcamp',
+    tag: 'Innovation Programme',
+    description:
+      'An innovation and startup awareness bootcamp with FTBI, MCL and SUIIT Innovation Club for aspiring founders and builders.',
+    stat: 'MCL Startup Yatra',
+    period: 'Sep 2026',
+  },
+  {
+    title: 'CloneFest 2.0',
+    tag: 'Open Source Sprint',
+    description:
+      'Fifty-six squads came together to understand real software, reimagine its possibilities and build open-source engineering skills.',
+    stat: '56 squads',
+    period: '2026',
+  },
+  {
+    title: 'CodePulse 2026',
+    tag: 'Coding Assessment',
+    description:
+      'A company-style coding assessment organised with HackerRank SUIIT that brought three batches together to solve algorithmic problems.',
+    stat: '3 batches',
+    period: '2026',
+  },
+  {
+    title: 'AWS Builder Connect',
+    tag: 'Community Drive',
+    description:
+      'A campus-wide drive that helped more than 1,200 SUIIT students register on the AWS Builder Center platform.',
+    stat: '1,200+ students',
+    period: '2026',
+  },
+  {
+    title: 'Genisys Website & Canvas',
+    tag: 'Open Source Project',
+    description:
+      'A custom Vite and Three.js experience with an interactive infinite artwork canvas, live events, gallery and this site.',
+    stat: '50+ artworks',
+    period: 'Live',
+  },
 ];
 
 export const MEMBERS = [
@@ -163,7 +264,7 @@ export const PAGE_TITLES = {
   '/about': 'About — Genisys',
   '/team': 'Team — Genisys',
   '/members': 'Members — Genisys',
-  '/leaderboard': 'Leaderboard — Genisys',
+  '/achievements': 'Achievements — Genisys',
   '/events': 'Events — Genisys',
   '/gallery': 'Gallery — Genisys',
   '/contact': 'Contact — Genisys',

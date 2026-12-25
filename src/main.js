@@ -13,7 +13,8 @@ import {
   VERTICALS,
   STATS,
   TEAM,
-  LEADERBOARD,
+  ACHIEVEMENTS,
+  PROJECTS,
   MEMBERS,
   TIMELINE,
   PAGE_TITLES,
@@ -22,6 +23,7 @@ import { InfiniteCanvas } from './scene.js';
 import { ANNIVERSARY_SPARKS } from './anniversarySparks.js';
 import { initScrollUI, initRouteAnimations, prefersReducedMotion } from './animations.js';
 import { mountGooeyNav } from './GooeyNavMount.jsx';
+import { mountCardSwap } from './CardSwapMount.jsx';
 
 /* ------------------------------------------------------------------ */
 /*  Small helpers                                                      */
@@ -463,38 +465,46 @@ function renderMembers() {
     <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.1">
       <div class="cc-grid cc-grid-3">${cards}</div>
     </section>
-    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/leaderboard">See the leaderboard →</a><a class="cc-btn-ghost" href="/contact">Get involved →</a></section>
+    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/achievements">See our achievements →</a><a class="cc-btn-ghost" href="/contact">Get involved →</a></section>
   </div>
 </div>`;
 }
 
-function renderLeaderboard() {
-  const max = Math.max(...LEADERBOARD.map((entry) => entry.points), 1);
-  const rows = LEADERBOARD.map((entry) => {
-    const pct = Math.max(8, Math.round((entry.points / max) * 100));
-    return `<div class="cc-leader-row">
-      <div class="cc-leader-rank">#${pad2(entry.rank)}</div>
-      <span class="cc-avatar cc-leader-avatar">${esc(initialsOf(entry.name))}</span>
-      <div class="cc-leader-main">
-        <div class="cc-leader-name">${esc(entry.name)}<span class="cc-chip">${esc(entry.badge)}</span></div>
-        <div class="cc-leader-trail">${esc(entry.trail)}</div>
-        <div class="cc-bar"><span style="width:${pct}%"></span></div>
-      </div>
-      <div class="cc-leader-points">${entry.points.toLocaleString('en-IN')}<small>credits</small></div>
-    </div>`;
-  }).join('');
+function renderAchievements() {
+  const cards = ACHIEVEMENTS.map(
+    (item, i) => `<article class="cc-achievement-card cc-glass cc-card-hover cc-reveal-card" data-reveal data-reveal-threshold="0.1" style="--reveal-delay:${(i * 0.05).toFixed(2)}s">
+      <div class="cc-item-top"><span class="cc-item-mark">${esc(item.mark)}</span><span class="cc-chip">Achievement</span></div>
+      <div class="cc-achievement-value">${esc(item.value)}<small>${esc(item.suffix)}</small></div>
+      <h3 class="cc-item-title">${esc(item.title)}</h3>
+      <p class="cc-item-text">${esc(item.text)}</p>
+    </article>`
+  ).join('');
 
   return `<div class="cc-subpage">
   ${subpageHero({
-    kicker: 'Leaderboard · Credbits',
-    titleHtml: 'Hall of <em>Credbits</em>',
-    lead: 'Credbits reward contributions to the club — attending, managing and hosting events, building tools and helping others learn. Points count toward merchandise and next year’s core team selections.',
+    kicker: 'Achievements · Impact',
+    titleHtml: 'Milestones we <em>built</em>',
+    lead: 'From hackathons and CTFs to open-source sprints and campus-wide drives, here is what the Genisys community has achieved together — and the projects that carry that story forward.',
   })}
   <div class="${container} pb-20 cc-stack">
-    <section class="cc-reveal-section cc-glass cc-leaderboard" data-reveal data-reveal-threshold="0.1">${rows}</section>
-    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/events">Earn Credbits at events →</a><a class="cc-btn-ghost" href="/team">Meet the team →</a></section>
+    <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.1">
+      ${sectionHead('By the numbers', 'Achievements at a <em>glance</em>')}
+      <div class="cc-grid cc-grid-3">${cards}</div>
+    </section>
+    <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.1">
+      ${sectionHead('Projects & initiatives', 'Things we have <em>shipped</em>')}
+      <p class="cc-lede">Drag the front card, use the arrow keys, or let the stack cycle through the events and projects Genisys has built.</p>
+      <div id="cc-projects-swap" class="cc-projects-swap" aria-label="Genisys projects"></div>
+    </section>
+    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/events">Explore events →</a><a class="cc-btn-ghost" href="/team">Meet the team →</a></section>
   </div>
 </div>`;
+}
+
+function setupAchievements(root) {
+  const swap = root.querySelector('#cc-projects-swap');
+  if (!swap) return null;
+  return mountCardSwap(swap, PROJECTS);
 }
 
 function renderEventsPage() {
@@ -900,7 +910,13 @@ function resolveRoute(path) {
   if (path === '/about') return { title: PAGE_TITLES[path], html: `${renderAbout()}${footerHTML()}` };
   if (path === '/team') return { title: PAGE_TITLES[path], html: `${renderTeam()}${footerHTML()}` };
   if (path === '/members') return { title: PAGE_TITLES[path], html: `${renderMembers()}${footerHTML()}` };
-  if (path === '/leaderboard') return { title: PAGE_TITLES[path], html: `${renderLeaderboard()}${footerHTML()}` };
+  if (path === '/achievements') {
+    return {
+      title: PAGE_TITLES[path],
+      html: `${renderAchievements()}${footerHTML()}`,
+      setup: setupAchievements,
+    };
+  }
   if (path === '/events') return { title: PAGE_TITLES[path], html: `${renderEventsPage()}${footerHTML()}` };
   if (path === '/gallery') {
     return { title: PAGE_TITLES[path], html: `${renderGallery()}${footerHTML()}`, setup: setupGalleryLightbox };
@@ -961,7 +977,11 @@ function updateNav(path) {
 }
 
 function renderRoute(path) {
-  const normalized = normalizePath(path);
+  let normalized = normalizePath(path);
+  if (normalized === '/leaderboard') {
+    normalized = '/achievements';
+    history.replaceState({}, '', normalized);
+  }
   currentPath = normalized;
 
   if (routeCleanup) {

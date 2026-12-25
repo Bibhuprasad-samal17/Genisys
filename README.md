@@ -11,6 +11,7 @@ Built as a lightweight single-page application using **Vite** and **Three.js**, 
 - **Bundler / Dev Server**: [Vite](https://vite.dev/) (`^7.2.2`)
 - **3D WebGL Canvas**: [Three.js](https://threejs.org/) (`^0.181.0`)
 - **Nav Bar**: [React](https://react.dev/) + React Bits `GooeyNav` component (mounted as an island inside the vanilla JS shell)
+- **Achievements Projects**: React Bits `CardSwap` component with `@hugeicons/react` + `@hugeicons/core-free-icons`
 - **Styling**: Custom CSS variables (`src/styles.css`) + pre-compiled utility stylesheet (`public/site.css`)
 - **Routing**: Lightweight client-side History API router in `src/main.js`
 - **Fonts**: Self-hosted local fonts (`Clash Display`, `Geist Mono`, `Unbounded`, `Silkscreen`, `Orbitron`)
@@ -91,6 +92,9 @@ genisys/
 │   ├── GooeyNav.jsx            # React Bits GooeyNav component (WebGL gooey pill nav)
 │   ├── GooeyNav.css            # GooeyNav component styles
 │   ├── GooeyNavMount.jsx       # Mounts GooeyNav into the desktop header with site palette
+│   ├── CardSwap.jsx            # React Bits CardSwap component (project card stack)
+│   ├── CardSwap.css            # CardSwap component styles
+│   ├── CardSwapMount.jsx       # Mounts CardSwap on the Achievements page
 │   └── styles.css              # Theme color palette overrides, custom components, layout & animations
 │
 └── dist/                       # Generated production build output (created by `npm run build`)
