@@ -4,6 +4,8 @@ import {
   ARTWORKS,
   NAV_LINKS,
   CONTACT_LINK,
+  CONTACT_EMAIL,
+  GMAIL_COMPOSE_BASE,
   SOCIALS,
   CONTRIBUTORS,
   EVENTS,
@@ -309,7 +311,7 @@ function footerHTML() {
     <p class="mt-7 md:mt-10 text-center font-mono text-[0.7rem] sm:text-xs md:text-sm tracking-[0.2em] uppercase text-white/45" style="max-width:56rem;margin-left:auto;margin-right:auto">Genisys — The Web and Coding Society of Sambalpur University Institute Of Information Technology</p>
     <div class="mt-8 md:mt-10 flex justify-center gap-3 md:gap-4">${socials}</div>
     <div class="mt-9 md:mt-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-xs tracking-wider text-white/45">
-      <a href="mailto:genisys.codingclub@suiit.ac.in" class="nav-link hover:text-site-400 transition-colors duration-200">genisys.codingclub@suiit.ac.in</a>
+      <a href="${esc(GMAIL_COMPOSE_BASE)}" target="_blank" rel="noopener noreferrer" class="nav-link hover:text-site-400 transition-colors duration-200">${esc(CONTACT_EMAIL)}</a>
       <span class="text-white/15">/</span>
       <a href="https://maps.google.com/?q=Sambalpur+University+Institute+of+Information+Technology+Burla+Sambalpur" target="_blank" rel="noopener noreferrer" class="nav-link hover:text-site-400 transition-colors duration-200">Sambalpur University Institute of Information Technology, Burla, Sambalpur</a>
     </div>
@@ -786,7 +788,7 @@ function renderContact() {
       <aside class="cc-contact-info cc-glass cc-pad">
         <div class="cc-contact-block">
           <div class="cc-meta-label">Email</div>
-          <a class="cc-contact-link" href="mailto:genisys.codingclub@suiit.ac.in">genisys.codingclub@suiit.ac.in</a>
+          <a class="cc-contact-link" href="${esc(GMAIL_COMPOSE_BASE)}" target="_blank" rel="noopener noreferrer">${esc(CONTACT_EMAIL)}</a>
         </div>
         <div class="cc-contact-block">
           <div class="cc-meta-label">Find us</div>
@@ -811,7 +813,8 @@ function renderContact() {
         <label class="cc-field">Message
           <textarea class="cc-input" name="message" rows="6" required placeholder="What would you like to build with us?"></textarea>
         </label>
-        <p class="cc-form-note">This form is local-only and composes an email in your default mail app — no data leaves this page.</p>
+        <input type="text" name="_honey" class="cc-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="cc-form-note">This form opens Gmail with your message pre-filled and addressed to genisys.codingclub@suiit.ac.in — you’ll send it from your own inbox.</p>
         <div class="cc-form-status" data-form-status role="status" aria-live="polite"></div>
         <button type="submit" class="cc-btn-primary">Send message →</button>
       </form>
@@ -825,6 +828,12 @@ function setupContactForm(root) {
   if (!form) return null;
   const status = form.querySelector('[data-form-status]');
 
+  const setStatus = (message, type = '') => {
+    if (!status) return;
+    status.textContent = message;
+    status.dataset.state = type;
+  };
+
   const onSubmit = (e) => {
     e.preventDefault();
     const data = new FormData(form);
@@ -833,19 +842,24 @@ function setupContactForm(root) {
     const message = String(data.get('message') || '').trim();
 
     if (!name || !email || !message) {
-      if (status) status.textContent = 'Please fill in your name, email and message.';
+      setStatus('Please fill in your name, email and message.', 'error');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      if (status) status.textContent = 'Please enter a valid email address.';
+      setStatus('Please enter a valid email address.', 'error');
       return;
     }
 
     const subject = `Hello from ${name}`;
     const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    const mailto = `mailto:genisys.codingclub@suiit.ac.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    if (status) status.textContent = 'Opening your mail client…';
-    window.location.href = mailto;
+    const gmailUrl = `${GMAIL_COMPOSE_BASE}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    if (opened) {
+      setStatus('Gmail opened in a new tab with your message ready to send.', 'success');
+    } else {
+      setStatus(`Couldn’t open Gmail automatically. Please allow pop-ups or email us directly at ${CONTACT_EMAIL}.`, 'error');
+    }
   };
 
   form.addEventListener('submit', onSubmit);

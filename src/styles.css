@@ -1634,6 +1634,20 @@ textarea.cc-input {
   color: rgb(147 197 253 / 0.9);
   min-height: 1.1em;
 }
+.cc-form-status[data-state='success'] {
+  color: #5BC0BE;
+}
+.cc-form-status[data-state='error'] {
+  color: #fca5a5;
+}
+.cc-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
 
 /* 404 */
 .cc-404 {

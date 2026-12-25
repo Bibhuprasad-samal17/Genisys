@@ -136,7 +136,8 @@ The site uses a cohesive dark navy & teal palette defined in `src/styles.css` (o
 
 ## Contact & Socials
 
-- **Email**: [genisys.codingclub@suiit.ac.in](mailto:genisys.codingclub@suiit.ac.in)
+- **Contact form**: Submitting the form on `/contact` opens Gmail compose in a new tab with the subject filled in and addressed to `genisys.codingclub@suiit.ac.in`, with the sender's name, email and message pre-filled in the body. The visitor sends the email from their own Gmail account.
+- **Email links**: Clicking the `genisys.codingclub@suiit.ac.in` address anywhere on the site (contact page, footer, social icon) opens Gmail compose in a new tab addressed to the club, so the visitor can send from their own account.
 - **Instagram**: [instagram.com/genisys_suiit](https://www.instagram.com/genisys_suiit/)
 - **LinkedIn**: [linkedin.com/company/genisys-suiit](https://www.linkedin.com/company/genisys-suiit/)
 - **GitHub**: [github.com/genisys-suiit](https://github.com/genisys-suiit)

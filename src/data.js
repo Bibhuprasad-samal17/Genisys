@@ -14,6 +14,8 @@ export const NAV_LINKS = [
 ];
 
 export const CONTACT_LINK = { label: './contact', href: '/contact' };
+export const CONTACT_EMAIL = 'genisys.codingclub@suiit.ac.in';
+export const GMAIL_COMPOSE_BASE = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}`;
 
 export const SOCIALS = [
   {
@@ -33,7 +35,7 @@ export const SOCIALS = [
   },
   {
     label: 'Email',
-    href: 'mailto:genisys.codingclub@suiit.ac.in',
+    href: GMAIL_COMPOSE_BASE,
     icon: 'mail',
   },
 ];
