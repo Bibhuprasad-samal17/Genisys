@@ -961,21 +961,6 @@ html.cc-menu-open {
 }
 
 /* members avatar */
-.cc-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 999px;
-  font-family: 'Unbounded', sans-serif;
-  font-weight: 700;
-  font-size: 0.8rem;
-  color: #fff;
-  background: linear-gradient(135deg, #1d4ed8, #0b1c4d);
-  border: 1px solid rgb(96 165 250 / 0.4);
-  flex-shrink: 0;
-}
 
 /* team bar for leaderboard */
 .cc-bar {
@@ -1310,32 +1295,208 @@ body.cc-explore-open {
 }
 
 /* members */
-.cc-member-card {
-  padding: 1.35rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
+.cc-members-mount {
+  width: 100%;
+}
+.cc-members-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.65rem);
+  align-items: start;
+}
+.cc-member-card-shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  container-type: inline-size;
+}
+.cc-member-reflective {
+  width: 100%;
   height: 100%;
 }
-.cc-member-info {
-  flex: 1 1 0;
-  min-width: 0;
+.cc-member-reflective .reflective-card__body {
+  background: #1C2541;
+}
+.cc-member-reflective .reflective-card__content {
+  padding: clamp(0.9rem, 5.2cqw, 1.45rem);
+}
+.cc-member-card__content {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: clamp(0.65rem, 3.4cqw, 1rem);
+  height: 100%;
+  min-height: 0;
 }
-.cc-member-name {
+.cc-member-card__portrait {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: clamp(0.9rem, 4.8cqw, 1.25rem);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(160deg, rgba(91, 192, 190, 0.16), rgba(11, 19, 43, 0.9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 24px -16px rgba(0, 0, 0, 0.8);
+}
+.cc-member-card__portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 48%, rgba(11, 19, 43, 0.72) 100%);
+  pointer-events: none;
+}
+.cc-member-card__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cc-member-reflective:hover .cc-member-card__portrait img {
+  transform: scale(1.045);
+}
+.cc-member-card__vertical {
+  position: absolute;
+  left: clamp(0.55rem, 2.8cqw, 0.8rem);
+  bottom: clamp(0.55rem, 2.8cqw, 0.8rem);
+  z-index: 1;
+  max-width: calc(100% - 1.1rem);
+  padding: 0.32rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid rgba(91, 192, 190, 0.35);
+  background: rgba(11, 19, 43, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #d7f5f4;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: clamp(0.5rem, 2.3cqw, 0.62rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cc-member-card__meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 2.4cqw, 0.8rem);
+  flex: none;
+}
+.cc-member-card__identity {
+  min-width: 0;
+}
+.cc-member-card__name {
+  margin: 0;
   font-family: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
-  font-size: 1.2rem;
+  font-size: clamp(1.05rem, 6.2cqw, 1.55rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #fff;
+  text-wrap: balance;
+}
+.cc-member-card__handle {
+  margin: 0.35rem 0 0;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: clamp(0.56rem, 2.8cqw, 0.7rem);
+  line-height: 1.4;
+  color: rgba(215, 245, 244, 0.62);
+  overflow-wrap: anywhere;
+}
+.cc-member-card__socials {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.35rem, 1.8cqw, 0.5rem);
+  flex: none;
+}
+.cc-member-card__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2rem, 10.5cqw, 2.65rem);
+  height: clamp(2rem, 10.5cqw, 2.65rem);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(11, 19, 43, 0.62);
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.cc-member-card__social svg {
+  display: block;
+  width: 46%;
+  height: 46%;
+}
+.cc-member-card__social:hover,
+.cc-member-card__social:focus-visible {
+  transform: translateY(-2px);
   color: #fff;
 }
-.cc-member-handle {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 0.72rem;
-  color: rgb(147 197 253 / 0.8);
-  overflow-wrap: anywhere;
+.cc-member-card__social:focus-visible {
+  outline: 2px solid #5BC0BE;
+  outline-offset: 3px;
+}
+.cc-member-card__social--linkedin:hover,
+.cc-member-card__social--linkedin:focus-visible {
+  background: #0A66C2;
+  border-color: rgba(125, 211, 252, 0.75);
+  box-shadow: 0 8px 20px -8px rgba(10, 102, 194, 0.85);
+}
+.cc-member-card__social--whatsapp:hover,
+.cc-member-card__social--whatsapp:focus-visible {
+  background: #1FA855;
+  border-color: rgba(134, 239, 172, 0.75);
+  box-shadow: 0 8px 20px -8px rgba(31, 168, 85, 0.85);
+}
+@media (max-width: 1399px) {
+  .cc-members-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .cc-members-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .cc-members-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+  .cc-member-card-shell {
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+}
+@container (max-width: 300px) {
+  .cc-member-card__meta {
+    gap: 0.4rem;
+  }
+  .cc-member-card__social {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+  .cc-member-card__handle {
+    font-size: 0.54rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-member-card__portrait img,
+  .cc-member-card__social {
+    transition: none;
+  }
+  .cc-member-reflective:hover .cc-member-card__portrait img {
+    transform: none;
+  }
+  .cc-member-card__social:hover,
+  .cc-member-card__social:focus-visible {
+    transform: none;
+  }
 }
 .cc-chip-row {
   display: flex;

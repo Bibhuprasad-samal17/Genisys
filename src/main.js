@@ -21,6 +21,7 @@ import { InfiniteCanvas } from './scene.js';
 import { initScrollUI, initRouteAnimations, prefersReducedMotion } from './animations.js';
 import { mountGooeyNav } from './GooeyNavMount.jsx';
 import { mountCardSwap } from './CardSwapMount.jsx';
+import { mountMembers } from './MembersMount.jsx';
 import { mountInfiniteGallery } from './InfiniteGalleryMount.jsx';
 import { mountShapeGrid } from './ShapeGridMount.jsx';
 import { mountEventModalCards } from './ModalCardsMount.jsx';
@@ -35,15 +36,6 @@ import { mountRouteTechText } from './TechTextMount.jsx';
 const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (value = '') => String(value).replace(/[&<>"']/g, (ch) => ESC_MAP[ch]);
 const pad2 = (n) => String(n).padStart(2, '0');
-
-const initialsOf = (name) =>
-  String(name)
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0] || '')
-    .join('')
-    .toUpperCase();
 
 /* ------------------------------------------------------------------ */
 /*  Inline SVG icons                                                   */
@@ -368,17 +360,6 @@ function renderAbout() {
 }
 
 function renderMembers() {
-  const cards = MEMBERS.map(
-    (member, i) => `<article class="cc-member-card cc-glass cc-card-hover cc-reveal-card" data-reveal data-reveal-threshold="0.1" style="--reveal-delay:${(i * 0.04).toFixed(2)}s">
-      <span class="cc-avatar">${esc(initialsOf(member.name))}</span>
-      <div class="cc-member-info">
-        <h3 class="cc-member-name">${esc(member.name)}</h3>
-        <div class="cc-member-handle">@${esc(member.handle)}</div>
-        <div class="cc-chip-row"><span class="cc-chip">${esc(member.year)}</span><span class="cc-chip">${esc(member.vertical)}</span></div>
-      </div>
-    </article>`
-  ).join('');
-
   const chips = VERTICALS.map((v) => `<span class="cc-chip">${esc(v.name)}</span>`).join('');
 
   return `<div class="cc-subpage">
@@ -392,12 +373,18 @@ function renderMembers() {
       ${sectionHead('Across verticals', 'Everyone has a <em>place</em>')}
       <div class="cc-chip-row">${chips}</div>
     </section>
-    <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.1">
-      <div class="cc-grid cc-grid-3">${cards}</div>
+    <section class="cc-reveal-section cc-members-section" data-reveal data-reveal-threshold="0.1">
+      <div id="cc-members-grid" class="cc-members-mount" aria-label="Genisys members"></div>
     </section>
     <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/achievements">See our achievements →</a><a class="cc-btn-ghost" href="/contact">Get involved →</a></section>
   </div>
 </div>`;
+}
+
+function setupMembers(root) {
+  const mount = root.querySelector('#cc-members-grid');
+  if (!mount) return null;
+  return mountMembers(mount, MEMBERS);
 }
 
 function renderAchievements() {
@@ -752,7 +739,13 @@ function resolveRoute(path) {
   }
 
   if (path === '/about') return { title: PAGE_TITLES[path], html: `${renderAbout()}${footerHTML()}` };
-  if (path === '/members') return { title: PAGE_TITLES[path], html: `${renderMembers()}${footerHTML()}` };
+  if (path === '/members') {
+    return {
+      title: PAGE_TITLES[path],
+      html: `${renderMembers()}${footerHTML()}`,
+      setup: setupMembers,
+    };
+  }
   if (path === '/achievements') {
     return {
       title: PAGE_TITLES[path],
