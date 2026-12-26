@@ -27,6 +27,7 @@ import { mountInfiniteGallery } from './InfiniteGalleryMount.jsx';
 import { mountShapeGrid } from './ShapeGridMount.jsx';
 import { mountEventModalCards } from './ModalCardsMount.jsx';
 import { mountSplitFlapText } from './SplitFlapTextMount.jsx';
+import { mountFooterOrbital } from './OrbitalTypeMount.jsx';
 import { mountRouteTechText } from './TechTextMount.jsx';
 
 /* ------------------------------------------------------------------ */
@@ -264,6 +265,17 @@ function footerHTML() {
       <div aria-hidden="true" data-footer-wordmark data-tech-wordmark class="footer-wordmark cc-footer-wordmark font-pixel font-bold text-center text-white whitespace-nowrap leading-[0.85]"></div>
     </a>
     <p class="mt-7 md:mt-10 text-center font-mono text-[0.7rem] sm:text-xs md:text-sm tracking-[0.2em] uppercase text-white/45" style="max-width:56rem;margin-left:auto;margin-right:auto">Genisys — The Web and Coding Society of Sambalpur University Institute Of Information Technology</p>
+    <div class="cc-footer-orbital">
+      <div class="cc-footer-orbital__stage">
+        <div class="cc-footer-orbital__glow" aria-hidden="true"></div>
+        <div class="cc-footer-orbital__mount" data-footer-orbital></div>
+      </div>
+      <div class="cc-footer-orbital__meta" aria-hidden="true">
+        <span class="cc-footer-orbital__line"></span>
+        <span class="cc-footer-orbital__hint">Drag to spin the globe</span>
+        <span class="cc-footer-orbital__line"></span>
+      </div>
+    </div>
     <div class="mt-8 md:mt-10 flex justify-center gap-3 md:gap-4">${socials}</div>
     <div class="mt-9 md:mt-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-xs tracking-wider text-white/45">
       <a href="${esc(GMAIL_COMPOSE_BASE)}" target="_blank" rel="noopener noreferrer" class="nav-link hover:text-site-400 transition-colors duration-200">${esc(CONTACT_EMAIL)}</a>
@@ -832,6 +844,7 @@ let scene = null;
 let routeAnim = null;
 let routeCleanup = null;
 let routeTechCleanup = null;
+let footerOrbitalCleanup = null;
 let preloaderCleanup = null;
 let exploring = false;
 let menuOpen = false;
@@ -893,6 +906,14 @@ function renderRoute(path) {
     }
     routeTechCleanup = null;
   }
+  if (footerOrbitalCleanup) {
+    try {
+      footerOrbitalCleanup();
+    } catch (err) {
+      console.error('Orbital Type cleanup failed', err);
+    }
+    footerOrbitalCleanup = null;
+  }
 
   const routeRoot = document.getElementById('cc-route');
   if (!routeRoot) return;
@@ -903,6 +924,7 @@ function renderRoute(path) {
   window.scrollTo(0, 0);
 
   routeTechCleanup = mountRouteTechText(routeRoot);
+  footerOrbitalCleanup = mountFooterOrbital(routeRoot);
   routeAnim = initRouteAnimations(routeRoot);
   if (resolved.setup) {
     try {
@@ -1329,6 +1351,7 @@ function boot() {
   window.addEventListener('pagehide', () => {
     if (scene && typeof scene.dispose === 'function') scene.dispose();
     if (typeof routeTechCleanup === 'function') routeTechCleanup();
+    if (typeof footerOrbitalCleanup === 'function') footerOrbitalCleanup();
     if (typeof preloaderCleanup === 'function') preloaderCleanup();
   });
 
