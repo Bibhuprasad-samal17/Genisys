@@ -508,14 +508,6 @@ html.cc-modal-open #cc-desktop-header {
   color: rgba(255, 255, 255, 0.74);
 }
 
-.cc-mc-prose .cc-mc-prose-heading {
-  color: #ffffff;
-}
-
-.cc-mc-prose .cc-mc-prose-heading .cc-tech-heading {
-  --tech-line-height: 1.24em;
-}
-
 .cc-mc-prose > * + * {
   margin-top: 1rem;
 }

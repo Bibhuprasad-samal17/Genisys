@@ -6,12 +6,8 @@ import { ANNIVERSARY_SPARKS } from './anniversarySparks.js';
 
 const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 
-function normalizeText(value) {
-  return String(value || '').replace(/\s+/g, ' ').trim();
-}
-
-// Turn the markdown-rendered event HTML into React nodes so prose headings can
-// use the same TechText treatment as the rest of the site.
+// Turn the markdown-rendered event HTML into React nodes. Content headings stay
+// plain headings — the TechText effect is reserved for page headings.
 function renderProseHtml(html) {
   if (!html) return null;
   const doc = new DOMParser().parseFromString(`<div id="cc-prose-root">${html}</div>`, 'text/html');
@@ -25,20 +21,6 @@ function renderProseHtml(html) {
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return null;
     const tag = node.tagName.toLowerCase();
-    if (/^h[1-6]$/.test(tag)) {
-      const text = normalizeText(node.textContent);
-      if (!text) return null;
-      return (
-        <TechTextHeading
-          key={`h-${index}`}
-          as={tag}
-          text={text}
-          className={`cc-mc-prose-heading cc-mc-prose-heading--${tag}`}
-          interactive={false}
-          maxLines={3}
-        />
-      );
-    }
     if (VOID_TAGS.has(tag)) return createElement(tag, { key: `el-${index}` });
     return createElement(tag, {
       key: `el-${index}`,

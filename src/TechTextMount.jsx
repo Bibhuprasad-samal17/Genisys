@@ -203,8 +203,8 @@ export function headingOptions(text, el) {
   };
 }
 
-// React-rendered headings (event cards, modal titles, modal prose) use this
-// component so they get the same TechText treatment as route-rendered headings.
+// React-rendered headings (event cards, modal titles) use this component so
+// they get the same TechText treatment as route-rendered page headings.
 export function TechTextHeading({
   text,
   as: Tag = 'h3',
@@ -291,8 +291,14 @@ export function mountRouteTechText(root) {
     );
   }
 
+  // Only page headings get the TechText effect; headings inside prose/content
+  // (event write-ups, modal descriptions) stay as regular headings.
   const headings = Array.from(root.querySelectorAll('h1, h2, h3, h4, h5, h6')).filter(
-    (el) => !el.closest('.tech-text') && !el.closest('[data-tech-skip]') && !el.closest('[data-footer-wordmark]')
+    (el) =>
+      !el.closest('.tech-text') &&
+      !el.closest('.cc-prose') &&
+      !el.closest('[data-tech-skip]') &&
+      !el.closest('[data-footer-wordmark]')
   );
 
   for (const el of headings) {
