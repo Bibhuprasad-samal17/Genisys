@@ -207,41 +207,6 @@ export function mountRouteTechText(root) {
   if (!root) return () => {};
   const cleanups = [];
 
-  const wordmark = root.querySelector('[data-tech-wordmark]');
-  if (wordmark) {
-    cleanups.push(
-      mountTechText(wordmark, {
-        text: 'GENISYS',
-        fontFamily: '"Silkscreen", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-        fontWeight: 700,
-        fontSize: 150,
-        letterSpacing: 0.02,
-        align: 'center',
-        color: '#FFFFFF',
-        accentColor: '#5BC0BE',
-        reveal: 'letter',
-        reach: 260,
-        softness: 0.7,
-        dashLength: 5,
-        dashGap: 3,
-        strokeWidth: 1.5,
-        lineStyle: 'dashed',
-        specks: 18,
-        selection: true,
-        labels: true,
-        draggable: false,
-        bounce: 0.4,
-        sweep: true,
-        speed: 0.85,
-        clickKick: false,
-        intro: 'assemble',
-        introDuration: 1.8,
-        guides: false,
-        className: 'cc-footer-tech'
-      })
-    );
-  }
-
   // Only page headings get the TechText effect. Headings inside prose, cards,
   // boxes and modal panels stay as regular headings.
   const headings = Array.from(root.querySelectorAll('h1, h2, h3, h4, h5, h6')).filter(
@@ -251,8 +216,7 @@ export function mountRouteTechText(root) {
       !el.closest(
         '.cc-item-card, .cc-achievement-card, .cc-member-card, .cc-project-card, .cc-event-card, .cc-card-swap, .cc-mc-panel, .cc-mc-card'
       ) &&
-      !el.closest('[data-tech-skip]') &&
-      !el.closest('[data-footer-wordmark]')
+      !el.closest('[data-tech-skip]')
   );
 
   for (const el of headings) {

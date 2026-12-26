@@ -608,26 +608,10 @@ html[data-theme='blue'] {
 .cc-404-code .cc-tech-heading {
   --tech-line-height: 1.12em;
 }
-.cc-footer-wordmark {
-  position: relative;
-  width: 100%;
-  height: clamp(5rem, 13vw, 12rem);
-}
-.cc-footer-wordmark .tech-text {
-  width: 100%;
-  height: 100%;
-}
-.cc-footer-wordmark .tech-text-canvas {
-  filter: drop-shadow(0 0 14px rgba(58, 80, 107, 0.45)) drop-shadow(0 0 45px rgba(91, 192, 190, 0.35));
-  transition: filter 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.group:hover .cc-footer-wordmark .tech-text-canvas {
-  filter: drop-shadow(0 0 16px rgba(58, 80, 107, 0.55)) drop-shadow(0 0 65px rgba(91, 192, 190, 0.5));
-}
 .cc-footer-orbital {
   width: 100%;
-  max-width: 62rem;
-  margin: clamp(2.25rem, 5vw, 4rem) auto 0;
+  max-width: 72rem;
+  margin: clamp(1.75rem, 4.5vw, 3.5rem) auto 0;
 }
 .cc-footer-orbital__stage {
   position: relative;
@@ -635,7 +619,7 @@ html[data-theme='blue'] {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: clamp(260px, 34vw, 430px);
+  height: clamp(300px, 38vw, 520px);
 }
 .cc-footer-orbital__mount {
   position: relative;
@@ -679,8 +663,11 @@ html[data-theme='blue'] {
   white-space: nowrap;
 }
 @media (max-width: 640px) {
+  .cc-footer-orbital {
+    margin-top: 1.25rem;
+  }
   .cc-footer-orbital__stage {
-    height: clamp(240px, 72vw, 320px);
+    height: clamp(250px, 76vw, 340px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
