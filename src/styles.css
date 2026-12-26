@@ -543,7 +543,7 @@ html[data-theme='blue'] {
   pointer-events: none;
 }
 
-/* TechText headings, preloader wordmark and footer wordmark */
+/* TechText headings and footer wordmark */
 .cc-tech-sr {
   position: absolute;
   width: 1px;
@@ -624,10 +624,6 @@ html[data-theme='blue'] {
 .group:hover .cc-footer-wordmark .tech-text-canvas {
   filter: drop-shadow(0 0 16px rgba(58, 80, 107, 0.55)) drop-shadow(0 0 65px rgba(91, 192, 190, 0.5));
 }
-.cc-preloader-tech {
-  cursor: default !important;
-}
-
 /* hide scrollbar on menu-open */
 body.cc-menu-open,
 html.cc-menu-open {

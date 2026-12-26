@@ -26,7 +26,8 @@ import { mountCardSwap } from './CardSwapMount.jsx';
 import { mountInfiniteGallery } from './InfiniteGalleryMount.jsx';
 import { mountShapeGrid } from './ShapeGridMount.jsx';
 import { mountEventModalCards } from './ModalCardsMount.jsx';
-import { mountRouteTechText, mountTechText } from './TechTextMount.jsx';
+import { mountSplitFlapText } from './SplitFlapTextMount.jsx';
+import { mountRouteTechText } from './TechTextMount.jsx';
 
 /* ------------------------------------------------------------------ */
 /*  Small helpers                                                      */
@@ -831,7 +832,7 @@ let scene = null;
 let routeAnim = null;
 let routeCleanup = null;
 let routeTechCleanup = null;
-let preloaderTechCleanup = null;
+let preloaderCleanup = null;
 let exploring = false;
 let menuOpen = false;
 let currentPath = null;
@@ -1205,53 +1206,46 @@ function finishPreloader() {
   document.documentElement.classList.remove('cc-loading');
   const preloader = document.getElementById('cc-preloader');
   if (!preloader) {
-    if (typeof preloaderTechCleanup === 'function') {
-      preloaderTechCleanup();
-      preloaderTechCleanup = null;
+    if (typeof preloaderCleanup === 'function') {
+      preloaderCleanup();
+      preloaderCleanup = null;
     }
     return;
   }
   preloader.classList.add('cc-preloader--leave');
   window.setTimeout(() => {
-    if (typeof preloaderTechCleanup === 'function') {
-      preloaderTechCleanup();
-      preloaderTechCleanup = null;
+    if (typeof preloaderCleanup === 'function') {
+      preloaderCleanup();
+      preloaderCleanup = null;
     }
     if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
   }, 750);
 }
 
-function initPreloaderTech() {
-  const mount = document.getElementById('cc-preloader-tech');
+function initPreloader() {
+  const mount = document.getElementById('cc-preloader-wordmark');
   if (!mount) return;
-  preloaderTechCleanup = mountTechText(mount, {
+  preloaderCleanup = mountSplitFlapText(mount, {
     text: 'GENISYS',
-    fontFamily: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-    fontWeight: 800,
-    fontSize: 110,
-    letterSpacing: 0.12,
+    flipDuration: 0.1,
+    stagger: 0.065,
+    cycleDelay: 2400,
+    charset: 'alphanumeric',
+    flipsPerChar: 6,
     align: 'center',
-    color: '#FFFFFF',
-    accentColor: '#5BC0BE',
-    reveal: 'letter',
-    reach: 140,
-    softness: 0.7,
-    dashLength: 4,
-    dashGap: 2,
-    strokeWidth: 1.5,
-    lineStyle: 'dashed',
-    specks: 14,
-    selection: true,
-    labels: false,
-    draggable: false,
-    bounce: 0.3,
-    sweep: true,
-    speed: 1.1,
-    clickKick: false,
-    intro: 'assemble',
-    introDuration: 1.5,
-    guides: false,
-    className: 'cc-preloader-tech'
+    tileStyle: 'board',
+    tileColor: '#1C2541',
+    textColor: '#5BC0BE',
+    glare: 0.35,
+    depth: 0.6,
+    tileRadius: 'clamp(6px, 1.1vw, 11px)',
+    gap: 'clamp(4px, 0.8vw, 8px)',
+    fontSize: 'clamp(2rem, 8.6vw, 4.4rem)',
+    loop: false,
+    padTo: 7,
+    intro: true,
+    order: 'left',
+    className: 'cc-preloader-flap'
   });
 }
 
@@ -1321,7 +1315,7 @@ function updateHeroScroll() {
 }
 
 function boot() {
-  initPreloaderTech();
+  initPreloader();
   renderShell();
   scrollUI = initScrollUI();
   renderRoute(location.pathname);
@@ -1335,7 +1329,7 @@ function boot() {
   window.addEventListener('pagehide', () => {
     if (scene && typeof scene.dispose === 'function') scene.dispose();
     if (typeof routeTechCleanup === 'function') routeTechCleanup();
-    if (typeof preloaderTechCleanup === 'function') preloaderTechCleanup();
+    if (typeof preloaderCleanup === 'function') preloaderCleanup();
   });
 
   initScene();
