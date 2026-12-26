@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import TechText from './TechText.jsx';
+import TechText from '../components/TechText.jsx';
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 

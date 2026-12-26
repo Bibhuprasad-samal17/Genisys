@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import ReflectiveCard from './ReflectiveCard.jsx';
+import ReflectiveCard from '../components/ReflectiveCard.jsx';
 
 const CARD_STYLE = {
   '--rc-base': '#1C2541',

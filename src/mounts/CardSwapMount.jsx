@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import CardSwap, { Card } from './CardSwap.jsx';
+import CardSwap, { Card } from '../components/CardSwap.jsx';
 
 const SWAP_CONFIGS = {
   mobile: {

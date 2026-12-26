@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import GooeyNav from './GooeyNav.jsx';
+import GooeyNav from '../components/GooeyNav.jsx';
 
 // Keep the site's #0B132B / #1C2541 / #3A506B / #5BC0BE palette.
 const NAV_THEME = {

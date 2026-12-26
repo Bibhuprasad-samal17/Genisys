@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import SplitFlapText from './SplitFlapText.jsx';
+import SplitFlapText from '../components/SplitFlapText.jsx';
 
 export function mountSplitFlapText(container, props = {}) {
   if (!container) return () => {};

@@ -49,7 +49,7 @@ export const EVENTS = [
     date: 'Oct 7',
     time: '10:00 AM onwards',
     venue: 'Seminar Hall',
-    image: '/images/events/Tech Parliament.png',
+    image: '/images/events/tech-parliament.webp',
     anniversary: false,
     description: EVENT_DESCRIPTIONS.gbm,
     meta: {
@@ -67,7 +67,7 @@ export const EVENTS = [
     date: 'Sep 26',
     time: '2:00 PM - 5:00 PM',
     venue: 'Dr. APJ Abdul Kalam Auditorium',
-    image: '/images/events/FTBI.png',
+    image: '/images/events/ftbi.webp',
     anniversary: false,
     description: EVENT_DESCRIPTIONS.ithaca,
     meta: {
@@ -85,7 +85,7 @@ export const EVENTS = [
     date: 'Feb 23',
     time: 'Full Day',
     venue: 'SUIIT Campus',
-    image: '/images/events/HACKVERSE 2.0.png',
+    image: '/images/events/hackverse-2-0.webp',
     anniversary: false,
     description: EVENT_DESCRIPTIONS.decade,
     meta: {

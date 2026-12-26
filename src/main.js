@@ -16,18 +16,18 @@ import {
   MEMBERS,
   TIMELINE,
   PAGE_TITLES,
-} from './data.js';
-import { InfiniteCanvas } from './scene.js';
-import { initScrollUI, initRouteAnimations, prefersReducedMotion } from './animations.js';
-import { mountGooeyNav } from './GooeyNavMount.jsx';
-import { mountCardSwap } from './CardSwapMount.jsx';
-import { mountMembers } from './MembersMount.jsx';
-import { mountInfiniteGallery } from './InfiniteGalleryMount.jsx';
-import { mountShapeGrid } from './ShapeGridMount.jsx';
-import { mountEventModalCards } from './ModalCardsMount.jsx';
-import { mountSplitFlapText } from './SplitFlapTextMount.jsx';
-import { mountFooterOrbital } from './OrbitalTypeMount.jsx';
-import { mountRouteTechText } from './TechTextMount.jsx';
+} from './data/site.js';
+import { InfiniteCanvas } from './core/scene.js';
+import { initScrollUI, initRouteAnimations, prefersReducedMotion } from './core/animations.js';
+import { mountGooeyNav } from './mounts/GooeyNavMount.jsx';
+import { mountCardSwap } from './mounts/CardSwapMount.jsx';
+import { mountMembers } from './mounts/MembersMount.jsx';
+import { mountInfiniteGallery } from './mounts/InfiniteGalleryMount.jsx';
+import { mountShapeGrid } from './mounts/ShapeGridMount.jsx';
+import { mountEventModalCards } from './mounts/ModalCardsMount.jsx';
+import { mountSplitFlapText } from './mounts/SplitFlapTextMount.jsx';
+import { mountFooterOrbital } from './mounts/OrbitalTypeMount.jsx';
+import { mountRouteTechText } from './mounts/TechTextMount.jsx';
 
 /* ------------------------------------------------------------------ */
 /*  Small helpers                                                      */
@@ -101,10 +101,10 @@ function desktopHeaderHTML(activePath) {
     <nav class="relative isolate flex items-center justify-between gap-2 w-full transition-all duration-500 p-0 overflow-visible border-transparent bg-transparent backdrop-blur-none shadow-none">
       <a class="nav-link relative z-10 flex items-center gap-1.5 lg:gap-2 group shrink-0 transition-all duration-500 rounded-full border px-2.5 py-1 lg:px-3.5 xl:px-4 backdrop-blur-[12px] border-site-400/20 bg-black/60 shadow-[0_4px_16px_rgba(0,0,0,0.2)]" href="/">
         <div class="relative w-8 h-8 lg:w-9 lg:h-9 shrink-0">
-          <img alt="Genisys" fetchpriority="high" loading="eager" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/images/Genisys-cc.png" />
+          <img alt="Genisys" fetchpriority="high" loading="eager" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/images/branding/genisys-mark.png" />
         </div>
         <div class="relative w-9 h-9 lg:w-11 lg:h-11 shrink-0">
-          <img alt="SUIIT" fetchpriority="high" loading="eager" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/images/logo-suiit.png" />
+          <img alt="SUIIT" fetchpriority="high" loading="eager" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/images/branding/suiit-logo.png" />
         </div>
       </a>
       <div id="cc-nav-links" class="relative z-10 flex items-center"></div>
@@ -140,8 +140,8 @@ function mobileMenuHTML() {
       </div>
       <header class="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between px-4 pt-4 bg-transparent pointer-events-none z-20" aria-label="Main navigation header">
         <a class="sm-logo flex items-center gap-2 select-none pointer-events-auto rounded-full border border-site-400/20 bg-black/60 backdrop-blur-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.2)] px-3.5 py-1" aria-label="Home" href="/">
-          <img src="/images/Genisys-cc.png" alt="Genisys" class="sm-logo-img block h-9 w-9 object-contain" draggable="false" width="36" height="36" />
-          <img src="/images/logo-suiit.png" alt="SUIIT" class="sm-logo-img block h-11 w-11 object-contain" draggable="false" width="44" height="44" />
+          <img src="/images/branding/genisys-mark.png" alt="Genisys" class="sm-logo-img block h-9 w-9 object-contain" draggable="false" width="36" height="36" />
+          <img src="/images/branding/suiit-logo.png" alt="SUIIT" class="sm-logo-img block h-11 w-11 object-contain" draggable="false" width="44" height="44" />
         </a>
         <button id="cc-menu-toggle" class="sm-toggle relative w-11 h-11 flex items-center justify-center rounded-full border border-site-400/20 bg-black/60 backdrop-blur-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.2)] text-white cursor-pointer pointer-events-auto transition-all duration-300" aria-label="Open menu" aria-expanded="false" aria-controls="staggered-menu-panel" type="button" style="color: rgb(255, 255, 255);">
           <span class="sm-toggle-textWrap hidden" aria-hidden="true"><span class="sm-toggle-textInner flex flex-col leading-none"><span class="sm-toggle-line block h-[1em] leading-none">Menu</span><span class="sm-toggle-line block h-[1em] leading-none">Close</span></span></span>
@@ -187,7 +187,7 @@ function heroHTML() {
       <div class="cc-hero-enter cc-hero-enter--logo flex flex-col items-center mb-6 pointer-events-none">
         <div class="relative flex items-center justify-center w-[clamp(11rem,30vw,18rem)]">
           <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">${sparkles}</div>
-          <img alt="Genisys — 16 Years" width="320" height="238" decoding="async" data-nimg="1" class="relative z-10 w-full h-auto select-none drop-shadow-[0_10px_60px_rgba(91,192,190,0.28)]" style="color:transparent" src="/images/Genisys-Photoroom.png" />
+          <img alt="Genisys — 16 Years" width="320" height="238" decoding="async" data-nimg="1" class="relative z-10 w-full h-auto select-none drop-shadow-[0_10px_60px_rgba(91,192,190,0.28)]" style="color:transparent" src="/images/branding/genisys-hero.png" />
         </div>
         <p class="mt-3 font-mono text-[min(2.6vw,0.65rem)] sm:text-xs tracking-[0.15em] sm:tracking-[0.35em] whitespace-nowrap text-gray-400 uppercase select-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">From Syntax To Solution</p>
         <h1 class="h-title font-artistic font-extrabold tracking-[0.02em] text-white select-none mt-2 leading-[0.95] uppercase whitespace-nowrap text-[clamp(1.25rem,5.6vw,4rem)] [text-shadow:0_2px_6px_rgba(0,0,0,0.65),0_10px_60px_rgba(0,0,0,0.85)]"><span class="text-[#5BC0BE]">&lt;</span>Genisys<span class="text-[#3A506B]">&gt;</span></h1>
@@ -689,12 +689,21 @@ function setupContactForm(root) {
     const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
     const gmailUrl = `${GMAIL_COMPOSE_BASE}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-    const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-    if (opened) {
-      setStatus('Gmail opened in a new tab with your message ready to send.', 'success');
-    } else {
-      setStatus(`Couldn’t open Gmail automatically. Please allow pop-ups or email us directly at ${CONTACT_EMAIL}.`, 'error');
-    }
+    // A temporary anchor keeps `noopener noreferrer` intact while still opening
+    // during the user's submit gesture (window.open returns null with noopener).
+    const link = document.createElement('a');
+    link.href = gmailUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setStatus(
+      `Gmail opened in a new tab with your message ready to send. If nothing opened, allow pop-ups or email us directly at ${CONTACT_EMAIL}.`,
+      'success'
+    );
   };
 
   form.addEventListener('submit', onSubmit);

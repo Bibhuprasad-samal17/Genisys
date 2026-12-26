@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import ModalCards from './ModalCards.jsx';
-import { ANNIVERSARY_SPARKS } from './anniversarySparks.js';
+import ModalCards from '../components/ModalCards.jsx';
+import { ANNIVERSARY_SPARKS } from '../data/anniversarySparks.js';
 
 const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 

@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import InfiniteGallery from './InfiniteGallery.jsx';
+import InfiniteGallery from '../components/InfiniteGallery.jsx';
 
 export function mountInfiniteGallery(container, images, options = {}) {
   if (!container) return () => {};

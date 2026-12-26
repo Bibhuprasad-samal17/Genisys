@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import OrbitalType from './OrbitalType.jsx';
+import OrbitalType from '../components/OrbitalType.jsx';
 
 export function mountFooterOrbital(root) {
   const mount = root?.querySelector?.('[data-footer-orbital]');

@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import ShapeGrid from './ShapeGrid.jsx';
+import ShapeGrid from '../components/ShapeGrid.jsx';
 
 export function mountShapeGrid(container, options = {}) {
   if (!container) return () => {};
