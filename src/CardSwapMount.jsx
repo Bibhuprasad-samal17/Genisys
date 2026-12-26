@@ -1,6 +1,34 @@
 import { createRoot } from 'react-dom/client';
 import CardSwap, { Card } from './CardSwap.jsx';
-import TechText from './TechText.jsx';
+import { TechTextLines } from './TechTextMount.jsx';
+
+const PROJECT_TITLE_OPTIONS = {
+  fontFamily: "'Clash Display', ui-sans-serif, system-ui, sans-serif",
+  fontWeight: 700,
+  fontSize: 34,
+  letterSpacing: -0.03,
+  align: 'left',
+  color: '#FFFFFF',
+  accentColor: '#5BC0BE',
+  reveal: 'letter',
+  reach: 130,
+  softness: 0.7,
+  dashLength: 3,
+  dashGap: 2,
+  strokeWidth: 1.5,
+  lineStyle: 'dashed',
+  specks: 6,
+  selection: true,
+  labels: false,
+  draggable: false,
+  bounce: 0.35,
+  sweep: true,
+  speed: 0.5,
+  clickKick: false,
+  intro: 'none',
+  guides: false,
+  className: 'cc-heading-tech'
+};
 
 export function mountCardSwap(container, projects) {
   if (!container) return () => {};
@@ -38,35 +66,8 @@ export function mountCardSwap(container, projects) {
             </div>
             <h3 className="cc-project-card__title cc-tech-converted">
               <span className="cc-tech-sr">{project.title}</span>
-              <div className="cc-tech-heading" aria-hidden="true">
-                <TechText
-                  text={project.title}
-                  fontFamily="'Clash Display', ui-sans-serif, system-ui, sans-serif"
-                  fontWeight={700}
-                  fontSize={34}
-                  letterSpacing={-0.03}
-                  align="left"
-                  color="#FFFFFF"
-                  accentColor="#5BC0BE"
-                  reveal="letter"
-                  reach={130}
-                  softness={0.7}
-                  dashLength={3}
-                  dashGap={2}
-                  strokeWidth={1.5}
-                  lineStyle="dashed"
-                  specks={6}
-                  selection
-                  labels={false}
-                  draggable={false}
-                  bounce={0.35}
-                  sweep
-                  speed={0.5}
-                  clickKick={false}
-                  intro="none"
-                  guides={false}
-                  className="cc-heading-tech"
-                />
+              <div className="cc-tech-heading cc-tech-heading--left" aria-hidden="true">
+                <TechTextLines text={project.title} options={PROJECT_TITLE_OPTIONS} maxLines={2} />
               </div>
             </h3>
             <p className="cc-project-card__desc">{project.description}</p>

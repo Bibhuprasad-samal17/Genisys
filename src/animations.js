@@ -334,49 +334,6 @@ export function initRouteAnimations(root) {
     }
   }
 
-  /* ------------------------ footer wordmark ----------------------- */
-  const wordmark = root.querySelector('[data-footer-wordmark]');
-  const letters = wordmark ? Array.from(wordmark.querySelectorAll('.footer-letter')) : [];
-
-  const revealLetters = () => {
-    if (!letters.length) return;
-    const base = 0.04;
-    letters.forEach((letter, i) => {
-      if (reduced) {
-        letter.style.transition = 'none';
-        letter.classList.add('is-in');
-        return;
-      }
-      letter.style.transition = `transform 0.85s cubic-bezier(0.22, 1.12, 0.36, 1) ${(i * base).toFixed(2)}s, opacity 0.4s ease ${(i * base).toFixed(2)}s`;
-    });
-    if (!reduced) {
-      requestAnimationFrame(() => {
-        if (destroyed) return;
-        letters.forEach((letter) => letter.classList.add('is-in'));
-      });
-    }
-  };
-
-  if (wordmark && letters.length) {
-    if (reduced || !('IntersectionObserver' in window)) {
-      revealLetters();
-    } else {
-      const wordmarkObserver = new IntersectionObserver(
-        (entries, observer) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              revealLetters();
-              observer.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.15 }
-      );
-      wordmarkObserver.observe(wordmark);
-      observers.push(wordmarkObserver);
-    }
-  }
-
   return {
     destroy() {
       destroyed = true;

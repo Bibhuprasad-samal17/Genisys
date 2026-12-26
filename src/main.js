@@ -20,12 +20,12 @@ import {
   PAGE_TITLES,
 } from './data.js';
 import { InfiniteCanvas } from './scene.js';
-import { ANNIVERSARY_SPARKS } from './anniversarySparks.js';
 import { initScrollUI, initRouteAnimations, prefersReducedMotion } from './animations.js';
 import { mountGooeyNav } from './GooeyNavMount.jsx';
 import { mountCardSwap } from './CardSwapMount.jsx';
 import { mountInfiniteGallery } from './InfiniteGalleryMount.jsx';
 import { mountShapeGrid } from './ShapeGridMount.jsx';
+import { mountEventModalCards } from './ModalCardsMount.jsx';
 import { mountRouteTechText, mountTechText } from './TechTextMount.jsx';
 
 /* ------------------------------------------------------------------ */
@@ -217,43 +217,7 @@ function heroHTML() {
 </div>`;
 }
 
-function eventCardHTML(event, index = 0) {
-  const delay = Math.min(index * 0.08, 0.48).toFixed(2);
-  return `<div class="h-full cc-reveal-card" data-reveal data-reveal-threshold="0.1" style="--reveal-delay:${delay}s">
-    <a class="cc-event-card group relative rounded-3xl overflow-hidden border border-blue-500/15 bg-[var(--bg-card)] h-full flex flex-col cursor-pointer${
-      event.anniversary ? ' anniversary-card' : ''
-    }" href="${esc(event.href)}">
-      ${event.anniversary ? ANNIVERSARY_SPARKS : ''}
-      <div class="p-4 sm:p-5 pb-0 sm:pb-0 flex-shrink-0">
-        <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-blue-950/20 border border-blue-500/10">
-          <div class="absolute inset-0 transition-opacity duration-500 opacity-100">
-            <img src="${esc(event.image)}" alt="${esc(event.title)}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-top" />
-          </div>
-        </div>
-      </div>
-      <div class="px-5 pt-5 pb-6 flex flex-col flex-1">
-        ${event.anniversary ? '<span class="anniversary-badge">✦ 16 year celebration</span>' : ''}
-        <h3 class="text-base sm:text-lg font-display font-bold text-white mb-4 line-clamp-2 leading-tight">${esc(event.title)}</h3>
-        <div class="mb-3">
-          <div class="text-sm font-condensed font-semibold text-white/90 leading-tight">${esc(event.date)}</div>
-          <div class="text-xs text-blue-400 font-condensed mt-1">${esc(event.time)}</div>
-        </div>
-        <div class="text-xs sm:text-sm font-condensed text-white/70 line-clamp-1 mb-3">${esc(event.venue)}</div>
-        <div class="flex items-center gap-2 pt-2 mt-auto">
-          <div class="relative flex-1">
-            <button type="button" data-view-event="${esc(event.href)}" class="relative w-full h-[36px] px-4 overflow-hidden rounded-full bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-bold tracking-wider transition-colors duration-200 flex items-center justify-center gap-1"><span class="font-mono text-xs tracking-wide">./view →</span></button>
-          </div>
-          <button type="button" data-share-url="${esc(event.href)}" data-share-title="${esc(event.title)}" class="group/btn relative overflow-hidden inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-blue-600/20 hover:bg-blue-600 text-blue-200 hover:text-white transition-colors duration-200 shrink-0" title="Share event" aria-label="Share ${esc(event.title)}">
-            <span class="relative z-10 flex items-center justify-center">${ICONS.share}</span>
-          </button>
-        </div>
-      </div>
-    </a>
-  </div>`;
-}
-
 function eventsSectionHTML() {
-  const cards = EVENTS.map((event, i) => eventCardHTML(event, i)).join('');
   return `<section id="cc-events-section" class="relative py-20 md:py-28 overflow-hidden" style="background-color:var(--bg-base)">
   <div class="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-16">
     <div class="cc-reveal-section" data-reveal data-reveal-threshold="0.15">
@@ -269,7 +233,7 @@ function eventsSectionHTML() {
       </div>
       <div class="mb-10 md:mb-14 h-px w-full" style="background:linear-gradient(to right, rgba(var(--accent),0.45), rgba(var(--accent-secondary),0.2), transparent)"></div>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">${cards}</div>
+    <div class="cc-event-cards-mount" data-event-cards></div>
   </div>
 </section>`;
 }
@@ -495,7 +459,6 @@ function setupAchievements(root) {
 }
 
 function renderEventsPage() {
-  const cards = EVENTS.map((event, i) => eventCardHTML(event, i)).join('');
   return `<div class="cc-subpage">
   ${subpageHero({
     kicker: 'Events · Recent',
@@ -503,9 +466,26 @@ function renderEventsPage() {
     lead: 'Hackathons, workshops, coding contests and celebrations from the tenth-anniversary year. Open any event to read the full recap and gallery details.',
   })}
   <div class="${container} pb-20">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">${cards}</div>
+    <div class="cc-event-cards-mount" data-event-cards></div>
   </div>
 </div>`;
+}
+
+function eventDescriptionHtml(event) {
+  let description = event.description || '';
+  if (event.slug !== 'general-body-meeting-dec-7-2026') {
+    description = description.replace(/^#\s+[^\n]*\n+/, '');
+  }
+  return markdownToHtml(description);
+}
+
+function setupEventCards(root) {
+  const mounts = Array.from(root.querySelectorAll('[data-event-cards]'));
+  if (!mounts.length) return null;
+  const cleanups = mounts.map((mount) =>
+    mountEventModalCards(mount, EVENTS, { descriptionHtmlFor: eventDescriptionHtml })
+  );
+  return () => cleanups.forEach((cleanup) => cleanup());
 }
 
 /* ------------------------------------------------------------------ */
@@ -613,11 +593,7 @@ function markdownToHtml(markdown) {
 }
 
 function renderEventDetail(event) {
-  let description = event.description || '';
-  if (event.slug !== 'general-body-meeting-dec-7-2026') {
-    description = description.replace(/^#\s+[^\n]*\n+/, '');
-  }
-  const bodyHtml = markdownToHtml(description);
+  const bodyHtml = eventDescriptionHtml(event);
 
   const metaItems = [
     ['Date', event.meta?.dateLong],
@@ -807,6 +783,7 @@ function resolveRoute(path) {
         </main>
         ${footerHTML()}
       </div>`,
+      setup: setupEventCards,
     };
   }
 
@@ -820,7 +797,13 @@ function resolveRoute(path) {
       setup: setupAchievements,
     };
   }
-  if (path === '/events') return { title: PAGE_TITLES[path], html: `${renderEventsPage()}${footerHTML()}` };
+  if (path === '/events') {
+    return {
+      title: PAGE_TITLES[path],
+      html: `${renderEventsPage()}${footerHTML()}`,
+      setup: setupEventCards,
+    };
+  }
   if (path === '/gallery') {
     return { title: PAGE_TITLES[path], html: `${renderGallery()}${footerHTML()}`, setup: setupGallery };
   }
@@ -1134,14 +1117,6 @@ function onDocumentClick(e) {
     e.preventDefault();
     e.stopPropagation();
     shareLink(shareTrigger.dataset.shareUrl || '', shareTrigger.dataset.shareTitle || '');
-    return;
-  }
-
-  const viewTrigger = e.target.closest('[data-view-event]');
-  if (viewTrigger) {
-    e.preventDefault();
-    e.stopPropagation();
-    navigate(viewTrigger.dataset.viewEvent || '/events');
     return;
   }
 

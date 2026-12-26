@@ -1,0 +1,583 @@
+/* ------------------------------------------------------------------ */
+/*  Modal Cards — cards that expand into full-screen modals            */
+/*  Adapted to the Genisys palette: #0B132B #1C2541 #3A506B #5BC0BE    */
+/* ------------------------------------------------------------------ */
+
+.cc-mc-root,
+.cc-mc-overlay {
+  --mc-page: #0b132b;
+  --mc-surface: #1c2541;
+  --mc-surface-hover: #22305a;
+  --mc-ink: #ffffff;
+  --mc-muted: rgba(255, 255, 255, 0.68);
+  --mc-faint: rgba(255, 255, 255, 0.46);
+  --mc-line: rgba(91, 192, 190, 0.16);
+  --mc-line-strong: rgba(91, 192, 190, 0.42);
+  --mc-accent: #5bc0be;
+  --mc-accent-ink: #0b132b;
+  --mc-shadow: 0 18px 44px -26px rgba(0, 0, 0, 0.75);
+  --mc-lift: 0 24px 60px -28px rgba(0, 0, 0, 0.85), 0 0 32px rgba(91, 192, 190, 0.12);
+}
+
+.cc-mc-root[data-mc-theme='light'],
+.cc-mc-overlay[data-mc-theme='light'] {
+  --mc-page: #ffffff;
+  --mc-surface: #f4f6fb;
+  --mc-surface-hover: #e9eef7;
+  --mc-ink: #0b132b;
+  --mc-muted: rgba(11, 19, 43, 0.68);
+  --mc-faint: rgba(11, 19, 43, 0.46);
+  --mc-line: rgba(11, 19, 43, 0.1);
+  --mc-line-strong: rgba(58, 80, 107, 0.42);
+  --mc-accent: #3a506b;
+  --mc-accent-ink: #ffffff;
+  --mc-shadow: 0 18px 44px -26px rgba(11, 19, 43, 0.25);
+  --mc-lift: 0 24px 60px -28px rgba(11, 19, 43, 0.3);
+}
+
+.cc-mc-root {
+  position: relative;
+  color: var(--mc-ink);
+}
+
+.cc-mc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.35rem);
+  align-items: stretch;
+}
+
+@media (max-width: 1023px) {
+  .cc-mc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .cc-mc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cc-mc-cell {
+  display: flex;
+  min-width: 0;
+}
+
+.cc-mc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: var(--mc-p, 4px);
+  border: 1px solid var(--mc-line);
+  border-radius: var(--mc-r, 18px);
+  background: color-mix(in oklab, var(--mc-page), var(--mc-ink) 5%);
+  color: var(--mc-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  appearance: none;
+  box-shadow: var(--mc-shadow);
+  transition: border-color 0.3s ease, box-shadow 0.35s ease, background-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cc-mc-card:hover {
+  border-color: var(--mc-line-strong);
+  background: color-mix(in oklab, var(--mc-page), var(--mc-ink) 8%);
+  box-shadow: var(--mc-lift);
+  transform: translateY(-3px);
+}
+
+.cc-mc-card:active {
+  transform: translateY(-1px);
+}
+
+.cc-mc-card:focus-visible {
+  outline: 2px solid var(--mc-accent);
+  outline-offset: 3px;
+}
+
+.cc-mc-card.anniversary-card {
+  background-color: transparent;
+  background-image: radial-gradient(at 0 0, rgba(211, 158, 47, 0.12), transparent 65%);
+  border-color: rgba(230, 185, 83, 0.65);
+  box-shadow: 0 0 24px rgba(220, 170, 53, 0.12), inset 0 0 20px rgba(220, 170, 53, 0.04);
+}
+
+.cc-mc-card.anniversary-card:hover {
+  border-color: #f5d88c;
+  box-shadow: 0 0 30px rgba(220, 170, 53, 0.22), inset 0 0 20px rgba(220, 170, 53, 0.06);
+}
+
+.cc-mc-card__decor {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cc-mc-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--mc-card-aspect, 4 / 3);
+  overflow: hidden;
+  border-radius: var(--mc-ri, 14px);
+  background: #0b132b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.cc-mc-card__media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cc-mc-card:hover .cc-mc-card__media img {
+  transform: scale(1.035);
+}
+
+.cc-mc-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 19, 43, 0.55), transparent 46%);
+  pointer-events: none;
+}
+
+.cc-mc-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.85rem 0.65rem 0.55rem;
+}
+
+.cc-mc-card__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.cc-mc-card__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--mc-ink);
+}
+
+.cc-mc-card__title .cc-tech-heading {
+  --tech-line-height: 1.28em;
+  pointer-events: none;
+}
+
+.cc-mc-card__title .tech-text,
+.cc-mc-card__title canvas {
+  pointer-events: none;
+}
+
+.cc-mc-card__chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--mc-line);
+  background: color-mix(in oklab, var(--mc-page), var(--mc-ink) 8%);
+  color: var(--mc-accent);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.cc-mc-card__chip svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cc-mc-card:hover .cc-mc-card__chip {
+  border-color: var(--mc-accent);
+  background: var(--mc-accent);
+  color: var(--mc-accent-ink);
+}
+
+.cc-mc-card:hover .cc-mc-card__chip svg {
+  transform: rotate(90deg);
+}
+
+.cc-mc-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin-top: auto;
+  color: var(--mc-muted);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Modal                                                              */
+/* ------------------------------------------------------------------ */
+
+html.cc-modal-open,
+html.cc-modal-open body {
+  overflow: hidden !important;
+}
+
+html.cc-modal-open #cc-desktop-header {
+  margin-right: var(--cc-scrollbar-comp, 0px);
+}
+
+.cc-mc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  isolation: isolate;
+}
+
+.cc-mc-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at var(--mc-gradient-pos, 50% 10%),
+      color-mix(in oklab, var(--mc-card-gradient, #5bc0be) 34%, transparent),
+      transparent 58%
+    ),
+    rgba(4, 8, 22, 0.78);
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.cc-mc-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--mc-modal-max-width, 768px));
+  max-height: calc(100vh - clamp(1.5rem, 6vw, 4rem));
+  max-height: calc(100dvh - clamp(1.5rem, 6vw, 4rem));
+  border: 1px solid var(--mc-line);
+  border-radius: var(--mc-modal-r, 28px);
+  background: var(--mc-surface);
+  color: var(--mc-ink);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  transform-origin: center center;
+  will-change: transform, opacity, border-radius;
+  outline: none;
+}
+
+.cc-mc-panel__inner {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: var(--mc-content-alpha, 1);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(91, 192, 190, 0.35) transparent;
+}
+
+.cc-mc-panel__inner::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cc-mc-panel__inner::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(91, 192, 190, 0.3);
+}
+
+.cc-mc-modal-media {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  height: var(--mc-image-height, 384px);
+  max-height: 42vh;
+  min-height: 170px;
+  overflow: hidden;
+  background: #0b132b;
+}
+
+.cc-mc-modal-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.cc-mc-modal-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--mc-surface) 0%, rgba(28, 37, 65, 0.55) 18%, transparent 55%);
+  pointer-events: none;
+}
+
+.cc-mc-close {
+  position: absolute;
+  top: clamp(0.75rem, 2vw, 1.1rem);
+  right: clamp(0.75rem, 2vw, 1.1rem);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(91, 192, 190, 0.35);
+  border-radius: 999px;
+  background: rgba(11, 19, 43, 0.82);
+  color: #ffffff;
+  cursor: pointer;
+  opacity: var(--mc-content-alpha, 1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cc-mc-close:hover {
+  border-color: var(--mc-accent);
+  background: var(--mc-accent);
+  color: var(--mc-accent-ink);
+  transform: scale(1.05);
+}
+
+.cc-mc-close:focus-visible {
+  outline: 2px solid var(--mc-accent);
+  outline-offset: 2px;
+}
+
+.cc-mc-close svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cc-mc-close.is-open svg {
+  transform: rotate(45deg);
+}
+
+.cc-mc-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 3.2vw, 2.25rem);
+}
+
+.cc-mc-modal-title {
+  margin: 0;
+  color: var(--mc-ink);
+  font-family: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.5rem, 3.4vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cc-mc-modal-title .cc-tech-heading {
+  --tech-line-height: 1.22em;
+}
+
+.cc-mc-modal-desc {
+  margin: 0;
+  color: var(--mc-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Event card + event view adaptations                                */
+/* ------------------------------------------------------------------ */
+
+.cc-event-cards .cc-event-card__title {
+  font-family: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--mc-ink);
+}
+
+.cc-event-cards .cc-event-card__when {
+  color: var(--mc-ink);
+  font-family: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.cc-event-cards .cc-event-card__where {
+  color: var(--mc-muted);
+  font-family: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.cc-event-cards .anniversary-badge {
+  margin-bottom: 0.15rem;
+}
+
+.cc-event-modal .cc-mc-modal-media {
+  height: min(var(--mc-image-height, 360px), 38vh);
+}
+
+.cc-event-modal .cc-mc-modal-media img {
+  object-position: center 35%;
+}
+
+.cc-mc-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.85rem 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--mc-line);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--mc-page), var(--mc-ink) 4%);
+}
+
+.cc-mc-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.cc-mc-meta-label {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(91, 192, 190, 0.78);
+}
+
+.cc-mc-meta-value {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.84);
+  overflow-wrap: anywhere;
+}
+
+.cc-mc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cc-mc-actions .cc-mc-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.cc-mc-prose {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.cc-mc-prose .cc-mc-prose-heading {
+  color: #ffffff;
+}
+
+.cc-mc-prose .cc-mc-prose-heading .cc-tech-heading {
+  --tech-line-height: 1.24em;
+}
+
+.cc-mc-prose > * + * {
+  margin-top: 1rem;
+}
+
+.cc-mc-prose h1,
+.cc-mc-prose h2,
+.cc-mc-prose h3 {
+  margin-top: 1.5rem;
+}
+
+.cc-mc-prose > h1:first-child,
+.cc-mc-prose > h2:first-child,
+.cc-mc-prose > h3:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 639px) {
+  .cc-mc-overlay {
+    padding: 0.65rem;
+  }
+
+  .cc-mc-panel {
+    max-height: calc(100vh - 1.3rem);
+    max-height: calc(100dvh - 1.3rem);
+  }
+
+  .cc-event-modal .cc-mc-modal-media {
+    height: min(var(--mc-image-height, 360px), 32vh);
+    min-height: 150px;
+  }
+
+  .cc-mc-modal-content {
+    gap: 1rem;
+    padding: 1.15rem 1rem 1.35rem;
+  }
+
+  .cc-mc-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .cc-mc-actions .cc-mc-action {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-mc-card,
+  .cc-mc-card__media img,
+  .cc-mc-card__chip,
+  .cc-mc-card__chip svg,
+  .cc-mc-close,
+  .cc-mc-close svg {
+    transition: none !important;
+  }
+
+  .cc-mc-card:hover {
+    transform: none;
+  }
+
+  .cc-mc-card:hover .cc-mc-card__media img {
+    transform: none;
+  }
+}
