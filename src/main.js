@@ -1194,8 +1194,8 @@ function onPopState() {
 /*  Preloader + scene initialisation                                   */
 /* ------------------------------------------------------------------ */
 
-const PRELOADER_MIN_MS = 2600;
-const PRELOADER_MAX_MS = 5800;
+const PRELOADER_MIN_MS = 4300;
+const PRELOADER_MAX_MS = 8000;
 const preloaderStart = performance.now();
 let preloaderFinished = false;
 let sceneReadyScheduled = false;
@@ -1227,11 +1227,11 @@ function initPreloader() {
   if (!mount) return;
   preloaderCleanup = mountSplitFlapText(mount, {
     text: 'GENISYS',
-    flipDuration: 0.1,
-    stagger: 0.065,
+    flipDuration: 0.18,
+    stagger: 0.13,
     cycleDelay: 2400,
     charset: 'alphanumeric',
-    flipsPerChar: 6,
+    flipsPerChar: 8,
     align: 'center',
     tileStyle: 'board',
     tileColor: '#1C2541',
