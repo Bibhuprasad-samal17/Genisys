@@ -180,16 +180,6 @@
   color: var(--mc-ink);
 }
 
-.cc-mc-card__title .cc-tech-heading {
-  --tech-line-height: 1.28em;
-  pointer-events: none;
-}
-
-.cc-mc-card__title .tech-text,
-.cc-mc-card__title canvas {
-  pointer-events: none;
-}
-
 .cc-mc-card__chip {
   flex: 0 0 auto;
   display: inline-flex;
@@ -401,10 +391,6 @@ html.cc-modal-open #cc-desktop-header {
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
-}
-
-.cc-mc-modal-title .cc-tech-heading {
-  --tech-line-height: 1.22em;
 }
 
 .cc-mc-modal-desc {

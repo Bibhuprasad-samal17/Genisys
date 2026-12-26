@@ -1,34 +1,5 @@
 import { createRoot } from 'react-dom/client';
 import CardSwap, { Card } from './CardSwap.jsx';
-import { TechTextLines } from './TechTextMount.jsx';
-
-const PROJECT_TITLE_OPTIONS = {
-  fontFamily: "'Clash Display', ui-sans-serif, system-ui, sans-serif",
-  fontWeight: 700,
-  fontSize: 34,
-  letterSpacing: -0.03,
-  align: 'left',
-  color: '#FFFFFF',
-  accentColor: '#5BC0BE',
-  reveal: 'letter',
-  reach: 130,
-  softness: 0.7,
-  dashLength: 3,
-  dashGap: 2,
-  strokeWidth: 1.5,
-  lineStyle: 'dashed',
-  specks: 6,
-  selection: true,
-  labels: false,
-  draggable: false,
-  bounce: 0.35,
-  sweep: true,
-  speed: 0.5,
-  clickKick: false,
-  intro: 'none',
-  guides: false,
-  className: 'cc-heading-tech'
-};
 
 export function mountCardSwap(container, projects) {
   if (!container) return () => {};
@@ -64,12 +35,7 @@ export function mountCardSwap(container, projects) {
               <span className="cc-project-card__index">{String(index + 1).padStart(2, '0')}</span>
               <span className="cc-project-card__tag">{project.tag}</span>
             </div>
-            <h3 className="cc-project-card__title cc-tech-converted">
-              <span className="cc-tech-sr">{project.title}</span>
-              <div className="cc-tech-heading cc-tech-heading--left" aria-hidden="true">
-                <TechTextLines text={project.title} options={PROJECT_TITLE_OPTIONS} maxLines={2} />
-              </div>
-            </h3>
+            <h3 className="cc-project-card__title">{project.title}</h3>
             <p className="cc-project-card__desc">{project.description}</p>
             <div className="cc-project-card__footer">
               <span className="cc-project-card__stat">{project.stat}</span>

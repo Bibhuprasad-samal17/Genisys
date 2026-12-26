@@ -1,7 +1,6 @@
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import ModalCards from './ModalCards.jsx';
-import { TechTextHeading } from './TechTextMount.jsx';
 import { ANNIVERSARY_SPARKS } from './anniversarySparks.js';
 
 const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
@@ -112,18 +111,13 @@ export function mountEventModalCards(container, events, { descriptionHtmlFor } =
       className="cc-event-cards"
       modalClassName="cc-event-modal"
       backdropClassName="cc-event-modal__backdrop"
-      renderCardTitle={(card) => (
-        <TechTextHeading as="span" text={card.title} className="cc-event-card__title" maxLines={2} />
-      )}
+      renderCardTitle={(card) => <span className="cc-event-card__title">{card.title}</span>}
       renderCardMeta={(card) => <EventCardMeta event={card.event} />}
       renderCardDecor={(card) =>
         card.event.anniversary ? (
           <span className="cc-mc-card__decor" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ANNIVERSARY_SPARKS }} />
         ) : null
       }
-      renderModalTitle={(card) => (
-        <TechTextHeading as="h2" text={card.title} className="cc-mc-modal-title" interactive={false} maxLines={3} />
-      )}
       renderModalContent={(card) => <EventModalContent event={card.event} descriptionHtml={card.descriptionHtml} />}
       getCardAriaLabel={(card) =>
         `${card.title} — ${card.event.date}, ${card.event.time}, ${card.event.venue}. Open event details`

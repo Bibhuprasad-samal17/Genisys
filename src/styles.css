@@ -608,9 +608,6 @@ html[data-theme='blue'] {
 .cc-404-code .cc-tech-heading {
   --tech-line-height: 1.12em;
 }
-.cc-project-card__title .cc-tech-heading {
-  --tech-line-height: 1.2em;
-}
 .cc-footer-wordmark {
   position: relative;
   width: 100%;

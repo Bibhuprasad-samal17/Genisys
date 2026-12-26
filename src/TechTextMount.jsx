@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import TechText from './TechText.jsx';
 
@@ -203,55 +203,6 @@ export function headingOptions(text, el) {
   };
 }
 
-// React-rendered headings (event cards, modal titles) use this component so
-// they get the same TechText treatment as route-rendered page headings.
-export function TechTextHeading({
-  text,
-  as: Tag = 'h3',
-  className = '',
-  slotClassName = '',
-  maxLines = 2,
-  interactive,
-  options: fixedOptions
-}) {
-  const ref = useRef(null);
-  const [options, setOptions] = useState(fixedOptions || null);
-
-  useLayoutEffect(() => {
-    if (fixedOptions) {
-      setOptions(fixedOptions);
-      return undefined;
-    }
-    const el = ref.current;
-    if (!el) return undefined;
-    let cancelled = false;
-    const update = () => {
-      if (cancelled) return;
-      const next = headingOptions(text, el);
-      if (interactive === false) {
-        next.labels = false;
-        next.draggable = false;
-        next.clickKick = false;
-      }
-      setOptions(next);
-    };
-    update();
-    return () => {
-      cancelled = true;
-    };
-  }, [text, fixedOptions, interactive]);
-
-  const alignClass = options?.align === 'left' ? ' cc-tech-heading--left' : '';
-  return (
-    <Tag ref={ref} className={`cc-tech-converted ${className}`.trim()}>
-      <span className="cc-tech-sr">{text}</span>
-      <div className={`cc-tech-heading${alignClass}${slotClassName ? ` ${slotClassName}` : ''}`} aria-hidden="true">
-        {options ? <TechTextLines text={text} options={options} maxLines={maxLines} /> : null}
-      </div>
-    </Tag>
-  );
-}
-
 export function mountRouteTechText(root) {
   if (!root) return () => {};
   const cleanups = [];
@@ -291,12 +242,15 @@ export function mountRouteTechText(root) {
     );
   }
 
-  // Only page headings get the TechText effect; headings inside prose/content
-  // (event write-ups, modal descriptions) stay as regular headings.
+  // Only page headings get the TechText effect. Headings inside prose, cards,
+  // boxes and modal panels stay as regular headings.
   const headings = Array.from(root.querySelectorAll('h1, h2, h3, h4, h5, h6')).filter(
     (el) =>
       !el.closest('.tech-text') &&
       !el.closest('.cc-prose') &&
+      !el.closest(
+        '.cc-item-card, .cc-achievement-card, .cc-member-card, .cc-project-card, .cc-event-card, .cc-card-swap, .cc-mc-panel, .cc-mc-card'
+      ) &&
       !el.closest('[data-tech-skip]') &&
       !el.closest('[data-footer-wordmark]')
   );
