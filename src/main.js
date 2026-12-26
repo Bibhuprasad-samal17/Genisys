@@ -354,27 +354,21 @@ function renderAbout() {
       ${sectionHead('Since 2011', '16 years in <em>commits</em>')}
       <div class="cc-timeline">${timeline}</div>
     </section>
-    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/members">Meet the members →</a><a class="cc-btn-ghost" href="/contact">Get in touch →</a></section>
+    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/members">Meet the team →</a><a class="cc-btn-ghost" href="/contact">Get in touch →</a></section>
   </div>
 </div>`;
 }
 
 function renderMembers() {
-  const chips = VERTICALS.map((v) => `<span class="cc-chip">${esc(v.name)}</span>`).join('');
-
   return `<div class="cc-subpage">
   ${subpageHero({
-    kicker: 'Members · Community',
-    titleHtml: 'The <em>community</em>',
-    lead: 'Hundreds of students across batches and branches learn, compete and build together. Here are a few of the people who make Genisys what it is.',
+    kicker: 'Team · People',
+    titleHtml: 'Meet the <em>team</em>',
+    lead: 'The students across batches and branches who learn, compete and build together — the people who make Genisys what it is.',
   })}
   <div class="${container} pb-20 cc-stack">
-    <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.1">
-      ${sectionHead('Across verticals', 'Everyone has a <em>place</em>')}
-      <div class="cc-chip-row">${chips}</div>
-    </section>
     <section class="cc-reveal-section cc-members-section" data-reveal data-reveal-threshold="0.1">
-      <div id="cc-members-grid" class="cc-members-mount" aria-label="Genisys members"></div>
+      <div id="cc-members-grid" class="cc-members-mount" aria-label="Genisys team members"></div>
     </section>
     <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/achievements">See our achievements →</a><a class="cc-btn-ghost" href="/contact">Get involved →</a></section>
   </div>
@@ -398,7 +392,7 @@ function renderAchievements() {
     <section class="cc-reveal-section cc-achievements-projects" data-reveal data-reveal-threshold="0.1">
       <div id="cc-projects-swap" class="cc-projects-swap" aria-label="Genisys projects"></div>
     </section>
-    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/events">Explore events →</a><a class="cc-btn-ghost" href="/members">Meet the members →</a></section>
+    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/events">Explore events →</a><a class="cc-btn-ghost" href="/members">Meet the team →</a></section>
   </div>
 </div>`;
 }

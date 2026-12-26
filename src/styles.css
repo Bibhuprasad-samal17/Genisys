@@ -1341,7 +1341,7 @@ body.cc-explore-open {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 48%, rgba(11, 19, 43, 0.72) 100%);
+  background: linear-gradient(180deg, transparent 58%, rgba(11, 19, 43, 0.58) 100%);
   pointer-events: none;
 }
 .cc-member-card__portrait img {
@@ -1354,29 +1354,6 @@ body.cc-explore-open {
 }
 .cc-member-reflective:hover .cc-member-card__portrait img {
   transform: scale(1.045);
-}
-.cc-member-card__vertical {
-  position: absolute;
-  left: clamp(0.55rem, 2.8cqw, 0.8rem);
-  bottom: clamp(0.55rem, 2.8cqw, 0.8rem);
-  z-index: 1;
-  max-width: calc(100% - 1.1rem);
-  padding: 0.32rem 0.58rem;
-  border-radius: 999px;
-  border: 1px solid rgba(91, 192, 190, 0.35);
-  background: rgba(11, 19, 43, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #d7f5f4;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: clamp(0.5rem, 2.3cqw, 0.62rem);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .cc-member-card__meta {
   display: flex;

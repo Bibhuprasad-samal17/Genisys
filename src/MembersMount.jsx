@@ -43,12 +43,11 @@ function MemberCard({ member }) {
           <div className="cc-member-card__portrait">
             <img
               src={member.image}
-              alt={`${member.name} portrait`}
+              alt={`${member.name}, Genisys team member`}
               loading="lazy"
               decoding="async"
               draggable="false"
             />
-            <span className="cc-member-card__vertical">{member.vertical}</span>
           </div>
           <div className="cc-member-card__meta">
             <div className="cc-member-card__identity">

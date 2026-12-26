@@ -187,7 +187,6 @@ export const MEMBERS = [
   {
     name: 'Aarav Sharma',
     year: '1st Year',
-    vertical: 'AI / ML',
     handle: 'aarav.dev',
     image: '/images/members/aarav-sharma.svg',
     linkedin: 'https://www.linkedin.com/in/aarav-sharma-genisys/',
@@ -196,7 +195,6 @@ export const MEMBERS = [
   {
     name: 'Ananya Rao',
     year: '2nd Year',
-    vertical: 'Design',
     handle: 'ananya.design',
     image: '/images/members/ananya-rao.svg',
     linkedin: 'https://www.linkedin.com/in/ananya-rao-genisys/',
@@ -205,7 +203,6 @@ export const MEMBERS = [
   {
     name: 'Arjun Mehta',
     year: '2nd Year',
-    vertical: 'Cybersecurity',
     handle: 'r00tk1t',
     image: '/images/members/arjun-mehta.svg',
     linkedin: 'https://www.linkedin.com/in/arjun-mehta-genisys/',
@@ -214,7 +211,6 @@ export const MEMBERS = [
   {
     name: 'Diya Nair',
     year: '1st Year',
-    vertical: 'Development',
     handle: 'diyacodes',
     image: '/images/members/diya-nair.svg',
     linkedin: 'https://www.linkedin.com/in/diya-nair-genisys/',
@@ -223,7 +219,6 @@ export const MEMBERS = [
   {
     name: 'Ishaan Verma',
     year: '3rd Year',
-    vertical: 'Competitive Programming',
     handle: 'ishaan_cp',
     image: '/images/members/ishaan-verma.svg',
     linkedin: 'https://www.linkedin.com/in/ishaan-verma-genisys/',
@@ -232,7 +227,6 @@ export const MEMBERS = [
   {
     name: 'Kavya Iyer',
     year: '1st Year',
-    vertical: 'Blockchain',
     handle: 'kavya.chain',
     image: '/images/members/kavya-iyer.svg',
     linkedin: 'https://www.linkedin.com/in/kavya-iyer-genisys/',
@@ -241,7 +235,6 @@ export const MEMBERS = [
   {
     name: 'Nikhil Reddy',
     year: '2nd Year',
-    vertical: 'Development',
     handle: 'nikhilbuilds',
     image: '/images/members/nikhil-reddy.svg',
     linkedin: 'https://www.linkedin.com/in/nikhil-reddy-genisys/',
@@ -250,7 +243,6 @@ export const MEMBERS = [
   {
     name: 'Pratham Gowda',
     year: '3rd Year',
-    vertical: 'AI / ML',
     handle: 'pratham.gg',
     image: '/images/members/pratham-gowda.svg',
     linkedin: 'https://www.linkedin.com/in/pratham-gowda-genisys/',
@@ -259,7 +251,6 @@ export const MEMBERS = [
   {
     name: 'Riya Kapoor',
     year: '1st Year',
-    vertical: 'Design',
     handle: 'riya.px',
     image: '/images/members/riya-kapoor.svg',
     linkedin: 'https://www.linkedin.com/in/riya-kapoor-genisys/',
@@ -268,7 +259,6 @@ export const MEMBERS = [
   {
     name: 'Samarth Jain',
     year: '2nd Year',
-    vertical: 'Cybersecurity',
     handle: 'samarth.sec',
     image: '/images/members/samarth-jain.svg',
     linkedin: 'https://www.linkedin.com/in/samarth-jain-genisys/',
@@ -277,7 +267,6 @@ export const MEMBERS = [
   {
     name: 'Tejash Kumar',
     year: '2nd Year',
-    vertical: 'Development',
     handle: 'tejash.ts',
     image: '/images/members/tejash-kumar.svg',
     linkedin: 'https://www.linkedin.com/in/tejash-kumar-genisys/',
@@ -286,7 +275,6 @@ export const MEMBERS = [
   {
     name: 'Vivaan Singh',
     year: '3rd Year',
-    vertical: 'Cybersecurity',
     handle: 'vivaan.flag',
     image: '/images/members/vivaan-singh.svg',
     linkedin: 'https://www.linkedin.com/in/vivaan-singh-genisys/',
@@ -303,7 +291,7 @@ export const TIMELINE = [
 
 export const PAGE_TITLES = {
   '/about': 'About — Genisys',
-  '/members': 'Members — Genisys',
+  '/members': 'Team - Genisys',
   '/achievements': 'Achievements — Genisys',
   '/events': 'Events — Genisys',
   '/gallery': 'Gallery — Genisys',
