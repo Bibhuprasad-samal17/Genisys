@@ -25,6 +25,8 @@ import { initScrollUI, initRouteAnimations, prefersReducedMotion } from './anima
 import { mountGooeyNav } from './GooeyNavMount.jsx';
 import { mountCardSwap } from './CardSwapMount.jsx';
 import { mountInfiniteGallery } from './InfiniteGalleryMount.jsx';
+import { mountShapeGrid } from './ShapeGridMount.jsx';
+import { mountRouteTechText, mountTechText } from './TechTextMount.jsx';
 
 /* ------------------------------------------------------------------ */
 /*  Small helpers                                                      */
@@ -83,14 +85,6 @@ function typedHTML(text, { className = '', charClass = '', twOn = 'view', speed 
     .join('');
   const delayAttr = delay ? ` data-tw-delay="${delay}"` : '';
   return `<span class="cc-type-text${className ? ` ${className}` : ''}" data-typewriter data-tw-on="${twOn}" data-speed="${speed}"${delayAttr}><span style="${HIDDEN_A11Y_STYLE}">${esc(text)}</span><span aria-hidden="true">${chars}</span></span>`;
-}
-
-function eventsHeadingHTML(prefix = 'recent_', suffix = 'events') {
-  const chars = (str) =>
-    Array.from(str)
-      .map((ch) => `<span class="tw-ch is-pending">${esc(ch)}</span>`)
-      .join('');
-  return `<span class="cc-events-heading" data-typewriter data-tw-on="view" data-speed="75"><span style="${HIDDEN_A11Y_STYLE}">${esc(prefix + suffix)}</span><span aria-hidden="true" class="inline-flex items-baseline whitespace-nowrap"><span class="text-white">${chars(prefix)}</span><span class="inline-block ml-[1px] gradient-typewriter">${chars(suffix)}</span><span class="tw-caret inline-block ml-[1px] text-blue-400">_</span></span></span>`;
 }
 
 function navLinksHTML(activePath) {
@@ -196,7 +190,7 @@ function heroHTML() {
   return `<div id="cc-hero-scroll" class="relative w-full h-[320svh] bg-transparent">
   <section class="sticky top-0 w-full h-[100svh] overflow-hidden bg-transparent z-10">
   <section id="cc-hero-inner" class="cc-hero-inner absolute inset-0 w-full h-full flex flex-col items-center justify-center overflow-hidden pointer-events-none z-20 opacity-100 scale-100">
-    <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-5xl px-6 pointer-events-none">
+    <div class="relative z-10 flex flex-col items-center justify-center text-center w-full max-w-5xl px-6 pointer-events-none">
       <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[190%] w-[150%] -translate-x-1/2 -translate-y-1/2" style="background:radial-gradient(closest-side at 50% 48%, rgba(11,19,43,0.92) 0%, rgba(11,19,43,0.86) 30%, rgba(11,19,43,0.6) 55%, rgba(11,19,43,0.24) 76%, rgba(11,19,43,0) 100%)"></div>
       <div class="cc-hero-enter cc-hero-enter--logo flex flex-col items-center mb-6 pointer-events-none">
         <div class="relative flex items-center justify-center w-[clamp(11rem,30vw,18rem)]">
@@ -268,8 +262,8 @@ function eventsSectionHTML() {
         ${typedHTML('cat ./recent-events.json', { charClass: 'text-blue-400/80', twOn: 'view', speed: 45 })}
       </div>
       <div class="mb-10 md:mb-14 flex flex-wrap items-end justify-between gap-6">
-        <div class="overflow-hidden">
-          <h2 class="cc-events-heading font-display leading-none" style="font-size:clamp(1.5rem, 7.5vw, 3.85rem);letter-spacing:-0.03em">${eventsHeadingHTML()}</h2>
+        <div class="overflow-hidden flex-1 min-w-0">
+          <h2 class="cc-events-heading font-display leading-none" style="font-size:clamp(1.5rem, 7.5vw, 3.85rem);letter-spacing:-0.03em">recent_events</h2>
         </div>
         <a class="nav-link shrink-0 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-950/20 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-blue-300 hover:text-white hover:bg-blue-600/30 transition-colors" href="/events">View all →</a>
       </div>
@@ -281,14 +275,6 @@ function eventsSectionHTML() {
 }
 
 function footerHTML() {
-  const wordmark = Array.from('GENISYS')
-    .map((ch) =>
-      ch === ' '
-        ? '<span class="inline-block">&nbsp;</span>'
-        : `<span data-footer-letter="" class="footer-letter inline-block">${esc(ch)}</span>`
-    )
-    .join('');
-
   const socials = SOCIALS.map(
     (s) => `<a href="${esc(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}" class="group/social relative nav-link p-3 md:p-4 rounded-xl border border-white/5 text-white/50 hover:text-white transition-all duration-300 overflow-hidden" style="background-color:var(--bg-card)">
       <div class="absolute inset-0 bg-site-500/0 group-hover/social:bg-site-500/10 transition-colors duration-300 pointer-events-none"></div>
@@ -310,7 +296,7 @@ function footerHTML() {
       ${typedHTML('cat ./footer.md', { charClass: 'text-site-400/80', twOn: 'view', speed: 45 })}
     </div>
     <a class="group block mt-12 md:mt-20 select-none" aria-label="Genisys — home" href="/">
-      <div aria-hidden="true" data-footer-wordmark class="footer-wordmark font-pixel font-bold text-center text-white whitespace-nowrap leading-[0.85]" style="font-size:clamp(1.75rem, 8.8vw, 8.5rem);letter-spacing:0.02em">${wordmark}</div>
+      <div aria-hidden="true" data-footer-wordmark data-tech-wordmark class="footer-wordmark cc-footer-wordmark font-pixel font-bold text-center text-white whitespace-nowrap leading-[0.85]"></div>
     </a>
     <p class="mt-7 md:mt-10 text-center font-mono text-[0.7rem] sm:text-xs md:text-sm tracking-[0.2em] uppercase text-white/45" style="max-width:56rem;margin-left:auto;margin-right:auto">Genisys — The Web and Coding Society of Sambalpur University Institute Of Information Technology</p>
     <div class="mt-8 md:mt-10 flex justify-center gap-3 md:gap-4">${socials}</div>
@@ -669,7 +655,10 @@ function renderEventDetail(event) {
 }
 
 function renderGallery() {
-  return `<div class="cc-subpage">
+  return `<div class="cc-subpage cc-gallery-page">
+  <div class="cc-shape-grid-bg" aria-hidden="true">
+    <div id="cc-shape-grid"></div>
+  </div>
   ${subpageHero({
     kicker: `Gallery · ${ARTWORKS.length} artworks`,
     titleHtml: 'Fragments of <em>16 years</em>',
@@ -686,11 +675,14 @@ function renderGallery() {
 }
 
 function setupGallery(root) {
+  const shapeGridMount = root.querySelector('#cc-shape-grid');
+  const cleanupShapeGrid = shapeGridMount ? mountShapeGrid(shapeGridMount) : null;
   const galleryMount = root.querySelector('#cc-infinite-gallery');
   const cleanupGallery = galleryMount ? mountInfiniteGallery(galleryMount, ARTWORKS) : null;
 
   return () => {
     if (typeof cleanupGallery === 'function') cleanupGallery();
+    if (typeof cleanupShapeGrid === 'function') cleanupShapeGrid();
   };
 }
 
@@ -793,7 +785,7 @@ function render404() {
   <div class="${container}">
     <div class="cc-404">
       <span class="cc-kicker">Error 404</span>
-      <div class="cc-404-code">404</div>
+      <h1 class="cc-404-code">404</h1>
       <p class="cc-lede">That route took a wrong turn somewhere in the stack. Let’s get you back to familiar territory.</p>
       <div class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/">Back to home →</a><a class="cc-btn-ghost" href="/events">Browse events →</a></div>
     </div>
@@ -855,6 +847,8 @@ let scrollUI = null;
 let scene = null;
 let routeAnim = null;
 let routeCleanup = null;
+let routeTechCleanup = null;
+let preloaderTechCleanup = null;
 let exploring = false;
 let menuOpen = false;
 let currentPath = null;
@@ -907,6 +901,14 @@ function renderRoute(path) {
     routeAnim.destroy();
     routeAnim = null;
   }
+  if (routeTechCleanup) {
+    try {
+      routeTechCleanup();
+    } catch (err) {
+      console.error('TechText cleanup failed', err);
+    }
+    routeTechCleanup = null;
+  }
 
   const routeRoot = document.getElementById('cc-route');
   if (!routeRoot) return;
@@ -916,6 +918,7 @@ function renderRoute(path) {
   updateNav(normalized);
   window.scrollTo(0, 0);
 
+  routeTechCleanup = mountRouteTechText(routeRoot);
   routeAnim = initRouteAnimations(routeRoot);
   if (resolved.setup) {
     try {
@@ -1226,11 +1229,55 @@ function finishPreloader() {
   preloaderFinished = true;
   document.documentElement.classList.remove('cc-loading');
   const preloader = document.getElementById('cc-preloader');
-  if (!preloader) return;
+  if (!preloader) {
+    if (typeof preloaderTechCleanup === 'function') {
+      preloaderTechCleanup();
+      preloaderTechCleanup = null;
+    }
+    return;
+  }
   preloader.classList.add('cc-preloader--leave');
   window.setTimeout(() => {
+    if (typeof preloaderTechCleanup === 'function') {
+      preloaderTechCleanup();
+      preloaderTechCleanup = null;
+    }
     if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
   }, 750);
+}
+
+function initPreloaderTech() {
+  const mount = document.getElementById('cc-preloader-tech');
+  if (!mount) return;
+  preloaderTechCleanup = mountTechText(mount, {
+    text: 'GENISYS',
+    fontFamily: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+    fontWeight: 800,
+    fontSize: 110,
+    letterSpacing: 0.12,
+    align: 'center',
+    color: '#FFFFFF',
+    accentColor: '#5BC0BE',
+    reveal: 'letter',
+    reach: 140,
+    softness: 0.7,
+    dashLength: 4,
+    dashGap: 2,
+    strokeWidth: 1.5,
+    lineStyle: 'dashed',
+    specks: 14,
+    selection: true,
+    labels: false,
+    draggable: false,
+    bounce: 0.3,
+    sweep: true,
+    speed: 1.1,
+    clickKick: false,
+    intro: 'assemble',
+    introDuration: 1.5,
+    guides: false,
+    className: 'cc-preloader-tech'
+  });
 }
 
 function markSceneReady() {
@@ -1299,6 +1346,7 @@ function updateHeroScroll() {
 }
 
 function boot() {
+  initPreloaderTech();
   renderShell();
   scrollUI = initScrollUI();
   renderRoute(location.pathname);
@@ -1311,6 +1359,8 @@ function boot() {
   updateHeroScroll();
   window.addEventListener('pagehide', () => {
     if (scene && typeof scene.dispose === 'function') scene.dispose();
+    if (typeof routeTechCleanup === 'function') routeTechCleanup();
+    if (typeof preloaderTechCleanup === 'function') preloaderTechCleanup();
   });
 
   initScene();
