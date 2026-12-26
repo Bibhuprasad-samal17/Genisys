@@ -87,7 +87,7 @@ genisys/
 ├── src/                        # Application source code
 │   ├── main.js                 # App shell, SPA router, pages, hero scroll logic, explore mode & preloader timing
 │   ├── scene.js                # Three.js InfiniteCanvas 3D artwork tunnel, shaders, drift & scroll control
-│   ├── data.js                 # Site content: nav links, social links, events, stats, team, timeline & contributors
+│   ├── data.js                 # Site content: nav links, social links, events, stats, timeline & contributors
 │   ├── eventDescriptions.js    # Markdown descriptions for event detail pages
 │   ├── artworks.js             # Exported ARTWORKS array generated from public/artworks-manifest.json
 │   ├── animations.js           # Scroll progress UI, reveal-on-scroll observers & route animations
@@ -149,12 +149,12 @@ The site uses a cohesive dark navy & teal palette defined in `src/styles.css` (o
 2. Update `public/artworks-manifest.json` and `src/artworks.js` with each image's URL and `{ width, height }`.
 3. Run `npm run build`.
 
-### Updating Events, Team & Links
+### Updating Events & Links
 - Edit `src/data.js` to update:
   - `SOCIALS` (GitHub, LinkedIn, Instagram, Email)
   - `EVENTS` (title, date, time, venue, poster image in `public/images/events/`)
   - `CONTRIBUTORS` (rendered in the footer as `Build by ...`)
-  - `STATS`, `VERTICALS`, `TEAM`, and timeline milestones
+  - `STATS`, `VERTICALS`, and timeline milestones
 - Edit `src/eventDescriptions.js` to customize the markdown body of individual event detail pages.
 
 ---

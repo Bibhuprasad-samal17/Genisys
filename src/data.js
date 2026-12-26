@@ -6,7 +6,6 @@ export { ARTWORKS };
 export const NAV_LINKS = [
   { label: '~/home', href: '/', key: 'home' },
   { label: './about', href: '/about', key: 'about' },
-  { label: './team', href: '/team', key: 'team' },
   { label: './members', href: '/members', key: 'members' },
   { label: './achievements', href: '/achievements', key: 'achievements' },
   { label: './events', href: '/events', key: 'events' },
@@ -115,15 +114,6 @@ export const STATS = [
   { value: '6', label: 'Technical verticals', suffix: 'tracks' },
   { value: '50+', label: 'Artworks in the canvas', suffix: 'memories' },
   { value: '2011', label: 'The year it began', suffix: 'since' },
-];
-
-export const TEAM = [
-  { name: 'Faculty Coordinator', role: 'Faculty Mentor', dept: 'Sambalpur University Institute of Information Technology', tag: 'MENTOR' },
-  { name: 'Core Team 2026-27', role: 'Core Committee', dept: 'Student leads across six verticals', tag: 'CORE' },
-  { name: 'Junior Core', role: 'Junior Core Team', dept: 'Mentors for first and second year members', tag: 'JUNIOR' },
-  { name: 'Vertical Leads', role: 'Technical Leads', dept: 'AI/ML · Blockchain · CP · Cybersecurity · Development · Design', tag: 'LEADS' },
-  { name: 'Design & Media', role: 'Creative Crew', dept: 'Posters, socials and event experiences', tag: 'CREATIVE' },
-  { name: 'Events & Operations', role: 'Operations Crew', dept: 'Hackathons, workshops and logistics', tag: 'OPS' },
 ];
 
 export const ACHIEVEMENTS = [
@@ -262,7 +252,6 @@ export const TIMELINE = [
 
 export const PAGE_TITLES = {
   '/about': 'About — Genisys',
-  '/team': 'Team — Genisys',
   '/members': 'Members — Genisys',
   '/achievements': 'Achievements — Genisys',
   '/events': 'Events — Genisys',

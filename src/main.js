@@ -12,7 +12,6 @@ import {
   EVENT_BY_SLUG,
   VERTICALS,
   STATS,
-  TEAM,
   ACHIEVEMENTS,
   PROJECTS,
   MEMBERS,
@@ -364,36 +363,7 @@ function renderAbout() {
       ${sectionHead('Since 2011', '16 years in <em>commits</em>')}
       <div class="cc-timeline">${timeline}</div>
     </section>
-    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/team">Meet the team →</a><a class="cc-btn-ghost" href="/contact">Get in touch →</a></section>
-  </div>
-</div>`;
-}
-
-function renderTeam() {
-  const cards = TEAM.map(
-    (member, i) => `<article class="cc-item-card cc-glass cc-card-hover cc-reveal-card" data-reveal data-reveal-threshold="0.1" style="--reveal-delay:${(i * 0.06).toFixed(2)}s">
-      <div class="cc-item-top"><span class="cc-item-mark">${esc(member.tag)}</span><span class="cc-chip">${esc(member.role)}</span></div>
-      <h3 class="cc-item-title">${esc(member.name)}</h3>
-      <p class="cc-item-role">${esc(member.role)}</p>
-      <p class="cc-item-text">${esc(member.dept)}</p>
-    </article>`
-  ).join('');
-
-  return `<div class="cc-subpage">
-  ${subpageHero({
-    kicker: 'Team · 2026–27',
-    titleHtml: 'The people <em>behind the code</em>',
-    lead: 'A faculty mentor, core committee, junior core, vertical leads and creative crews who keep the club learning, shipping and showing up for each other.',
-  })}
-  <div class="${container} pb-20 cc-stack">
-    <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.1">
-      ${sectionHead('Core team', 'Built by <em>students</em>')}
-      <div class="cc-grid cc-grid-3">${cards}</div>
-    </section>
-    <section class="cc-glass cc-pad cc-reveal-section" data-reveal data-reveal-threshold="0.15">
-      <p class="cc-lede">Every vertical is mentored by seniors who have been exactly where you are. Want to lead a workshop, run a CTF or design the next poster? The team is always looking for people who care.</p>
-      <div class="cc-cta-row"><a class="cc-btn-primary" href="/members">Meet the members →</a><a class="cc-btn-ghost" href="/contact">Join the conversation →</a></div>
-    </section>
+    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/members">Meet the members →</a><a class="cc-btn-ghost" href="/contact">Get in touch →</a></section>
   </div>
 </div>`;
 }
@@ -457,7 +427,7 @@ function renderAchievements() {
       <p class="cc-lede">Drag the front card, use the arrow keys, or let the stack cycle through the events and projects Genisys has built.</p>
       <div id="cc-projects-swap" class="cc-projects-swap" aria-label="Genisys projects"></div>
     </section>
-    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/events">Explore events →</a><a class="cc-btn-ghost" href="/team">Meet the team →</a></section>
+    <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/events">Explore events →</a><a class="cc-btn-ghost" href="/members">Meet the members →</a></section>
   </div>
 </div>`;
 }
@@ -798,7 +768,6 @@ function resolveRoute(path) {
   }
 
   if (path === '/about') return { title: PAGE_TITLES[path], html: `${renderAbout()}${footerHTML()}` };
-  if (path === '/team') return { title: PAGE_TITLES[path], html: `${renderTeam()}${footerHTML()}` };
   if (path === '/members') return { title: PAGE_TITLES[path], html: `${renderMembers()}${footerHTML()}` };
   if (path === '/achievements') {
     return {
