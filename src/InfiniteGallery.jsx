@@ -37,9 +37,15 @@ async function loadTexture(url, signal, maxAnisotropy) {
       const blob = await response.blob();
       let bitmap;
       try {
-        bitmap = await createImageBitmap(blob, { resizeWidth: 640, resizeQuality: 'medium' });
+        // WebGL ignores UNPACK_FLIP_Y_WEBGL for ImageBitmap sources, so bake the
+        // vertical flip into the bitmap itself to keep photos upright.
+        bitmap = await createImageBitmap(blob, {
+          resizeWidth: 640,
+          resizeQuality: 'medium',
+          imageOrientation: 'flipY',
+        });
       } catch (err) {
-        bitmap = await createImageBitmap(blob);
+        bitmap = await createImageBitmap(blob, { imageOrientation: 'flipY' });
       }
       const texture = new THREE.Texture(bitmap);
       texture.userData.isBitmap = true;

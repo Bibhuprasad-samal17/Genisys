@@ -669,139 +669,28 @@ function renderEventDetail(event) {
 }
 
 function renderGallery() {
-  const items = ARTWORKS.map(
-    (art, i) => `<button type="button" class="cc-gallery-item" data-gallery-index="${i}" aria-label="Open artwork ${i + 1}">
-      <img src="${esc(art.url)}" alt="Artwork ${i + 1}" width="${art.width || 800}" height="${art.height || 600}" loading="lazy" decoding="async" />
-    </button>`
-  ).join('');
-
-  const lightbox = `<div class="cc-lightbox" id="cc-lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview" aria-hidden="true">
-    <button type="button" class="cc-lightbox-close" aria-label="Close artwork preview">×</button>
-    <button type="button" class="cc-lightbox-nav cc-lightbox-prev" aria-label="Previous artwork">←</button>
-    <img alt="" src="" />
-    <button type="button" class="cc-lightbox-nav cc-lightbox-next" aria-label="Next artwork">→</button>
-    <span class="cc-lightbox-counter"></span>
-  </div>`;
-
   return `<div class="cc-subpage">
   ${subpageHero({
     kicker: `Gallery · ${ARTWORKS.length} artworks`,
     titleHtml: 'Fragments of <em>16 years</em>',
-    lead: 'A living wall of moments from the Genisys canvas — drift through the infinite 3D field or open any artwork full size.',
+    lead: 'An endless field of Genisys artworks suspended in 3D. Drag to drift, scroll or pinch to fly, and click any piece to bring it into focus.',
   })}
-  <div class="${container} pb-20 cc-stack">
+  <div class="${container} pb-20">
     <section class="cc-infinite-gallery-section cc-reveal-section" data-reveal data-reveal-threshold="0.08">
-      ${sectionHead('Infinite Gallery · 3D', 'Drift through the <em>field</em>')}
-      <p class="cc-lede cc-infinite-gallery-lede">An endless field of Genisys artworks suspended in 3D. Drag to drift, scroll or pinch to fly, and click any piece to bring it into focus.</p>
       <div class="cc-infinite-shell cc-glass">
         <div id="cc-infinite-gallery" class="cc-infinite-gallery"></div>
       </div>
     </section>
-    <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.03">
-      ${sectionHead('Archive', 'The full <em>collection</em>')}
-      <div class="cc-gallery-grid">${items}</div>
-    </section>
   </div>
-  ${lightbox}
 </div>`;
 }
 
-function setupGalleryLightbox(root) {
-  const lightbox = root.querySelector('#cc-lightbox');
-  if (!lightbox) return null;
-  const imgEl = lightbox.querySelector('img');
-  const counter = lightbox.querySelector('.cc-lightbox-counter');
-  const closeBtn = lightbox.querySelector('.cc-lightbox-close');
-  const prevBtn = lightbox.querySelector('.cc-lightbox-prev');
-  const nextBtn = lightbox.querySelector('.cc-lightbox-next');
-  let current = 0;
-  let open = false;
-
-  const render = () => {
-    const art = ARTWORKS[current];
-    if (!art) return;
-    imgEl.src = art.url;
-    imgEl.alt = `Artwork ${current + 1}`;
-    counter.textContent = `${current + 1} / ${ARTWORKS.length}`;
-  };
-
-  const openAt = (index) => {
-    current = ((index % ARTWORKS.length) + ARTWORKS.length) % ARTWORKS.length;
-    render();
-    open = true;
-    lightbox.classList.add('is-open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  };
-
-  const close = () => {
-    if (!open) return;
-    open = false;
-    lightbox.classList.remove('is-open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  };
-
-  const step = (delta) => {
-    if (!open) return;
-    current = (current + delta + ARTWORKS.length) % ARTWORKS.length;
-    render();
-  };
-
-  const onGridClick = (e) => {
-    const trigger = e.target.closest('[data-gallery-index]');
-    if (!trigger) return;
-    openAt(Number(trigger.dataset.galleryIndex || 0));
-  };
-
-  const onBackdropClick = (e) => {
-    if (e.target === lightbox) close();
-  };
-
-  const onKeyDown = (e) => {
-    if (!open) return;
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      close();
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      step(-1);
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      step(1);
-    }
-  };
-
-  const onClose = () => close();
-  const onPrev = () => step(-1);
-  const onNext = () => step(1);
-
-  root.addEventListener('click', onGridClick);
-  lightbox.addEventListener('click', onBackdropClick);
-  closeBtn.addEventListener('click', onClose);
-  prevBtn.addEventListener('click', onPrev);
-  nextBtn.addEventListener('click', onNext);
-  document.addEventListener('keydown', onKeyDown);
-
-  return () => {
-    root.removeEventListener('click', onGridClick);
-    lightbox.removeEventListener('click', onBackdropClick);
-    closeBtn.removeEventListener('click', onClose);
-    prevBtn.removeEventListener('click', onPrev);
-    nextBtn.removeEventListener('click', onNext);
-    document.removeEventListener('keydown', onKeyDown);
-    document.body.style.overflow = '';
-  };
-}
-
 function setupGallery(root) {
-  const cleanupLightbox = setupGalleryLightbox(root);
   const galleryMount = root.querySelector('#cc-infinite-gallery');
   const cleanupGallery = galleryMount ? mountInfiniteGallery(galleryMount, ARTWORKS) : null;
 
   return () => {
     if (typeof cleanupGallery === 'function') cleanupGallery();
-    if (typeof cleanupLightbox === 'function') cleanupLightbox();
   };
 }
 

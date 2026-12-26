@@ -1607,15 +1607,19 @@ body.cc-explore-open {
 .cc-infinite-shell {
   position: relative;
   margin-top: 1.7rem;
-  padding: 0.55rem;
-  border-radius: 1.85rem;
+  padding: 0.6rem;
+  border-radius: 2rem;
   overflow: hidden;
+  width: min(calc(100vw - 2rem), 120rem);
+  max-width: none;
+  margin-inline: calc(50% - min(calc(50vw - 1rem), 60rem));
 }
 .cc-infinite-gallery {
   position: relative;
   width: 100%;
-  height: clamp(440px, 66vh, 660px);
-  border-radius: 1.35rem;
+  height: clamp(480px, 78vh, 900px);
+  height: clamp(480px, 78svh, 900px);
+  border-radius: 1.5rem;
   overflow: hidden;
   background: #0b132b;
   isolation: isolate;
@@ -1635,10 +1639,18 @@ body.cc-explore-open {
     margin-top: 1.25rem;
     padding: 0.35rem;
     border-radius: 1.4rem;
+    width: calc(100vw - 1.3rem);
+    margin-inline: calc(50% - min(calc(50vw - 0.65rem), 60rem));
   }
   .cc-infinite-gallery {
-    height: clamp(380px, 68vh, 560px);
+    height: clamp(420px, 74vh, 680px);
+    height: clamp(420px, 74svh, 680px);
     border-radius: 1.1rem;
+  }
+}
+@media (max-height: 560px) {
+  .cc-infinite-gallery {
+    height: clamp(320px, 82svh, 480px);
   }
 }
 
