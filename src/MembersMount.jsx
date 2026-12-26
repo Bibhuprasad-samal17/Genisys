@@ -20,9 +20,15 @@ const WHATSAPP_ICON = (
   </svg>
 );
 
+function positionKey(position) {
+  return String(position || 'Member').toLowerCase();
+}
+
 function MemberCard({ member }) {
+  const roleKey = positionKey(member.position);
+
   return (
-    <div className="cc-member-card-shell" role="listitem">
+    <div className={`cc-member-card-shell cc-member-card-shell--${roleKey}`} role="listitem">
       <ReflectiveCard
         className="cc-member-reflective"
         width="100%"
@@ -43,18 +49,19 @@ function MemberCard({ member }) {
           <div className="cc-member-card__portrait">
             <img
               src={member.image}
-              alt={`${member.name}, Genisys team member`}
+              alt={`${member.name}, ${member.position} at Genisys`}
               loading="lazy"
               decoding="async"
               draggable="false"
             />
+            <span className={`cc-member-card__position cc-member-card__position--${roleKey}`}>
+              {member.position}
+            </span>
           </div>
           <div className="cc-member-card__meta">
             <div className="cc-member-card__identity">
               <h3 className="cc-member-card__name">{member.name}</h3>
-              <p className="cc-member-card__handle">
-                @{member.handle} <span aria-hidden="true">·</span> {member.year}
-              </p>
+              <p className="cc-member-card__year">{member.year}</p>
             </div>
             <div className="cc-member-card__socials">
               <a
@@ -90,11 +97,25 @@ function MemberCard({ member }) {
 }
 
 function MembersGrid({ members }) {
+  const leads = members.filter((member) => member.position === 'Lead').slice(0, 2);
+  const leadNames = new Set(leads.map((member) => member.name));
+  const coordinators = members.filter((member) => member.position === 'Coordinator' && !leadNames.has(member.name));
+  const rest = members.filter(
+    (member) => !leadNames.has(member.name) && member.position !== 'Coordinator'
+  );
+
   return (
-    <div className="cc-members-grid" role="list">
-      {members.map((member) => (
-        <MemberCard key={member.name} member={member} />
-      ))}
+    <div className="cc-team">
+      <div className="cc-team__leads" role="list" aria-label="Team leads">
+        {leads.map((member) => (
+          <MemberCard key={member.name} member={member} />
+        ))}
+      </div>
+      <div className="cc-team__members" role="list" aria-label="Team coordinators and members">
+        {[...coordinators, ...rest].map((member) => (
+          <MemberCard key={member.name} member={member} />
+        ))}
+      </div>
     </div>
   );
 }
