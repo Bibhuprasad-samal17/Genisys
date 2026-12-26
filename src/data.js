@@ -116,51 +116,6 @@ export const STATS = [
   { value: '2011', label: 'The year it began', suffix: 'since' },
 ];
 
-export const ACHIEVEMENTS = [
-  {
-    mark: '01',
-    value: '16',
-    suffix: 'years',
-    title: 'Building since 2011',
-    text: 'Sixteen years of students learning together, shipping projects and carrying the club forward.',
-  },
-  {
-    mark: '02',
-    value: '1,200+',
-    suffix: 'students',
-    title: 'AWS Builder Connect',
-    text: 'Helped SUIIT students register on the AWS Builder Center platform and step into the wider developer ecosystem.',
-  },
-  {
-    mark: '03',
-    value: '56',
-    suffix: 'squads',
-    title: 'CloneFest 2.0',
-    text: 'An open-source sprint where teams studied existing software and reimagined what it could become.',
-  },
-  {
-    mark: '04',
-    value: '₹30k',
-    suffix: 'prize pool',
-    title: 'Voyage to Ithaca CTF',
-    text: 'A tenth-anniversary capture-the-flag challenge spanning cryptography, forensics, reverse engineering and binary exploitation.',
-  },
-  {
-    mark: '05',
-    value: '50+',
-    suffix: 'artworks',
-    title: 'Interactive canvas',
-    text: 'A live 3D gallery that turns club memories and student creativity into an explorable tunnel of artwork.',
-  },
-  {
-    mark: '06',
-    value: '6',
-    suffix: 'verticals',
-    title: 'Technical tracks',
-    text: 'AI/ML, Blockchain, Competitive Programming, Cybersecurity, Development and Design give every learner a place.',
-  },
-];
-
 export const PROJECTS = [
   {
     title: 'HackVerse 2.0',

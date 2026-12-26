@@ -214,7 +214,7 @@ export function mountRouteTechText(root) {
       !el.closest('.tech-text') &&
       !el.closest('.cc-prose') &&
       !el.closest(
-        '.cc-item-card, .cc-achievement-card, .cc-member-card, .cc-project-card, .cc-event-card, .cc-card-swap, .cc-mc-panel, .cc-mc-card'
+        '.cc-item-card, .cc-member-card, .cc-project-card, .cc-event-card, .cc-card-swap, .cc-mc-panel, .cc-mc-card'
       ) &&
       !el.closest('[data-tech-skip]')
   );

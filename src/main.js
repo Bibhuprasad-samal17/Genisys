@@ -12,7 +12,6 @@ import {
   EVENT_BY_SLUG,
   VERTICALS,
   STATS,
-  ACHIEVEMENTS,
   PROJECTS,
   MEMBERS,
   TIMELINE,
@@ -402,15 +401,6 @@ function renderMembers() {
 }
 
 function renderAchievements() {
-  const cards = ACHIEVEMENTS.map(
-    (item, i) => `<article class="cc-achievement-card cc-glass cc-card-hover cc-reveal-card" data-reveal data-reveal-threshold="0.1" style="--reveal-delay:${(i * 0.05).toFixed(2)}s">
-      <div class="cc-item-top"><span class="cc-item-mark">${esc(item.mark)}</span><span class="cc-chip">Achievement</span></div>
-      <div class="cc-achievement-value">${esc(item.value)}<small>${esc(item.suffix)}</small></div>
-      <h3 class="cc-item-title">${esc(item.title)}</h3>
-      <p class="cc-item-text">${esc(item.text)}</p>
-    </article>`
-  ).join('');
-
   return `<div class="cc-subpage">
   ${subpageHero({
     kicker: 'Achievements · Impact',
@@ -418,13 +408,7 @@ function renderAchievements() {
     lead: 'From hackathons and CTFs to open-source sprints and campus-wide drives, here is what the Genisys community has achieved together — and the projects that carry that story forward.',
   })}
   <div class="${container} pb-20 cc-stack">
-    <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.1">
-      ${sectionHead('By the numbers', 'Achievements at a <em>glance</em>')}
-      <div class="cc-grid cc-grid-3">${cards}</div>
-    </section>
-    <section class="cc-reveal-section" data-reveal data-reveal-threshold="0.1">
-      ${sectionHead('Projects & initiatives', 'Things we have <em>shipped</em>')}
-      <p class="cc-lede">Drag the front card, use the arrow keys, or let the stack cycle through the events and projects Genisys has built.</p>
+    <section class="cc-reveal-section cc-achievements-projects" data-reveal data-reveal-threshold="0.1">
       <div id="cc-projects-swap" class="cc-projects-swap" aria-label="Genisys projects"></div>
     </section>
     <section class="cc-cta-row" style="margin-top:0"><a class="cc-btn-primary" href="/events">Explore events →</a><a class="cc-btn-ghost" href="/members">Meet the members →</a></section>
