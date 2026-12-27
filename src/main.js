@@ -210,7 +210,7 @@ function heroHTML() {
 }
 
 function eventsSectionHTML() {
-  return `<section id="cc-events-section" class="relative py-20 md:py-28 overflow-hidden" style="background-color:var(--bg-base)">
+  return `<section id="cc-events-section" class="relative py-20 md:py-28 overflow-hidden">
   <div class="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-16">
     <div class="cc-reveal-section" data-reveal data-reveal-threshold="0.15">
       <div class="font-mono text-base font-semibold tracking-[0.18em] uppercase text-blue-400/80 mb-5 flex items-start gap-2 h-[1.5em]">
@@ -244,7 +244,7 @@ function footerHTML() {
     }</span>`
   ).join('');
 
-  return `<footer class="relative pt-14 md:pt-24 pb-10 md:pb-12 overflow-hidden" style="background-color:var(--bg-base)">
+  return `<footer class="relative pt-14 md:pt-24 pb-10 md:pb-12 overflow-hidden">
   <div class="absolute top-0 left-0 right-0 h-px" style="background:var(--gradient-separator)"></div>
   <div class="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-16 relative z-10">
     <div class="font-mono text-base md:text-lg font-semibold tracking-[0.18em] uppercase text-site-400/80 flex items-start gap-2 h-[1.5em]">
@@ -577,9 +577,6 @@ function renderEventDetail(event) {
 
 function renderGallery() {
   return `<div class="cc-subpage cc-gallery-page">
-  <div class="cc-shape-grid-bg" aria-hidden="true">
-    <div id="cc-shape-grid"></div>
-  </div>
   ${subpageHero({
     kicker: `Gallery · ${ARTWORKS.length} artworks`,
     titleHtml: 'Fragments of <em>16 years</em>',
@@ -596,14 +593,11 @@ function renderGallery() {
 }
 
 function setupGallery(root) {
-  const shapeGridMount = root.querySelector('#cc-shape-grid');
-  const cleanupShapeGrid = shapeGridMount ? mountShapeGrid(shapeGridMount) : null;
   const galleryMount = root.querySelector('#cc-infinite-gallery');
   const cleanupGallery = galleryMount ? mountInfiniteGallery(galleryMount, ARTWORKS) : null;
 
   return () => {
     if (typeof cleanupGallery === 'function') cleanupGallery();
-    if (typeof cleanupShapeGrid === 'function') cleanupShapeGrid();
   };
 }
 
@@ -797,11 +791,15 @@ let menuOpen = false;
 let currentPath = null;
 let toastEl = null;
 let toastTimer = 0;
+let siteBgCleanup = null;
 
 function renderShell() {
   app.innerHTML = `${desktopHeaderHTML('/')}
 ${mobileMenuHTML()}
-<div id="cc-scene" class="cc-scene-wrapper fixed inset-0 pointer-events-none transition-opacity duration-700 ease-out" style="opacity:1;z-index:0;pointer-events:none">
+<div id="cc-site-bg" class="cc-site-bg" aria-hidden="true">
+  <div id="cc-shape-grid"></div>
+</div>
+<div id="cc-scene" class="cc-scene-wrapper fixed inset-0 pointer-events-none" style="opacity:1;z-index:0;pointer-events:none">
   <div class="style-module__PgqWWW__container">
     <div class="style-module__PgqWWW__canvas">
       <div id="cc-scene-mount"></div>
@@ -868,6 +866,14 @@ function renderRoute(path) {
   document.title = resolved.title;
   updateNav(normalized);
   window.scrollTo(0, 0);
+
+  // The home 3D canvas is only part of the home hero; every other route and
+  // the sections below the home hero reveal the global ShapeGrid background.
+  const sceneWrap = document.getElementById('cc-scene');
+  if (sceneWrap) {
+    sceneWrap.style.opacity = normalized === '/' ? '1' : '0';
+    sceneWrap.style.pointerEvents = 'none';
+  }
 
   routeTechCleanup = mountRouteTechText(routeRoot);
   footerOrbitalCleanup = mountFooterOrbital(routeRoot);
@@ -944,7 +950,7 @@ function hudHTML() {
 function applySceneMode(interactive) {
   const wrap = document.getElementById('cc-scene');
   if (!wrap) return;
-  wrap.style.opacity = '1';
+  wrap.style.opacity = interactive || currentPath === '/' ? '1' : '0';
   wrap.style.zIndex = interactive ? '35' : '0';
   wrap.style.pointerEvents = interactive ? 'auto' : 'none';
 }
@@ -1008,6 +1014,7 @@ function exitExplore() {
   document.body.classList.remove('cc-explore-open');
   if (scrollUI) scrollUI.setHidden(false);
   if (hud) hud.innerHTML = '';
+  updateHeroScroll();
 }
 
 /* ------------------------------------------------------------------ */
@@ -1277,6 +1284,15 @@ function updateHeroScroll() {
       progress < 0.08 ? 'Scroll to explore' : progress < 0.9 ? 'Exploring artworks' : 'Entering events';
   }
 
+  // Crossfade from the 3D artwork tunnel to the global ShapeGrid background
+  // as the hero hands off to the events section.
+  const sceneWrap = document.getElementById('cc-scene');
+  if (sceneWrap) {
+    const fadeStart = 0.86;
+    const sceneFade = Math.min(1, Math.max(0, (progress - fadeStart) / (1 - fadeStart)));
+    sceneWrap.style.opacity = String(1 - sceneFade);
+  }
+
   if (scene && typeof scene.setScrollProgress === 'function') {
     scene.setScrollProgress(progress);
   }
@@ -1285,6 +1301,8 @@ function updateHeroScroll() {
 function boot() {
   initPreloader();
   renderShell();
+  const siteBgMount = document.getElementById('cc-shape-grid');
+  siteBgCleanup = siteBgMount ? mountShapeGrid(siteBgMount) : null;
   scrollUI = initScrollUI();
   renderRoute(location.pathname);
 
@@ -1299,6 +1317,7 @@ function boot() {
     if (typeof routeTechCleanup === 'function') routeTechCleanup();
     if (typeof footerOrbitalCleanup === 'function') footerOrbitalCleanup();
     if (typeof preloaderCleanup === 'function') preloaderCleanup();
+    if (typeof siteBgCleanup === 'function') siteBgCleanup();
   });
 
   initScene();
