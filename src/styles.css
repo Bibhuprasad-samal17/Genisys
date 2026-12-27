@@ -483,6 +483,12 @@ html[data-theme='blue'] {
   transform: translateY(10px) scale(0.96);
   pointer-events: none;
 }
+/* The pre-compiled utility sheet does not include the 320svh arbitrary class,
+   so define the sticky scroll track explicitly for the hero artwork canvas. */
+#cc-hero-scroll {
+  height: 320vh;
+  height: 320svh;
+}
 .cc-hero-inner {
   transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
