@@ -185,17 +185,17 @@ export const PROJECTS = [
 
 export const MEMBERS = [
   {
-    name: 'Aarav Sharma',
-    position: 'Lead',
-    year: '1st Year',
-    image: '/images/members/aarav-sharma.svg',
-    linkedin: 'https://www.linkedin.com/in/aarav-sharma-genisys/',
-    whatsapp: 'https://wa.me/919000000001',
+    name: 'Bibhuprasad Samal',
+    position: 'Lead 2026-27',
+    year: 'Pre-Final Year',
+    image: '/images/members/bibhuprasad.png',
+    linkedin: 'https://www.linkedin.com/in/bibhuprasad17',
+    whatsapp: 'https://wa.me/919337344133',
   },
   {
-    name: 'Ananya Rao',
-    position: 'Lead',
-    year: '2nd Year',
+    name: 'Pratik Samal',
+    position: 'Lead 2026-27',
+    year: 'Pre-Final Year',
     image: '/images/members/ananya-rao.svg',
     linkedin: 'https://www.linkedin.com/in/ananya-rao-genisys/',
     whatsapp: 'https://wa.me/919000000002',
