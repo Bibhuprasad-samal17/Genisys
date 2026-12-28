@@ -87,7 +87,7 @@ export function mountEventModalCards(container, events, { descriptionHtmlFor } =
     imageUrl: event.image,
     title: event.title,
     description: event.meta?.attendance || '',
-    gradientColor: event.anniversary ? '#d39e2f' : index % 2 === 0 ? '#5BC0BE' : '#3A506B',
+    gradientColor: event.anniversary ? '#d39e2f' : index % 2 === 0 ? '#c8acd6' : '#433d8b',
     event,
     descriptionHtml: descriptionHtmlFor ? descriptionHtmlFor(event) : ''
   }));
@@ -103,7 +103,7 @@ export function mountEventModalCards(container, events, { descriptionHtmlFor } =
       cardAspectRatio="4 / 5"
       modalMaxWidth={920}
       imageHeight={360}
-      gradientColor="#5BC0BE"
+      gradientColor="#c8acd6"
       backdropGradientPosition="50% 12%"
       closeOnBackdropClick
       closeOnEscape

@@ -12,7 +12,7 @@ export function mountFooterOrbital(root) {
       as="div"
       layout="bands"
       theme="dark"
-      colors={['#F4FFFF', '#5BC0BE']}
+      colors={['#f4eef8', '#c8acd6']}
       backOpacity={0.3}
       rim={0.34}
       highlight={0.55}

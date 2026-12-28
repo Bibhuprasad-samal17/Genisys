@@ -99,7 +99,7 @@ function desktopHeaderHTML(activePath) {
   return `<header id="cc-desktop-header" class="fixed top-0 left-0 right-0 z-50 pt-4 px-4 md:px-5 hidden md:block" style="opacity: 1; transform: none;">
   <div class="max-w-6xl mx-auto relative">
     <nav class="relative isolate flex items-center justify-between gap-2 w-full transition-all duration-500 p-0 overflow-visible border-transparent bg-transparent backdrop-blur-none shadow-none">
-      <a class="nav-link relative z-10 flex items-center gap-1.5 lg:gap-2 group shrink-0 transition-all duration-500 rounded-full border px-2.5 py-1 lg:px-3.5 xl:px-4 backdrop-blur-[12px] border-site-400/20 bg-black/60 shadow-[0_4px_16px_rgba(0,0,0,0.2)]" href="/">
+      <a class="nav-link relative z-10 flex items-center gap-1.5 lg:gap-2 group shrink-0 transition-all duration-500 rounded-full border px-2.5 py-1 lg:px-3.5 xl:px-4 backdrop-blur-[12px] border-site-400/20 bg-[#17153b]/85 shadow-[0_4px_16px_rgba(0,0,0,0.2)]" href="/">
         <div class="relative w-8 h-8 lg:w-9 lg:h-9 shrink-0">
           <img alt="Genisys" fetchpriority="high" loading="eager" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/images/branding/genisys-mark.png" />
         </div>
@@ -109,7 +109,7 @@ function desktopHeaderHTML(activePath) {
       </a>
       <div id="cc-nav-links" class="relative z-10 flex items-center"></div>
       <div class="flex items-center gap-3">
-        <a class="nav-link relative z-10 whitespace-nowrap inline-flex items-center justify-center px-2.5 py-1.5 font-mono text-[11px] font-bold rounded-full border transition-all duration-500 group overflow-hidden lg:px-4 lg:py-2 lg:text-xs xl:px-5 xl:text-sm backdrop-blur-[12px] border-site-400/20 bg-black/60 text-site-400 hover:text-white" href="/contact">
+        <a class="nav-link relative z-10 whitespace-nowrap inline-flex items-center justify-center px-2.5 py-1.5 font-mono text-[11px] font-bold rounded-full border transition-all duration-500 group overflow-hidden lg:px-4 lg:py-2 lg:text-xs xl:px-5 xl:text-sm backdrop-blur-[12px] border-site-400/20 bg-[#17153b]/85 text-site-400 hover:text-white" href="/contact">
           <span class="relative z-10 flex items-center">./contact${ICONS.arrowRight}</span>
         </a>
       </div>
@@ -132,18 +132,18 @@ function mobileMenuHTML() {
 
   return `<div class="md:hidden">
   <div class="sm-scope pointer-events-none z-[100] fixed top-0 left-0 w-screen h-screen overflow-hidden">
-    <div id="cc-mobile-menu" class="staggered-menu-wrapper pointer-events-none relative w-full h-full z-40" style="--sm-accent:#5BC0BE" data-position="right">
+    <div id="cc-mobile-menu" class="staggered-menu-wrapper pointer-events-none relative w-full h-full z-40" style="--sm-accent:#c8acd6" data-position="right">
       <div class="sm-prelayers absolute top-0 right-0 bottom-0 pointer-events-none z-[5]" aria-hidden="true">
-        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(91, 192, 190);"></div>
-        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(58, 80, 107);"></div>
-        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(28, 37, 65);"></div>
+        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(200, 172, 214);"></div>
+        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(67, 61, 139);"></div>
+        <div class="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0" style="background: rgb(46, 35, 108);"></div>
       </div>
       <header class="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between px-4 pt-4 bg-transparent pointer-events-none z-20" aria-label="Main navigation header">
-        <a class="sm-logo flex items-center gap-2 select-none pointer-events-auto rounded-full border border-site-400/20 bg-black/60 backdrop-blur-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.2)] px-3.5 py-1" aria-label="Home" href="/">
+        <a class="sm-logo flex items-center gap-2 select-none pointer-events-auto rounded-full border border-site-400/20 bg-[#17153b]/85 backdrop-blur-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.2)] px-3.5 py-1" aria-label="Home" href="/">
           <img src="/images/branding/genisys-mark.png" alt="Genisys" class="sm-logo-img block h-9 w-9 object-contain" draggable="false" width="36" height="36" />
           <img src="/images/branding/suiit-logo.png" alt="SUIIT" class="sm-logo-img block h-11 w-11 object-contain" draggable="false" width="44" height="44" />
         </a>
-        <button id="cc-menu-toggle" class="sm-toggle relative w-11 h-11 flex items-center justify-center rounded-full border border-site-400/20 bg-black/60 backdrop-blur-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.2)] text-white cursor-pointer pointer-events-auto transition-all duration-300" aria-label="Open menu" aria-expanded="false" aria-controls="staggered-menu-panel" type="button" style="color: rgb(255, 255, 255);">
+        <button id="cc-menu-toggle" class="sm-toggle relative w-11 h-11 flex items-center justify-center rounded-full border border-site-400/20 bg-[#17153b]/85 backdrop-blur-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.2)] text-white cursor-pointer pointer-events-auto transition-all duration-300" aria-label="Open menu" aria-expanded="false" aria-controls="staggered-menu-panel" type="button" style="color: rgb(255, 255, 255);">
           <span class="sm-toggle-textWrap hidden" aria-hidden="true"><span class="sm-toggle-textInner flex flex-col leading-none"><span class="sm-toggle-line block h-[1em] leading-none">Menu</span><span class="sm-toggle-line block h-[1em] leading-none">Close</span></span></span>
           <span class="sm-icon relative w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center" aria-hidden="true">
             <span class="sm-icon-line sm-icon-line-top absolute left-1/2 top-1/2 w-full h-[2px] bg-current rounded-[2px]"></span>
@@ -163,14 +163,14 @@ function mobileMenuHTML() {
 }
 
 const HERO_SPARKLES = [
-  { top: '4%', left: '86%', size: 5, rgb: '91, 192, 190', glow: 20, delay: '0s', dur: '2.6s' },
-  { top: '20%', left: '98%', size: 3, rgb: '58, 80, 107', glow: 12, delay: '0.4s', dur: '3.1s' },
-  { top: '-6%', left: '62%', size: 3, rgb: '91, 192, 190', glow: 12, delay: '0.8s', dur: '2.8s' },
-  { top: '88%', left: '10%', size: 4, rgb: '91, 192, 190', glow: 16, delay: '1.2s', dur: '3.3s' },
-  { top: '100%', left: '26%', size: 3, rgb: '58, 80, 107', glow: 12, delay: '1.6s', dur: '2.5s' },
-  { top: '46%', left: '-8%', size: 4, rgb: '91, 192, 190', glow: 16, delay: '2s', dur: '3.0s' },
-  { top: '6%', left: '-6%', size: 3, rgb: '58, 80, 107', glow: 12, delay: '2.4s', dur: '2.9s' },
-  { top: '78%', left: '94%', size: 3, rgb: '91, 192, 190', glow: 12, delay: '2.8s', dur: '3.2s' },
+  { top: '4%', left: '86%', size: 5, rgb: '200, 172, 214', glow: 20, delay: '0s', dur: '2.6s' },
+  { top: '20%', left: '98%', size: 3, rgb: '67, 61, 139', glow: 12, delay: '0.4s', dur: '3.1s' },
+  { top: '-6%', left: '62%', size: 3, rgb: '200, 172, 214', glow: 12, delay: '0.8s', dur: '2.8s' },
+  { top: '88%', left: '10%', size: 4, rgb: '200, 172, 214', glow: 16, delay: '1.2s', dur: '3.3s' },
+  { top: '100%', left: '26%', size: 3, rgb: '67, 61, 139', glow: 12, delay: '1.6s', dur: '2.5s' },
+  { top: '46%', left: '-8%', size: 4, rgb: '200, 172, 214', glow: 16, delay: '2s', dur: '3.0s' },
+  { top: '6%', left: '-6%', size: 3, rgb: '67, 61, 139', glow: 12, delay: '2.4s', dur: '2.9s' },
+  { top: '78%', left: '94%', size: 3, rgb: '200, 172, 214', glow: 12, delay: '2.8s', dur: '3.2s' },
 ];
 
 function heroHTML() {
@@ -183,28 +183,28 @@ function heroHTML() {
   <section class="sticky top-0 w-full h-[100svh] overflow-hidden bg-transparent z-10">
   <section id="cc-hero-inner" class="cc-hero-inner absolute inset-0 w-full h-full flex flex-col items-center justify-center overflow-hidden pointer-events-none z-20 opacity-100 scale-100">
     <div class="relative z-10 flex flex-col items-center justify-center text-center w-full max-w-5xl px-6 pointer-events-none">
-      <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[190%] w-[150%] -translate-x-1/2 -translate-y-1/2" style="background:radial-gradient(closest-side at 50% 48%, rgba(11,19,43,0.92) 0%, rgba(11,19,43,0.86) 30%, rgba(11,19,43,0.6) 55%, rgba(11,19,43,0.24) 76%, rgba(11,19,43,0) 100%)"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[190%] w-[150%] -translate-x-1/2 -translate-y-1/2" style="background:radial-gradient(closest-side at 50% 48%, rgba(23, 21, 59, 0.92) 0%, rgba(23, 21, 59, 0.86) 30%, rgba(23, 21, 59, 0.6) 55%, rgba(23, 21, 59, 0.24) 76%, rgba(23, 21, 59, 0) 100%)"></div>
       <div class="cc-hero-enter cc-hero-enter--logo flex flex-col items-center mb-6 pointer-events-none">
         <div class="relative flex items-center justify-center w-[clamp(11rem,30vw,18rem)]">
           <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">${sparkles}</div>
-          <img alt="Genisys — 16 Years" width="320" height="238" decoding="async" data-nimg="1" class="relative z-10 w-full h-auto select-none drop-shadow-[0_10px_60px_rgba(91,192,190,0.28)]" style="color:transparent" src="/images/branding/genisys-hero.png" />
+          <img alt="Genisys — 16 Years" width="320" height="238" decoding="async" data-nimg="1" class="relative z-10 w-full h-auto select-none drop-shadow-[0_10px_60px_rgba(200,172,214,0.28)]" style="color:transparent" src="/images/branding/genisys-hero.png" />
         </div>
-        <p class="mt-3 font-mono text-[min(2.6vw,0.65rem)] sm:text-xs tracking-[0.15em] sm:tracking-[0.35em] whitespace-nowrap text-gray-400 uppercase select-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">From Syntax To Solution</p>
-        <h1 class="h-title font-artistic font-extrabold tracking-[0.02em] text-white select-none mt-2 leading-[0.95] uppercase whitespace-nowrap text-[clamp(1.25rem,5.6vw,4rem)] [text-shadow:0_2px_6px_rgba(0,0,0,0.65),0_10px_60px_rgba(0,0,0,0.85)]"><span class="text-[#5BC0BE]">&lt;</span>Genisys<span class="text-[#3A506B]">&gt;</span></h1>
+        <p class="mt-3 font-mono text-[min(2.6vw,0.65rem)] sm:text-xs tracking-[0.15em] sm:tracking-[0.35em] whitespace-nowrap text-site-300 uppercase select-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">From Syntax To Solution</p>
+        <h1 class="h-title font-artistic font-extrabold tracking-[0.02em] text-white select-none mt-2 leading-[0.95] uppercase whitespace-nowrap text-[clamp(1.25rem,5.6vw,4rem)] [text-shadow:0_2px_6px_rgba(0,0,0,0.65),0_10px_60px_rgba(0,0,0,0.85)]"><span class="text-[#c8acd6]">&lt;</span>Genisys<span class="text-[#433d8b]">&gt;</span></h1>
       </div>
-      <p class="cc-hero-enter cc-hero-enter--desc h-desc font-mono text-sm sm:text-base text-gray-300 max-w-lg leading-relaxed select-none pointer-events-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">Where curiosity meets code, and late-night ideas turn into real-world impact.</p>
+      <p class="cc-hero-enter cc-hero-enter--desc h-desc font-mono text-sm sm:text-base text-site-200 max-w-lg leading-relaxed select-none pointer-events-none [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">Where curiosity meets code, and late-night ideas turn into real-world impact.</p>
     </div>
   </section>
   <div id="cc-hero-controls" class="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2.5">
-    <button type="button" id="cc-explore-btn" aria-label="Explore canvas" class="cc-explore-btn inline-flex items-center gap-2.5 rounded-full border border-[#3A506B]/70 bg-[#0B132B]/80 px-4 py-2 backdrop-blur-md shadow-2xl shadow-black/40 transition hover:border-[#5BC0BE] hover:bg-[#1C2541]/90 cursor-pointer">
-      <span class="text-[#5BC0BE] inline-flex items-center">${ICONS.maximize}</span>
-      <span id="cc-hero-scroll-hint" class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5BC0BE] whitespace-nowrap">Scroll to explore</span>
-      <span class="h-1 w-16 overflow-hidden rounded-full bg-[#3A506B]/50">
-        <span id="cc-hero-progress-fill" class="block h-full w-0 rounded-full bg-[#5BC0BE] transition-[width] duration-75 ease-out"></span>
+    <button type="button" id="cc-explore-btn" aria-label="Explore canvas" class="cc-explore-btn inline-flex items-center gap-2.5 rounded-full border border-[#433d8b]/70 bg-[#17153b]/80 px-4 py-2 backdrop-blur-md shadow-2xl shadow-black/40 transition hover:border-[#c8acd6] hover:bg-[#2e236c]/90 cursor-pointer">
+      <span class="text-[#c8acd6] inline-flex items-center">${ICONS.maximize}</span>
+      <span id="cc-hero-scroll-hint" class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#c8acd6] whitespace-nowrap">Scroll to explore</span>
+      <span class="h-1 w-16 overflow-hidden rounded-full bg-[#433d8b]/50">
+        <span id="cc-hero-progress-fill" class="block h-full w-0 rounded-full bg-[#c8acd6] transition-[width] duration-75 ease-out"></span>
       </span>
     </button>
   </div>
-  <button type="button" id="cc-skip-hero" aria-label="Skip artwork animation" class="cc-skip-btn absolute bottom-6 right-5 sm:right-8 z-30 inline-flex h-10 items-center gap-2 rounded-full border border-[#3A506B]/70 bg-[#1C2541]/85 px-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white shadow-2xl shadow-black/40 backdrop-blur-md transition hover:border-[#5BC0BE] hover:bg-[#3A506B]/80 hover:text-[#5BC0BE] cursor-pointer">Skip <span aria-hidden="true">↓</span></button>
+  <button type="button" id="cc-skip-hero" aria-label="Skip artwork animation" class="cc-skip-btn absolute bottom-6 right-5 sm:right-8 z-30 inline-flex h-10 items-center gap-2 rounded-full border border-[#433d8b]/70 bg-[#2e236c]/85 px-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white shadow-2xl shadow-black/40 backdrop-blur-md transition hover:border-[#c8acd6] hover:bg-[#433d8b]/80 hover:text-[#c8acd6] cursor-pointer">Skip <span aria-hidden="true">↓</span></button>
   </section>
 </div>`;
 }
@@ -936,7 +936,7 @@ function hudHTML() {
   const kbd = (label) =>
     `<kbd class="min-w-[1.5rem] rounded-md border border-white/15 bg-white/[0.07] px-1.5 py-0.5 text-center font-mono text-[10px] font-semibold uppercase leading-4 text-white/85">${label}</kbd>`;
 
-  return `<div class="cc-hud-pill flex items-center gap-4 rounded-full border border-white/10 bg-black/60 py-2 pl-4 pr-5 shadow-2xl shadow-black/40 backdrop-blur-md">
+  return `<div class="cc-hud-pill flex items-center gap-4 rounded-full border border-white/10 bg-[#17153b]/85 py-2 pl-4 pr-5 shadow-2xl shadow-black/40 backdrop-blur-md">
     <span class="flex items-center gap-2 font-mono text-[11px] font-medium text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>canvas</span>
     <span class="h-4 w-px bg-white/15"></span>
     <span class="flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('drag')}</span>pan</span>
@@ -944,7 +944,7 @@ function hudHTML() {
     <span class="flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('Q')}${kbd('E')}</span>up / down</span>
     <span class="flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('scroll')}</span>zoom</span>
   </div>
-  <button type="button" id="cc-exit-explore" aria-label="Exit explore mode" class="cc-hud-exit pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-black/60 px-4 font-sans text-sm font-medium text-white shadow-2xl shadow-black/40 backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/10">${ICONS.x}Exit<span class="font-mono text-[10px] text-white/40">esc</span></button>`;
+  <button type="button" id="cc-exit-explore" aria-label="Exit explore mode" class="cc-hud-exit pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-[#17153b]/85 px-4 font-sans text-sm font-medium text-white shadow-2xl shadow-black/40 backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/10">${ICONS.x}Exit<span class="font-mono text-[10px] text-white/40">esc</span></button>`;
 }
 
 function applySceneMode(interactive) {
@@ -1209,8 +1209,8 @@ function initPreloader() {
     flipsPerChar: 8,
     align: 'center',
     tileStyle: 'board',
-    tileColor: '#1C2541',
-    textColor: '#5BC0BE',
+    tileColor: '#2e236c',
+    textColor: '#c8acd6',
     glare: 0.35,
     depth: 0.6,
     tileRadius: 'clamp(6px, 1.1vw, 11px)',

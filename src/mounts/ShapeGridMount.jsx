@@ -40,9 +40,9 @@ function ResponsiveShapeGrid({ options }) {
       direction="diagonal"
       speed={0.35}
       lineWidth={1}
-      lineColor="#3A506B"
-      hoverColor="#5BC0BE"
-      hoverFillColor="#5BC0BE"
+      lineColor="#433d8b"
+      hoverColor="#c8acd6"
+      hoverFillColor="#c8acd6"
       fillOpacity={0.16}
       cellSize={cellSize}
       radius={1.8}

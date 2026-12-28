@@ -147,11 +147,11 @@ const OrbitalType = forwardRef(function OrbitalType(
       frontInk = parseColor(color);
       backInk = frontInk;
     } else {
-      frontInk = parseColor(lightTheme ? '#0B132B' : '#F4F8FF');
-      backInk = parseColor(lightTheme ? '#3A506B' : '#5BC0BE');
+      frontInk = parseColor(lightTheme ? '#17153b' : '#f4eef8');
+      backInk = parseColor(lightTheme ? '#433d8b' : '#c8acd6');
     }
-    const rimInk = parseColor(lightTheme ? '#3A506B' : '#5BC0BE');
-    const highlightInk = parseColor(lightTheme ? '#0B132B' : '#5BC0BE');
+    const rimInk = parseColor(lightTheme ? '#433d8b' : '#c8acd6');
+    const highlightInk = parseColor(lightTheme ? '#17153b' : '#c8acd6');
 
     const stack = fontFamily || computed.fontFamily || 'ui-monospace, monospace';
     const weight = clamp(Math.round(Number(fontWeight) || 600), 100, 900);
@@ -420,8 +420,8 @@ const OrbitalType = forwardRef(function OrbitalType(
 
       // Very subtle rim glow so the globe reads as a sphere against the dark footer.
       const glow = ctx.createRadialGradient(centerX, centerY, radius * 0.08, centerX, centerY, radius * 1.16);
-      glow.addColorStop(0, lightTheme ? 'rgba(58, 80, 107, 0.05)' : 'rgba(91, 192, 190, 0.055)');
-      glow.addColorStop(0.68, lightTheme ? 'rgba(58, 80, 107, 0.025)' : 'rgba(58, 80, 107, 0.03)');
+      glow.addColorStop(0, lightTheme ? 'rgba(67, 61, 139, 0.05)' : 'rgba(200, 172, 214, 0.055)');
+      glow.addColorStop(0.68, lightTheme ? 'rgba(67, 61, 139, 0.025)' : 'rgba(67, 61, 139, 0.03)');
       glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = glow;
       ctx.beginPath();

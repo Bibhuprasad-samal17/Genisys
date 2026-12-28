@@ -164,8 +164,8 @@ export default function InfiniteGallery({
       backgroundColor && backgroundColor !== 'transparent'
         ? backgroundColor
         : theme === 'light'
-          ? '#f4f7fb'
-          : '#0B132B';
+          ? '#f4eef8'
+          : '#17153b';
     const resolvedFog = fogColor || resolvedBg;
 
     let renderer;
@@ -896,8 +896,8 @@ export default function InfiniteGallery({
       backgroundColor && backgroundColor !== 'transparent'
         ? backgroundColor
         : theme === 'light'
-          ? '#f4f7fb'
-          : '#0B132B',
+          ? '#f4eef8'
+          : '#17153b',
     touchAction: allowPageScroll ? 'pan-y' : 'none',
     ...style,
   };

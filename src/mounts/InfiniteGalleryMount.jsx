@@ -27,8 +27,8 @@ export function mountInfiniteGallery(container, images, options = {}) {
       hoverClarity={1}
       edge={1}
       theme="dark"
-      backgroundColor="#0B132B"
-      fogColor="#0B132B"
+      backgroundColor="#17153b"
+      fogColor="#17153b"
       allowPageScroll
       dpr={2}
       ariaLabel="Genisys 3D infinite artwork gallery"

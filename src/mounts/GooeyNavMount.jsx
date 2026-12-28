@@ -1,17 +1,17 @@
 import { createRoot } from 'react-dom/client';
 import GooeyNav from '../components/GooeyNav.jsx';
 
-// Keep the site's #0B132B / #1C2541 / #3A506B / #5BC0BE palette.
+// Keep the site's #17153b / #2e236c / #433d8b / #c8acd6 palette.
 const NAV_THEME = {
-  '--gn-frame': 'rgba(11, 19, 43, 0.72)',
-  '--gn-frame-edge': 'rgba(91, 192, 190, 0.22)',
+  '--gn-frame': 'rgba(23, 21, 59, 0.72)',
+  '--gn-frame-edge': 'rgba(200, 172, 214, 0.22)',
   '--gn-frame-highlight': 'rgba(255, 255, 255, 0.08)',
   '--gn-frame-shadow': '0 4px 16px rgba(0, 0, 0, 0.2)',
-  '--gn-ink': '#f4f1f1',
+  '--gn-ink': '#f4eef8',
   '--gn-muted': 'rgba(255, 255, 255, 0.5)'
 };
 
-const NAV_COLORS = ['#5BC0BE', '#3A506B'];
+const NAV_COLORS = ['#c8acd6', '#433d8b'];
 
 let root = null;
 
@@ -33,7 +33,7 @@ export function mountGooeyNav(container, items, activePath) {
       items={items}
       activeIndex={activeIndex}
       theme="dark"
-      color="#3A506B"
+      color="#433d8b"
       activeTextColor="#ffffff"
       colors={NAV_COLORS}
       size="sm"

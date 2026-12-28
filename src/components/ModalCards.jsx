@@ -23,24 +23,24 @@ const sampleImage = (from, to) =>
 const DEFAULT_CARDS = [
   {
     id: 'sample-courtyard',
-    imageUrl: sampleImage('#1C2541', '#3A506B'),
+    imageUrl: sampleImage('#2e236c', '#433d8b'),
     title: 'Courtyard',
     description: 'A quiet courtyard framed by light and shadow.',
-    gradientColor: '#5BC0BE'
+    gradientColor: '#c8acd6'
   },
   {
     id: 'sample-sunlit-stair',
-    imageUrl: sampleImage('#3A506B', '#5BC0BE'),
+    imageUrl: sampleImage('#433d8b', '#c8acd6'),
     title: 'Sunlit stair',
     description: 'Warm steps climbing toward the open sky.',
-    gradientColor: '#3A506B'
+    gradientColor: '#433d8b'
   },
   {
     id: 'sample-ribbons',
-    imageUrl: sampleImage('#0B132B', '#5BC0BE'),
+    imageUrl: sampleImage('#17153b', '#c8acd6'),
     title: 'Ribbons',
     description: 'Curving lines that fold through the frame.',
-    gradientColor: '#5BC0BE'
+    gradientColor: '#c8acd6'
   }
 ];
 
@@ -370,7 +370,7 @@ export default function ModalCards({
   cardAspectRatio = '4 / 3',
   modalMaxWidth = 768,
   imageHeight = 384,
-  gradientColor = '#6366f1',
+  gradientColor = '#433d8b',
   backdropGradientPosition = '50% 10%',
   closeOnBackdropClick = true,
   closeOnEscape = true,

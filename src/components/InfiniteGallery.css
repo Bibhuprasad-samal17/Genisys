@@ -5,7 +5,7 @@
   overflow: hidden;
   border-radius: inherit;
   outline: none;
-  background: var(--ig-bg, #0b132b);
+  background: var(--ig-bg, #17153b);
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -22,7 +22,7 @@
 }
 
 .ig-root:focus-visible {
-  box-shadow: inset 0 0 0 2px rgb(91 192 190 / 0.65);
+  box-shadow: inset 0 0 0 2px rgb(200 172 214 / 0.65);
 }
 
 .ig-mount {
@@ -42,8 +42,8 @@
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at center, transparent 46%, rgb(11 19 43 / 0.55) 100%),
-    linear-gradient(to bottom, rgb(11 19 43 / 0.18), transparent 22%, transparent 76%, rgb(11 19 43 / 0.44));
+    radial-gradient(ellipse at center, transparent 46%, rgb(23 21 59 / 0.55) 100%),
+    linear-gradient(to bottom, rgb(23 21 59 / 0.18), transparent 22%, transparent 76%, rgb(23 21 59 / 0.44));
 }
 
 .ig-loader {
@@ -54,7 +54,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
-  background: radial-gradient(circle at 50% 45%, rgb(28 37 65 / 0.65), rgb(11 19 43 / 0.94) 65%);
+  background: radial-gradient(circle at 50% 45%, rgb(46 35 108 / 0.65), rgb(23 21 59 / 0.94) 65%);
   color: rgb(255 255 255 / 0.55);
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 0.62rem;
@@ -74,8 +74,8 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid rgb(91 192 190 / 0.22);
-  border-top-color: #5bc0be;
+  border: 2px solid rgb(200 172 214 / 0.22);
+  border-top-color: #c8acd6;
   animation: ig-spin 0.9s linear infinite;
 }
 
@@ -100,7 +100,7 @@
   padding: 0.55rem 0.95rem;
   border-radius: 999px;
   border: 1px solid rgb(255 255 255 / 0.1);
-  background: rgb(6 11 32 / 0.58);
+  background: rgb(23 21 59 / 0.58);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: rgb(255 255 255 / 0.56);
@@ -144,11 +144,11 @@
   max-width: calc(100% - 2rem);
   padding: 0.5rem 0.95rem;
   border-radius: 999px;
-  border: 1px solid rgb(91 192 190 / 0.35);
-  background: rgb(11 19 43 / 0.74);
+  border: 1px solid rgb(200 172 214 / 0.35);
+  background: rgb(23 21 59 / 0.74);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  color: #d7f5f4;
+  color: #e8d8f0;
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 0.6rem;
   font-weight: 600;
@@ -177,7 +177,7 @@
   display: none;
   place-items: center;
   padding: 2rem;
-  background: radial-gradient(circle at 50% 45%, rgb(28 37 65 / 0.7), rgb(11 19 43 / 0.96) 70%);
+  background: radial-gradient(circle at 50% 45%, rgb(46 35 108 / 0.7), rgb(23 21 59 / 0.96) 70%);
   color: rgb(255 255 255 / 0.65);
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 0.72rem;

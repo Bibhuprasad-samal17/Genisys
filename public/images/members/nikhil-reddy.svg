@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Portrait illustration">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B132B"/><stop offset="1" stop-color="#24304F"/>
+      <stop offset="0" stop-color="#17153b"/><stop offset="1" stop-color="#2e236c"/>
     </linearGradient>
     <radialGradient id="glow" cx="50%" cy="34%" r="62%">
-      <stop offset="0" stop-color="#5BC0BE" stop-opacity="0.42"/>
-      <stop offset="0.55" stop-color="#5BC0BE" stop-opacity="0.1"/>
-      <stop offset="1" stop-color="#5BC0BE" stop-opacity="0"/>
+      <stop offset="0" stop-color="#c8acd6" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#c8acd6" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#c8acd6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="outfit" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3A506B"/><stop offset="1" stop-color="#0B132B"/>
+      <stop offset="0" stop-color="#433d8b"/><stop offset="1" stop-color="#17153b"/>
     </linearGradient>
     <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#B87B58"/><stop offset="1" stop-color="#B87B58" stop-opacity="0.78"/>
@@ -21,11 +21,11 @@
   <rect width="400" height="400" fill="url(#bg)"/>
   <rect width="400" height="400" fill="url(#grid)"/>
   <rect width="400" height="400" fill="url(#glow)"/>
-  <circle cx="322" cy="76" r="58" fill="none" stroke="#5BC0BE" stroke-opacity="0.22" stroke-width="2"/>
-  <circle cx="322" cy="76" r="36" fill="none" stroke="#5BC0BE" stroke-opacity="0.16" stroke-width="2"/>
-  <circle cx="72" cy="292" r="42" fill="#5BC0BE" fill-opacity="0.08"/>
+  <circle cx="322" cy="76" r="58" fill="none" stroke="#c8acd6" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="322" cy="76" r="36" fill="none" stroke="#c8acd6" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="72" cy="292" r="42" fill="#c8acd6" fill-opacity="0.08"/>
   <path d="M52 400 C64 322 126 286 200 286 C274 286 336 322 348 400 Z" fill="url(#outfit)"/>
-  <path d="M154 286 C166 318 180 334 200 334 C220 334 234 318 246 286 C232 298 216 304 200 304 C184 304 168 298 154 286 Z" fill="#5BC0BE" fill-opacity="0.32"/>
+  <path d="M154 286 C166 318 180 334 200 334 C220 334 234 318 246 286 C232 298 216 304 200 304 C184 304 168 298 154 286 Z" fill="#c8acd6" fill-opacity="0.32"/>
   <rect x="176" y="236" width="48" height="62" rx="22" fill="#B87B58" opacity="0.9"/>
   <ellipse cx="200" cy="178" rx="78" ry="94" fill="url(#skin)"/>
   <ellipse cx="128" cy="184" rx="13" ry="20" fill="#B87B58" opacity="0.92"/>

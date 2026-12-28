@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B132B" />
+    <meta name="theme-color" content="#17153b" />
     <meta name="description" content="GENISYS — The Web and Coding Society of Sambalpur University Institute Of Information Technology: hackathons, workshops, coding contests and open-source projects." />
     <title>GENISYS</title>
     <link rel="icon" href="/images/branding/genisys-favicon.png" />
@@ -13,14 +13,14 @@
     <!-- Themed preloader shown before the app paints -->
     <style>
       html.cc-loading, html.cc-loading body { overflow: hidden !important; }
-      #cc-preloader { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #0B132B; color: #fff; transition: opacity 0.6s ease, visibility 0.6s ease; }
+      #cc-preloader { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #17153b; color: #fff; transition: opacity 0.6s ease, visibility 0.6s ease; }
       #cc-preloader.cc-preloader--leave { opacity: 0; visibility: hidden; pointer-events: none; }
-      #cc-preloader img { width: clamp(160px, 20vw, 220px); height: auto; display: block; filter: drop-shadow(0 0 36px rgba(91, 192, 190, 0.28)); animation: ccPreloaderFloat 2.4s ease-in-out infinite; }
-      #cc-preloader .cc-preloader__wordmark { position: relative; display: flex; align-items: center; justify-content: center; width: min(84vw, 520px); min-height: clamp(66px, 11vw, 104px); color: #5BC0BE; }
-      #cc-preloader .cc-preloader__wordmark .split-flap-text { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; filter: drop-shadow(0 0 24px rgba(91, 192, 190, 0.22)); }
-      #cc-preloader .cc-preloader__bar { width: clamp(140px, 24vw, 220px); height: 2px; border-radius: 999px; background: rgba(58, 80, 107, 0.55); overflow: hidden; }
-      #cc-preloader .cc-preloader__bar-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #3A506B, #5BC0BE); animation: ccPreloaderFill 3.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
-      #cc-preloader .cc-preloader__pulse { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(91, 192, 190, 0.16), transparent 54%); pointer-events: none; }
+      #cc-preloader img { width: clamp(160px, 20vw, 220px); height: auto; display: block; filter: drop-shadow(0 0 36px rgba(200, 172, 214, 0.28)); animation: ccPreloaderFloat 2.4s ease-in-out infinite; }
+      #cc-preloader .cc-preloader__wordmark { position: relative; display: flex; align-items: center; justify-content: center; width: min(84vw, 520px); min-height: clamp(66px, 11vw, 104px); color: #c8acd6; }
+      #cc-preloader .cc-preloader__wordmark .split-flap-text { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; filter: drop-shadow(0 0 24px rgba(200, 172, 214, 0.22)); }
+      #cc-preloader .cc-preloader__bar { width: clamp(140px, 24vw, 220px); height: 2px; border-radius: 999px; background: rgba(67, 61, 139, 0.55); overflow: hidden; }
+      #cc-preloader .cc-preloader__bar-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #433d8b, #c8acd6); animation: ccPreloaderFill 3.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
+      #cc-preloader .cc-preloader__pulse { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(200, 172, 214, 0.16), transparent 54%); pointer-events: none; }
       @keyframes ccPreloaderFill { from { width: 0%; } to { width: 100%; } }
       @keyframes ccPreloaderFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
       @media (prefers-reduced-motion: reduce) {

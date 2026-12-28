@@ -256,7 +256,7 @@ export default function ShapeGrid({
   lineWidth = 1,
   direction = 'diagonal',
   speed = 0.5,
-  lineColor = '#2a2734',
+  lineColor = '#433d8b',
   hoverColor = '#ffffff',
   hoverFillColor,
   fillOpacity = 0.15,

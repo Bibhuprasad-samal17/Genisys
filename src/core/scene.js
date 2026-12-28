@@ -17,7 +17,7 @@ const FOG_FAR = 480;
 const ATMOSPHERE_INTENSITY = 0.85;
 const CONNECTIONS_INTENSITY = 0.85;
 
-const PALETTE = ['#1C2541', '#3A506B', '#5BC0BE'];
+const PALETTE = ['#2e236c', '#433d8b', '#c8acd6'];
 
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -415,8 +415,8 @@ export class InfiniteCanvas {
 
     /* --------------------------- scene -------------------------- */
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color('#0B132B');
-    this.scene.fog = new THREE.Fog('#0B132B', FOG_NEAR, FOG_FAR);
+    this.scene.background = new THREE.Color('#17153b');
+    this.scene.fog = new THREE.Fog('#17153b', FOG_NEAR, FOG_FAR);
 
     this.camera = new THREE.PerspectiveCamera(CAMERA_FOV, this.width / this.height, CAMERA_NEAR, CAMERA_FAR);
     this.camera.position.copy(CAMERA_START);
@@ -525,9 +525,9 @@ export class InfiniteCanvas {
         uLevel: { value: field.texture },
         uOpacity: { value: 0 },
         uIntensity: { value: 1 },
-        uColorShadow: { value: new THREE.Color('#0B132B') },
-        uColorMid: { value: new THREE.Color('#1C2541') },
-        uColorLight: { value: new THREE.Color('#3A506B') },
+        uColorShadow: { value: new THREE.Color('#17153b') },
+        uColorMid: { value: new THREE.Color('#2e236c') },
+        uColorLight: { value: new THREE.Color('#433d8b') },
       },
       transparent: true,
       depthTest: false,
@@ -599,7 +599,7 @@ export class InfiniteCanvas {
       depthWrite: false,
       toneMapped: false,
       uniforms: {
-        uColor: { value: new THREE.Color('#5BC0BE') },
+        uColor: { value: new THREE.Color('#c8acd6') },
         uReveal: { value: 0 },
         uDpr: { value: 1 },
       },
@@ -633,7 +633,7 @@ export class InfiniteCanvas {
       c: new THREE.Vector3(),
       d: new THREE.Vector3(),
       size: new THREE.Vector2(),
-      stops: [new THREE.Color('#1C2541'), new THREE.Color('#3A506B'), new THREE.Color('#5BC0BE')],
+      stops: [new THREE.Color('#2e236c'), new THREE.Color('#433d8b'), new THREE.Color('#c8acd6')],
       targets: PALETTE.map((c) => new THREE.Color(c)),
       ramp: new THREE.Color(),
       sampleTime: 0,

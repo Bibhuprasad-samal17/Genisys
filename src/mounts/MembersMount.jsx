@@ -2,9 +2,9 @@ import { createRoot } from 'react-dom/client';
 import ReflectiveCard from '../components/ReflectiveCard.jsx';
 
 const CARD_STYLE = {
-  '--rc-base': '#1C2541',
+  '--rc-base': '#2e236c',
   '--rc-shadow': '0 28px 56px -24px rgba(0, 0, 0, 0.86), 0 10px 24px -12px rgba(0, 0, 0, 0.58)',
-  '--rc-rim': 'rgba(91, 192, 190, 0.24)',
+  '--rc-rim': 'rgba(200, 172, 214, 0.24)',
   '--rc-rim-highlight': 'rgba(255, 255, 255, 0.18)',
 };
 
@@ -35,7 +35,7 @@ function MemberCard({ member }) {
         height="100%"
         radius={24}
         theme="dark"
-        tint="#d8f5f4"
+        tint="#efe3f5"
         metalness={0.95}
         roughness={0.3}
         blurStrength={7}

@@ -180,7 +180,7 @@ export function headingOptions(text, el) {
     letterSpacing,
     align,
     color: '#FFFFFF',
-    accentColor: '#5BC0BE',
+    accentColor: '#c8acd6',
     reveal: 'letter',
     reach: large ? 200 : compact ? 110 : 150,
     softness: 0.7,
