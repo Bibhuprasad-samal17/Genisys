@@ -196,9 +196,9 @@ export const MEMBERS = [
     name: 'Pratik Samal',
     position: 'Lead 2026-27',
     year: 'Pre-Final Year',
-    image: '/images/members/ananya-rao.svg',
-    linkedin: 'https://www.linkedin.com/in/ananya-rao-genisys/',
-    whatsapp: 'https://wa.me/919000000002',
+    image: '/images/members/pratik-samal.webp',
+    linkedin: 'https://www.linkedin.com/in/pratik-samal10052005',
+    whatsapp: 'https://wa.me/919124413007',
   },
   {
     name: 'Arjun Mehta',

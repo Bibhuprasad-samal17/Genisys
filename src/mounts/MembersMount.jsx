@@ -21,7 +21,10 @@ const WHATSAPP_ICON = (
 );
 
 function positionKey(position) {
-  return String(position || 'Member').toLowerCase();
+  const value = String(position || 'Member').trim().toLowerCase();
+  if (value.startsWith('lead')) return 'lead';
+  if (value.startsWith('coordinator')) return 'coordinator';
+  return 'member';
 }
 
 function MemberCard({ member }) {
@@ -97,11 +100,13 @@ function MemberCard({ member }) {
 }
 
 function MembersGrid({ members }) {
-  const leads = members.filter((member) => member.position === 'Lead').slice(0, 2);
+  const leads = members.filter((member) => positionKey(member.position) === 'lead').slice(0, 2);
   const leadNames = new Set(leads.map((member) => member.name));
-  const coordinators = members.filter((member) => member.position === 'Coordinator' && !leadNames.has(member.name));
+  const coordinators = members.filter(
+    (member) => positionKey(member.position) === 'coordinator' && !leadNames.has(member.name)
+  );
   const rest = members.filter(
-    (member) => !leadNames.has(member.name) && member.position !== 'Coordinator'
+    (member) => !leadNames.has(member.name) && positionKey(member.position) !== 'coordinator'
   );
 
   return (
