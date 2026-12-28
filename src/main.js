@@ -19,7 +19,7 @@ import {
 } from './data/site.js';
 import { InfiniteCanvas } from './core/scene.js';
 import { initScrollUI, initRouteAnimations, prefersReducedMotion } from './core/animations.js';
-import { mountGooeyNav } from './mounts/GooeyNavMount.jsx';
+import { mountPillNav } from './mounts/PillNavMount.jsx';
 import { mountCardSwap } from './mounts/CardSwapMount.jsx';
 import { mountMembers } from './mounts/MembersMount.jsx';
 import { mountInfiniteGallery } from './mounts/InfiniteGalleryMount.jsx';
@@ -107,7 +107,7 @@ function desktopHeaderHTML(activePath) {
           <img alt="SUIIT" fetchpriority="high" loading="eager" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/images/branding/suiit-logo.png" />
         </div>
       </a>
-      <div id="cc-nav-links" class="relative z-10 flex items-center"></div>
+      <div id="cc-nav-links" class="cc-pill-nav-slot relative z-10 flex min-w-0 flex-1 items-center justify-center px-1"></div>
       <div class="flex items-center gap-3">
         <a class="nav-link relative z-10 whitespace-nowrap inline-flex items-center justify-center px-2.5 py-1.5 font-mono text-[11px] font-bold rounded-full border transition-all duration-500 group overflow-hidden lg:px-4 lg:py-2 lg:text-xs xl:px-5 xl:text-sm backdrop-blur-[12px] border-site-400/20 bg-[#17153b]/85 text-site-400 hover:text-white" href="/contact">
           <span class="relative z-10 flex items-center">./contact${ICONS.arrowRight}</span>
@@ -819,7 +819,7 @@ function normalizePath(path) {
 
 function updateNav(path) {
   const nav = document.getElementById('cc-nav-links');
-  if (nav) mountGooeyNav(nav, NAV_LINKS, path);
+  if (nav) mountPillNav(nav, NAV_LINKS, path);
 }
 
 function renderRoute(path) {
