@@ -819,6 +819,16 @@
   opacity: 0.55;
 }
 
+.adm-input--picker {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.adm-input--picker::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.82;
+}
+
 .adm-textarea {
   min-height: 140px;
   resize: vertical;

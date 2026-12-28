@@ -139,7 +139,8 @@ The router updates `document.title` per route and supports browser back/forward 
 
 - Loaded as a separate React bundle only for `/admin` and nested admin paths; the public site bundle is untouched.
 - Requires a valid admin session cookie issued by the Node server. Sessions expire after 8 hours and are stored in memory (a server restart signs everyone out).
-- Edit Events, Members, and Achievements with add, reorder, delete, drag-free list controls, validation, discard, and section-level save.
+- Edit Events, Members, and Achievements with add, reorder, delete, drag-free list controls, validation, discard, and section-level save. Deleting an item is saved to the server immediately; adding or editing items is published with **Save changes**.
+- Event date and time fields include native calendar and clock selectors that auto-fill the short card labels and full detail-page labels; labels remain editable for custom text.
 - Image uploads accept PNG, JPEG, WEBP, and GIF files up to 6 MB and are served from `/uploads/*`.
 - Saving a section writes `data/content.json` atomically; public pages pick up the new content on the next load.
 

@@ -250,6 +250,122 @@ async function apiRequest(url, options = {}) {
   return data;
 }
 
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+function buildDateValue(year, month, day) {
+  const date = new Date(year, month - 1, day);
+  if (
+    !Number.isInteger(year) ||
+    !Number.isInteger(month) ||
+    !Number.isInteger(day) ||
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return '';
+  }
+  return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function parseDatePickerValue(item, meta) {
+  const monthIndex = (name) => MONTH_NAMES.findIndex((month) => month.toLowerCase().startsWith(String(name || '').toLowerCase().slice(0, 3)));
+  const parse = (value, fallbackYear) => {
+    const text = String(value || '').trim();
+    if (!text) return '';
+
+    const isoMatch = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (isoMatch) {
+      return buildDateValue(Number(isoMatch[1]), Number(isoMatch[2]), Number(isoMatch[3]));
+    }
+
+    const dayFirst = text.match(/\b(\d{1,2})\s+([A-Za-z]+)(?:,?\s+(\d{4}))?\b/);
+    if (dayFirst) {
+      const month = monthIndex(dayFirst[2]) + 1;
+      if (month > 0) {
+        const year = dayFirst[3] ? Number(dayFirst[3]) : fallbackYear;
+        return buildDateValue(year, month, Number(dayFirst[1]));
+      }
+    }
+
+    const monthFirst = text.match(/\b([A-Za-z]+)\s+(\d{1,2})(?:,?\s+(\d{4}))?\b/);
+    if (monthFirst) {
+      const month = monthIndex(monthFirst[1]) + 1;
+      if (month > 0) {
+        const year = monthFirst[3] ? Number(monthFirst[3]) : fallbackYear;
+        return buildDateValue(year, month, Number(monthFirst[2]));
+      }
+    }
+    return '';
+  };
+
+  return parse(meta?.dateLong, new Date().getFullYear()) || parse(item?.date, new Date().getFullYear());
+}
+
+function formatDateLabels(value) {
+  const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (!buildDateValue(year, month, day)) return null;
+  const monthName = MONTH_NAMES[month - 1];
+  return {
+    short: `${monthName.slice(0, 3)} ${day}`,
+    long: `${day} ${monthName} ${year}`,
+  };
+}
+
+function parseTimePickerValue(item, meta) {
+  const parse = (value) => {
+    const text = String(value || '');
+    const match = text.match(/\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?\b/i);
+    if (match) {
+      let hours = Number(match[1]);
+      const minutes = Number(match[2] || 0);
+      if (hours < 1 || hours > 12 || minutes > 59) return '';
+      const meridiem = match[3].toLowerCase();
+      if (meridiem === 'a' && hours === 12) hours = 0;
+      if (meridiem === 'p' && hours !== 12) hours += 12;
+      return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+    }
+    const bare = text.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+    if (bare) return `${String(Number(bare[1])).padStart(2, '0')}:${bare[2]}`;
+    return '';
+  };
+  return parse(item?.time) || parse(meta?.timeLong);
+}
+
+function formatTime12(value) {
+  const match = String(value || '').match(/^(\d{2}):(\d{2})$/);
+  if (!match) return '';
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  if (hours > 23 || minutes > 59) return '';
+  const meridiem = hours >= 12 ? 'PM' : 'AM';
+  const hour12 = hours % 12 || 12;
+  return `${hour12}:${String(minutes).padStart(2, '0')} ${meridiem}`;
+}
+
+function replaceTimeInLabel(label, formatted) {
+  const text = String(label || '');
+  const pattern = /\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?\b|\b(?:[01]?\d|2[0-3]):[0-5]\d\b/i;
+  if (pattern.test(text)) return text.replace(pattern, formatted);
+  return formatted;
+}
+
 function Field({ label, hint, required, children, className = '' }) {
   return (
     <label className={`adm-field ${className}`}>
@@ -634,7 +750,7 @@ function OverviewPage({ saved, draft, updatedAt, dirty, onNavigate }) {
   );
 }
 
-function ResourceList({ meta, items, selectedKey, onSelect, onAdd, onDelete, onMove, getItemText, getThumb }) {
+function ResourceList({ meta, items, selectedKey, onSelect, onAdd, onDelete, onMove, getItemText, getThumb, saving = false }) {
   return (
     <section className="adm-panel adm-list" aria-label={`${meta.title} list`}>
       <div className="adm-list__head">
@@ -644,7 +760,7 @@ function ResourceList({ meta, items, selectedKey, onSelect, onAdd, onDelete, onM
             {items.length} {items.length === 1 ? meta.singular : meta.plural}
           </h2>
         </div>
-        <button type="button" className="adm-btn adm-btn--primary adm-btn--small" onClick={onAdd}>
+        <button type="button" className="adm-btn adm-btn--primary adm-btn--small" onClick={onAdd} disabled={saving}>
           <Icon name="plus" size={15} />
           Add {meta.singular}
         </button>
@@ -677,7 +793,7 @@ function ResourceList({ meta, items, selectedKey, onSelect, onAdd, onDelete, onM
                     type="button"
                     className="adm-icon-btn"
                     onClick={() => onMove(item._key, -1)}
-                    disabled={index === 0}
+                    disabled={saving || index === 0}
                     aria-label={`Move ${title || meta.singular} up`}
                     title="Move up"
                   >
@@ -687,7 +803,7 @@ function ResourceList({ meta, items, selectedKey, onSelect, onAdd, onDelete, onM
                     type="button"
                     className="adm-icon-btn"
                     onClick={() => onMove(item._key, 1)}
-                    disabled={index === items.length - 1}
+                    disabled={saving || index === items.length - 1}
                     aria-label={`Move ${title || meta.singular} down`}
                     title="Move down"
                   >
@@ -697,6 +813,7 @@ function ResourceList({ meta, items, selectedKey, onSelect, onAdd, onDelete, onM
                     type="button"
                     className="adm-icon-btn adm-icon-btn--danger"
                     onClick={() => onDelete(item._key)}
+                    disabled={saving}
                     aria-label={`Delete ${title || meta.singular}`}
                     title="Delete"
                   >
@@ -712,7 +829,7 @@ function ResourceList({ meta, items, selectedKey, onSelect, onAdd, onDelete, onM
           <span className="adm-empty-icon"><Icon name={meta.icon} size={22} /></span>
           <strong>No {meta.label.toLowerCase()} yet</strong>
           <p>Add your first {meta.singular} to get started.</p>
-          <button type="button" className="adm-btn adm-btn--primary adm-btn--small" onClick={onAdd}>
+          <button type="button" className="adm-btn adm-btn--primary adm-btn--small" onClick={onAdd} disabled={saving}>
             <Icon name="plus" size={15} />
             Add {meta.singular}
           </button>
@@ -776,6 +893,7 @@ function ResourceEditorLayout({
           onMove={onMove}
           getItemText={getItemText}
           getThumb={getThumb}
+          saving={saving}
         />
         <section className="adm-panel adm-form-card" aria-label={`Edit ${meta.singular}`}>
           {children}
@@ -788,6 +906,25 @@ function ResourceEditorLayout({
 function EventEditorForm({ item, onChange, onAuthExpired, notify }) {
   const meta = item.meta || {};
   const setMeta = (key, value) => onChange({ meta: { ...meta, [key]: value } });
+  const datePickerValue = parseDatePickerValue(item, meta);
+  const timePickerValue = parseTimePickerValue(item, meta);
+
+  const applyDatePicker = (event) => {
+    const labels = formatDateLabels(event.target.value);
+    if (!labels) return;
+    onChange({ date: labels.short, meta: { ...meta, dateLong: labels.long } });
+  };
+
+  const applyTimePicker = (event) => {
+    if (!event.target.value) return;
+    const formatted = formatTime12(event.target.value);
+    if (!formatted) return;
+    onChange({
+      time: replaceTimeInLabel(item.time, formatted),
+      meta: { ...meta, timeLong: replaceTimeInLabel(meta.timeLong, formatted) },
+    });
+  };
+
   return (
     <div className="adm-form">
       <div className="adm-form__head">
@@ -824,7 +961,25 @@ function EventEditorForm({ item, onChange, onAuthExpired, notify }) {
             </div>
           </Field>
 
-          <Field label="Short date" hint="Shown on the card" required>
+          <Field label="Event date" hint="Pick from the calendar">
+            <input
+              className="adm-input adm-input--picker"
+              type="date"
+              value={datePickerValue}
+              onChange={applyDatePicker}
+              aria-label="Event date selector"
+            />
+          </Field>
+          <Field label="Event time" hint="Pick from the clock">
+            <input
+              className="adm-input adm-input--picker"
+              type="time"
+              value={timePickerValue}
+              onChange={applyTimePicker}
+              aria-label="Event time selector"
+            />
+          </Field>
+          <Field label="Short date" hint="Card label · auto-filled by picker" required>
             <input
               className="adm-input"
               type="text"
@@ -833,7 +988,7 @@ function EventEditorForm({ item, onChange, onAuthExpired, notify }) {
               placeholder="Oct 7"
             />
           </Field>
-          <Field label="Short time" hint="Shown on the card">
+          <Field label="Short time" hint="Card label · auto-filled by picker">
             <input
               className="adm-input"
               type="text"
@@ -878,7 +1033,7 @@ function EventEditorForm({ item, onChange, onAuthExpired, notify }) {
       <fieldset className="adm-fieldset">
         <legend>Event detail page</legend>
         <div className="adm-grid-2">
-          <Field label="Full date">
+          <Field label="Full date" hint="Detail label · auto-filled by picker">
             <input
               className="adm-input"
               type="text"
@@ -887,7 +1042,7 @@ function EventEditorForm({ item, onChange, onAuthExpired, notify }) {
               placeholder="7 October 2026"
             />
           </Field>
-          <Field label="Full time">
+          <Field label="Full time" hint="Detail label · auto-filled by picker">
             <input
               className="adm-input"
               type="text"
@@ -1327,22 +1482,62 @@ function AdminApp() {
     setPageError(null);
   };
 
-  const deleteItem = (resource, key) => {
+  const deleteItem = async (resource, key) => {
+    if (savingResource) return;
     const items = draft[resource];
     const index = items.findIndex((item) => item._key === key);
     if (index === -1) return;
     const item = items[index];
-    const label = item.title || item.name || RESOURCE_META[resource].singular;
-    if (!window.confirm(`Delete "${label}"? Save changes to publish this removal.`)) return;
+    const meta = RESOURCE_META[resource];
+    const label = item.title || item.name || meta.singular;
+    if (!window.confirm(`Delete "${label}"? It will be removed from the website immediately.`)) return;
 
     const remaining = items.filter((entry) => entry._key !== key);
-    setDraft((prev) => ({ ...prev, [resource]: remaining }));
-    setSelected((prev) => {
-      if (prev[resource] !== key) return prev;
-      const fallback = remaining[Math.min(index, remaining.length - 1)]?._key || null;
-      return { ...prev, [resource]: fallback };
-    });
+    const fallbackKey = remaining[Math.min(index, remaining.length - 1)]?._key || null;
+    const previousSelected = selected[resource];
+
+    setSavingResource(resource);
     setPageError(null);
+    setDraft((prev) => ({ ...prev, [resource]: remaining }));
+    setSelected((prev) => (prev[resource] === key ? { ...prev, [resource]: fallbackKey } : prev));
+
+    try {
+      const data = await apiRequest(`/api/content/${resource}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'admin',
+        },
+        body: JSON.stringify({ items: stripKeys(remaining) }),
+      });
+
+      const existingKeys = remaining.map((entry) => entry._key);
+      const canonical = (Array.isArray(data[resource]) ? data[resource] : []).map((entry, canonicalIndex) => ({
+        ...clone(entry),
+        _key: existingKeys[canonicalIndex] || makeKey(),
+      }));
+
+      setSaved((prev) => ({ ...prev, [resource]: cloneItems(canonical) }));
+      setDraft((prev) => ({ ...prev, [resource]: cloneItems(canonical) }));
+      setSelected((prev) => ({
+        ...prev,
+        [resource]: canonical.some((entry) => entry._key === prev[resource])
+          ? prev[resource]
+          : canonical[0]?._key || null,
+      }));
+      setUpdatedAt(data.updatedAt || new Date().toISOString());
+      showToast(`${meta.singular.charAt(0).toUpperCase()}${meta.singular.slice(1)} deleted. The public website is now up to date.`, 'success');
+    } catch (err) {
+      if (err.status === 401) {
+        handleAuthExpired();
+        return;
+      }
+      setDraft((prev) => ({ ...prev, [resource]: items }));
+      setSelected((prev) => ({ ...prev, [resource]: previousSelected }));
+      setPageError({ resource, message: err.message || `Could not delete ${meta.singular}.` });
+    } finally {
+      setSavingResource(null);
+    }
   };
 
   const moveItem = (resource, key, direction) => {
