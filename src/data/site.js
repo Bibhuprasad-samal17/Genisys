@@ -1,7 +1,4 @@
-import { ARTWORKS } from './artworks.js';
 import { EVENT_DESCRIPTIONS } from './eventDescriptions.js';
-
-export { ARTWORKS };
 
 export const NAV_LINKS = [
   { label: '~/home', href: '/', key: 'home' },

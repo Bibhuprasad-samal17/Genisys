@@ -1,22 +1,19 @@
 import './styles.css';
 
 import {
-  ARTWORKS,
   NAV_LINKS,
   CONTACT_LINK,
   CONTACT_EMAIL,
   GMAIL_COMPOSE_BASE,
   SOCIALS,
   CONTRIBUTORS,
-  EVENTS,
-  EVENT_BY_SLUG,
   VERTICALS,
   STATS,
-  PROJECTS,
-  MEMBERS,
   TIMELINE,
   PAGE_TITLES,
 } from './data/site.js';
+import { ARTWORKS } from './data/artworks.js';
+import { loadSiteContent, getSiteContent, getEventBySlug } from './data/content.js';
 import { InfiniteCanvas } from './core/scene.js';
 import { initScrollUI, initRouteAnimations, prefersReducedMotion } from './core/animations.js';
 import { mountPillNav } from './mounts/PillNavMount.jsx';
@@ -378,7 +375,7 @@ function renderMembers() {
 function setupMembers(root) {
   const mount = root.querySelector('#cc-members-grid');
   if (!mount) return null;
-  return mountMembers(mount, MEMBERS);
+  return mountMembers(mount, getSiteContent().members);
 }
 
 function renderAchievements() {
@@ -400,7 +397,7 @@ function renderAchievements() {
 function setupAchievements(root) {
   const swap = root.querySelector('#cc-projects-swap');
   if (!swap) return null;
-  return mountCardSwap(swap, PROJECTS);
+  return mountCardSwap(swap, getSiteContent().projects);
 }
 
 function renderEventsPage() {
@@ -427,8 +424,9 @@ function eventDescriptionHtml(event) {
 function setupEventCards(root) {
   const mounts = Array.from(root.querySelectorAll('[data-event-cards]'));
   if (!mounts.length) return null;
+  const events = getSiteContent().events;
   const cleanups = mounts.map((mount) =>
-    mountEventModalCards(mount, EVENTS, { descriptionHtmlFor: eventDescriptionHtml })
+    mountEventModalCards(mount, events, { descriptionHtmlFor: eventDescriptionHtml })
   );
   return () => cleanups.forEach((cleanup) => cleanup());
 }
@@ -765,7 +763,7 @@ function resolveRoute(path) {
   }
   if (path.startsWith('/events/')) {
     const slug = path.slice('/events/'.length);
-    const event = EVENT_BY_SLUG[slug];
+    const event = getEventBySlug(slug);
     if (event) {
       return { title: `${event.title} — Genisys`, html: `${renderEventDetail(event)}${footerHTML()}` };
     }
@@ -1298,7 +1296,24 @@ function updateHeroScroll() {
   }
 }
 
-function boot() {
+async function boot() {
+  const bootPath = normalizePath(location.pathname);
+  if (bootPath === '/admin' || bootPath.startsWith('/admin/')) {
+    document.documentElement.classList.remove('cc-loading');
+    const preloader = document.getElementById('cc-preloader');
+    if (preloader) preloader.remove();
+    document.title = 'Admin - Genisys';
+    try {
+      const { mountAdmin } = await import('./admin/mountAdmin.jsx');
+      mountAdmin(document.getElementById('app'));
+    } catch (err) {
+      console.error('Failed to load admin panel', err);
+      app.innerHTML = '<div style="min-height:100vh;display:grid;place-items:center;background:#17153b;color:#f4eef8;font-family:monospace;padding:2rem;text-align:center">Could not load the admin panel. Please refresh and try again.</div>';
+    }
+    return;
+  }
+
+  await loadSiteContent();
   initPreloader();
   renderShell();
   const siteBgMount = document.getElementById('cc-shape-grid');

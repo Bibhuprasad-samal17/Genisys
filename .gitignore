@@ -13,5 +13,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Runtime admin content and uploaded images (seeded from src/data/site.js)
+/data/
+
 .DS_Store
 Thumbs.db
