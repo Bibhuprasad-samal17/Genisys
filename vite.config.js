@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import { createApiHandler } from './server/api.js';
+import { BASE_SECURITY_HEADERS, HTML_SECURITY_HEADERS } from './server/headers.js';
 
 function adminApiPlugin(env) {
   let api = null;
@@ -30,8 +31,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     base: '/',
-    server: { host: '127.0.0.1', port: 5173, strictPort: false },
-    preview: { host: '127.0.0.1', port: 4173, strictPort: false },
+    server: { host: '127.0.0.1', port: 5173, strictPort: false, headers: BASE_SECURITY_HEADERS },
+    preview: { host: '127.0.0.1', port: 4173, strictPort: false, headers: HTML_SECURITY_HEADERS },
     plugins: [adminApiPlugin(env)],
     esbuild: {
       jsx: 'automatic',

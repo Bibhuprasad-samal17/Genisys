@@ -4,6 +4,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApiHandler } from './api.js';
+import { BASE_SECURITY_HEADERS, HTML_SECURITY_HEADERS } from './headers.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(rootDir, 'dist');
@@ -64,7 +65,11 @@ function resolveSafePath(pathname) {
 }
 
 function sendText(res, status, message) {
-  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.writeHead(status, {
+    ...BASE_SECURITY_HEADERS,
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
   res.end(message);
 }
 
@@ -116,6 +121,7 @@ async function serveStatic(req, res) {
   const isHashedAsset = filePath.startsWith(path.join(distDir, 'assets') + path.sep);
   const isHtml = extension === '.html';
   res.writeHead(200, {
+    ...(isHtml ? HTML_SECURITY_HEADERS : BASE_SECURITY_HEADERS),
     'Content-Type': contentType,
     'Content-Length': stat.size,
     'Cache-Control': isHashedAsset
@@ -123,7 +129,6 @@ async function serveStatic(req, res) {
       : isHtml
         ? 'no-cache'
         : 'public, max-age=3600',
-    'X-Content-Type-Options': 'nosniff',
   });
   if (method === 'HEAD') {
     res.end();
@@ -142,7 +147,10 @@ async function main() {
     process.exit(1);
   }
 
-  const api = createApiHandler({ rootDir });
+  const api = createApiHandler({
+    rootDir,
+    enforceProduction: process.env.NODE_ENV === 'production',
+  });
   const server = http.createServer((req, res) => {
     api(req, res, () => {
       serveStatic(req, res).catch((error) => {

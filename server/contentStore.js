@@ -5,6 +5,7 @@ import { EVENTS, MEMBERS, PROJECTS } from '../src/data/site.js';
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const RESOURCES = ['events', 'members', 'projects'];
+const DEFAULT_UPLOAD_GRACE_MS = 24 * 60 * 60 * 1000;
 
 const DEFAULT_CONTENT = {
   version: 1,
@@ -141,6 +142,7 @@ export function createContentStore({ dataDir }) {
   const contentFile = path.join(dataDir, 'content.json');
   const uploadsDir = path.join(dataDir, 'uploads');
   let cachePromise = null;
+  let mutationQueue = Promise.resolve();
 
   async function loadFromDisk() {
     try {
@@ -162,8 +164,22 @@ export function createContentStore({ dataDir }) {
   async function write(content) {
     await fs.mkdir(dataDir, { recursive: true });
     const tempFile = `${contentFile}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-    await fs.writeFile(tempFile, `${JSON.stringify(content, null, 2)}\n`, 'utf8');
-    await fs.rename(tempFile, contentFile);
+    try {
+      await fs.writeFile(tempFile, `${JSON.stringify(content, null, 2)}\n`, 'utf8');
+      await fs.rename(tempFile, contentFile);
+    } catch (error) {
+      await fs.rm(tempFile, { force: true }).catch(() => {});
+      throw error;
+    }
+  }
+
+  function enqueue(task) {
+    const result = mutationQueue.then(task, task);
+    mutationQueue = result.then(
+      () => undefined,
+      () => undefined
+    );
+    return result;
   }
 
   return {
@@ -171,13 +187,44 @@ export function createContentStore({ dataDir }) {
     async getContent() {
       return clone(await load());
     },
-    async updateResource(resource, items) {
-      const current = clone(await load());
-      current[resource] = normalizeResource(resource, items);
-      current.updatedAt = new Date().toISOString();
-      await write(current);
-      cachePromise = Promise.resolve(current);
-      return clone(current);
+    updateResource(resource, items) {
+      return enqueue(async () => {
+        const current = clone(await load());
+        current[resource] = normalizeResource(resource, items);
+        current.updatedAt = new Date().toISOString();
+        await write(current);
+        cachePromise = Promise.resolve(current);
+        return clone(current);
+      });
+    },
+    async pruneUnusedUploads({ maxAgeMs = DEFAULT_UPLOAD_GRACE_MS } = {}) {
+      let entries;
+      try {
+        entries = await fs.readdir(uploadsDir, { withFileTypes: true });
+      } catch (error) {
+        if (error?.code === 'ENOENT') return [];
+        throw error;
+      }
+      const serialized = JSON.stringify(await load());
+      const cutoff = Date.now() - maxAgeMs;
+      const removed = [];
+      for (const entry of entries) {
+        if (!entry.isFile()) continue;
+        const name = entry.name;
+        if (serialized.includes(`/uploads/${name}`)) continue;
+        const filePath = path.join(uploadsDir, name);
+        try {
+          const stat = await fs.stat(filePath);
+          if (stat.mtimeMs > cutoff) continue;
+          await fs.rm(filePath, { force: true });
+          removed.push(name);
+        } catch (error) {
+          if (error?.code !== 'ENOENT') {
+            console.warn(`[genisys-admin] Could not prune upload ${name}:`, error.message);
+          }
+        }
+      }
+      return removed;
     },
   };
 }

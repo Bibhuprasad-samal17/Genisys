@@ -66,32 +66,38 @@ function MemberCard({ member }) {
               <h3 className="cc-member-card__name">{member.name}</h3>
               <p className="cc-member-card__year">{member.year}</p>
             </div>
-            <div className="cc-member-card__socials">
-              <a
-                className="cc-member-card__social cc-member-card__social--linkedin"
-                href={member.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${member.name} on LinkedIn`}
-                title={`${member.name} on LinkedIn`}
-                data-social="linkedin"
-                onPointerDown={(event) => event.stopPropagation()}
-              >
-                {LINKEDIN_ICON}
-              </a>
-              <a
-                className="cc-member-card__social cc-member-card__social--whatsapp"
-                href={member.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Chat with ${member.name} on WhatsApp`}
-                title={`Chat with ${member.name} on WhatsApp`}
-                data-social="whatsapp"
-                onPointerDown={(event) => event.stopPropagation()}
-              >
-                {WHATSAPP_ICON}
-              </a>
-            </div>
+            {member.linkedin || member.whatsapp ? (
+              <div className="cc-member-card__socials">
+                {member.linkedin ? (
+                  <a
+                    className="cc-member-card__social cc-member-card__social--linkedin"
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${member.name} on LinkedIn`}
+                    title={`${member.name} on LinkedIn`}
+                    data-social="linkedin"
+                    onPointerDown={(event) => event.stopPropagation()}
+                  >
+                    {LINKEDIN_ICON}
+                  </a>
+                ) : null}
+                {member.whatsapp ? (
+                  <a
+                    className="cc-member-card__social cc-member-card__social--whatsapp"
+                    href={member.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Chat with ${member.name} on WhatsApp`}
+                    title={`Chat with ${member.name} on WhatsApp`}
+                    data-social="whatsapp"
+                    onPointerDown={(event) => event.stopPropagation()}
+                  >
+                    {WHATSAPP_ICON}
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
       </ReflectiveCard>
@@ -100,25 +106,30 @@ function MemberCard({ member }) {
 }
 
 function MembersGrid({ members }) {
-  const leads = members.filter((member) => positionKey(member.position) === 'lead').slice(0, 2);
-  const leadNames = new Set(leads.map((member) => member.name));
-  const coordinators = members.filter(
-    (member) => positionKey(member.position) === 'coordinator' && !leadNames.has(member.name)
+  const indexed = members.map((member, index) => ({
+    member,
+    index,
+    role: positionKey(member.position),
+  }));
+  const leads = indexed.filter((entry) => entry.role === 'lead').slice(0, 2);
+  const leadIndexes = new Set(leads.map((entry) => entry.index));
+  const coordinators = indexed.filter(
+    (entry) => entry.role === 'coordinator' && !leadIndexes.has(entry.index)
   );
-  const rest = members.filter(
-    (member) => !leadNames.has(member.name) && positionKey(member.position) !== 'coordinator'
+  const rest = indexed.filter(
+    (entry) => entry.role !== 'coordinator' && !leadIndexes.has(entry.index)
   );
 
   return (
     <div className="cc-team">
       <div className="cc-team__leads" role="list" aria-label="Team leads">
-        {leads.map((member) => (
-          <MemberCard key={member.name} member={member} />
+        {leads.map(({ member, index }) => (
+          <MemberCard key={`lead-${index}-${member.name}`} member={member} />
         ))}
       </div>
       <div className="cc-team__members" role="list" aria-label="Team coordinators and members">
-        {[...coordinators, ...rest].map((member) => (
-          <MemberCard key={member.name} member={member} />
+        {[...coordinators, ...rest].map(({ member, index }) => (
+          <MemberCard key={`member-${index}-${member.name}`} member={member} />
         ))}
       </div>
     </div>

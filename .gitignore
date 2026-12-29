@@ -12,6 +12,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.log
 
 # Runtime admin content and uploaded images (seeded from src/data/site.js)
 /data/

@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createContentStore, ValidationError } from './contentStore.js';
+import { BASE_SECURITY_HEADERS } from './headers.js';
 
 const COOKIE_NAME = 'genisys_admin_session';
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
@@ -9,6 +10,9 @@ const LOGIN_WINDOW_MS = 10 * 60 * 1000;
 const LOGIN_MAX_ATTEMPTS = 8;
 const MAX_JSON_BYTES = 1024 * 1024;
 const MAX_UPLOAD_BYTES = 6 * 1024 * 1024;
+const DEFAULT_USERNAME = 'admin';
+const DEFAULT_PASSWORD = 'Genisys@2026';
+const SESSION_SWEEP_INTERVAL_MS = 60 * 1000;
 
 const MIME_TYPES = {
   '.png': 'image/png',
@@ -30,16 +34,16 @@ class HttpError extends Error {
 function sendJson(res, status, payload, headers = {}) {
   const body = JSON.stringify(payload);
   res.writeHead(status, {
+    ...BASE_SECURITY_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
-    'X-Content-Type-Options': 'nosniff',
     ...headers,
   });
   res.end(body);
 }
 
 function parseCookies(header) {
-  const cookies = {};
+  const cookies = Object.create(null);
   for (const part of String(header || '').split(';')) {
     const index = part.indexOf('=');
     if (index === -1) continue;
@@ -131,18 +135,58 @@ function detectImage(buffer) {
   return null;
 }
 
+function firstHeaderValue(req, name) {
+  const raw = req.headers[name];
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return String(value || '').split(',')[0].trim();
+}
+
+function normalizeIp(value) {
+  let ip = String(value || '').trim();
+  if (ip.startsWith('::ffff:')) ip = ip.slice(7);
+  return ip.slice(0, 100);
+}
+
 export function createApiHandler({
   rootDir = process.cwd(),
-  username = process.env.ADMIN_USERNAME || 'admin',
-  password = process.env.ADMIN_PASSWORD || 'Genisys@2026',
+  username = process.env.ADMIN_USERNAME || DEFAULT_USERNAME,
+  password = process.env.ADMIN_PASSWORD || DEFAULT_PASSWORD,
   dataDir = process.env.GENISYS_DATA_DIR || path.join(rootDir, 'data'),
+  trustProxy = process.env.TRUST_PROXY === '1' || process.env.TRUST_PROXY === 'true',
+  enforceProduction = false,
 } = {}) {
+  const effectiveUsername = username || DEFAULT_USERNAME;
+  const effectivePassword = password || DEFAULT_PASSWORD;
+
+  if (
+    enforceProduction &&
+    (!effectivePassword || effectivePassword === DEFAULT_PASSWORD)
+  ) {
+    throw new Error(
+      '[genisys-admin] ADMIN_PASSWORD must be set to a non-default value when NODE_ENV=production.'
+    );
+  }
+  if (!effectivePassword || effectivePassword === DEFAULT_PASSWORD) {
+    console.warn('[genisys-admin] Using the default admin password. Set ADMIN_PASSWORD in .env before exposing the site publicly.');
+  }
+
   const store = createContentStore({ dataDir });
   const sessions = new Map();
   const loginAttempts = new Map();
+  let lastSessionSweep = 0;
 
-  if (!process.env.ADMIN_PASSWORD && process.env.NODE_ENV === 'production') {
-    console.warn('[genisys-admin] ADMIN_PASSWORD is not set; using the default password. Set ADMIN_PASSWORD before deploying.');
+  function sweepSessions(now = Date.now()) {
+    if (now - lastSessionSweep < SESSION_SWEEP_INTERVAL_MS && sessions.size < 100) return;
+    lastSessionSweep = now;
+    for (const [token, session] of sessions) {
+      if (session.expiresAt <= now) sessions.delete(token);
+    }
+  }
+
+  function pruneLoginAttempts(now = Date.now()) {
+    for (const [key, record] of loginAttempts) {
+      if (record.resetAt <= now) loginAttempts.delete(key);
+    }
   }
 
   function getSession(req) {
@@ -151,23 +195,28 @@ export function createApiHandler({
     if (!token) return null;
     const session = sessions.get(token);
     if (!session) return null;
-    if (session.expiresAt <= Date.now()) {
+    const now = Date.now();
+    if (session.expiresAt <= now) {
       sessions.delete(token);
       return null;
     }
+    sweepSessions(now);
     return { token, ...session };
   }
 
+  function isSecureRequest(req) {
+    if (req.socket?.encrypted) return true;
+    return trustProxy && firstHeaderValue(req, 'x-forwarded-proto').toLowerCase() === 'https';
+  }
+
   function sessionCookie(req, token, maxAgeSeconds) {
-    const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
-    const secure = Boolean(req.socket?.encrypted) || forwardedProto === 'https';
     return [
       `${COOKIE_NAME}=${encodeURIComponent(token)}`,
       'HttpOnly',
       'SameSite=Strict',
       'Path=/',
       `Max-Age=${maxAgeSeconds}`,
-      ...(secure ? ['Secure'] : []),
+      ...(isSecureRequest(req) ? ['Secure'] : []),
     ].join('; ');
   }
 
@@ -177,8 +226,27 @@ export function createApiHandler({
     return session;
   }
 
+  function assertSameOrigin(req) {
+    const origin = req.headers.origin;
+    if (!origin) return;
+    let originHost;
+    try {
+      const parsed = new URL(String(origin));
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') throw new Error('Unsupported origin');
+      originHost = parsed.host;
+    } catch {
+      throw new HttpError(403, 'Request origin could not be verified.');
+    }
+    const forwardedHost = trustProxy ? firstHeaderValue(req, 'x-forwarded-host') : '';
+    const expectedHost = forwardedHost || String(req.headers.host || '').trim();
+    if (!expectedHost || originHost.toLowerCase() !== expectedHost.toLowerCase()) {
+      throw new HttpError(403, 'Request origin could not be verified.');
+    }
+  }
+
   function requireMutation(req) {
     const session = requireAuth(req);
+    assertSameOrigin(req);
     if (String(req.headers['x-requested-with'] || '').toLowerCase() !== 'admin') {
       throw new HttpError(403, 'Request origin could not be verified.');
     }
@@ -186,19 +254,26 @@ export function createApiHandler({
   }
 
   function clientKey(req) {
-    return req.socket?.remoteAddress || 'unknown';
+    let ip = normalizeIp(req.socket?.remoteAddress || '');
+    if (trustProxy) {
+      const forwarded = firstHeaderValue(req, 'x-forwarded-for');
+      if (forwarded) ip = normalizeIp(forwarded);
+    }
+    return ip || 'unknown';
   }
 
   function checkLoginLimit(req) {
+    const now = Date.now();
+    if (loginAttempts.size > 200) pruneLoginAttempts(now);
     const key = clientKey(req);
     const record = loginAttempts.get(key);
     if (!record) return;
-    if (record.resetAt <= Date.now()) {
+    if (record.resetAt <= now) {
       loginAttempts.delete(key);
       return;
     }
     if (record.count >= LOGIN_MAX_ATTEMPTS) {
-      const retryAfter = Math.max(1, Math.ceil((record.resetAt - Date.now()) / 1000));
+      const retryAfter = Math.max(1, Math.ceil((record.resetAt - now) / 1000));
       throw new HttpError(429, `Too many sign-in attempts. Try again in ${Math.ceil(retryAfter / 60)} minute(s).`, {
         'Retry-After': String(retryAfter),
       });
@@ -239,11 +314,12 @@ export function createApiHandler({
 
     if (pathname === '/api/auth/login' && method === 'POST') {
       checkLoginLimit(req);
+      assertSameOrigin(req);
       const body = await readJson(req, 16 * 1024);
       const suppliedUser = typeof body.username === 'string' ? body.username.trim() : '';
       const suppliedPass = typeof body.password === 'string' ? body.password : '';
-      const userMatches = suppliedUser.length > 0 && safeEqual(suppliedUser, username);
-      const passwordMatches = suppliedPass.length > 0 && safeEqual(suppliedPass, password);
+      const userMatches = suppliedUser.length > 0 && safeEqual(suppliedUser, effectiveUsername);
+      const passwordMatches = suppliedPass.length > 0 && safeEqual(suppliedPass, effectivePassword);
 
       if (!userMatches || !passwordMatches) {
         recordFailedLogin(req);
@@ -251,13 +327,16 @@ export function createApiHandler({
       }
 
       loginAttempts.delete(clientKey(req));
+      const previousToken = parseCookies(req.headers.cookie)[COOKIE_NAME];
+      if (previousToken) sessions.delete(previousToken);
+      sweepSessions();
       const token = crypto.randomBytes(32).toString('hex');
       const expiresAt = Date.now() + SESSION_TTL_MS;
-      sessions.set(token, { username, expiresAt });
+      sessions.set(token, { username: effectiveUsername, expiresAt });
       sendJson(
         res,
         200,
-        { authenticated: true, user: { username }, expiresAt },
+        { authenticated: true, user: { username: effectiveUsername }, expiresAt },
         { 'Set-Cookie': sessionCookie(req, token, Math.floor(SESSION_TTL_MS / 1000)) }
       );
       return;
@@ -278,6 +357,9 @@ export function createApiHandler({
       const body = await readJson(req);
       if (!Array.isArray(body.items)) throw new HttpError(400, 'Expected an items array.');
       const updated = await store.updateResource(resource, body.items);
+      store.pruneUnusedUploads().catch((error) => {
+        console.warn('[genisys-admin] Could not clean up unused uploads:', error.message);
+      });
       sendJson(res, 200, updated);
       return;
     }
@@ -339,10 +421,10 @@ export function createApiHandler({
       throw error;
     }
     res.writeHead(200, {
+      ...BASE_SECURITY_HEADERS,
       'Content-Type': mime,
       'Content-Length': buffer.length,
       'Cache-Control': 'public, max-age=31536000, immutable',
-      'X-Content-Type-Options': 'nosniff',
     });
     if (method === 'HEAD') res.end();
     else res.end(buffer);

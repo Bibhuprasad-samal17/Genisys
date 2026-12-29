@@ -95,7 +95,7 @@ function navLinksHTML(activePath) {
 function desktopHeaderHTML(activePath) {
   return `<header id="cc-desktop-header" class="fixed top-0 left-0 right-0 z-50 pt-4 px-4 md:px-5 hidden md:block" style="opacity: 1; transform: none;">
   <div class="max-w-6xl mx-auto relative">
-    <nav class="relative isolate flex items-center justify-between gap-2 w-full transition-all duration-500 p-0 overflow-visible border-transparent bg-transparent backdrop-blur-none shadow-none">
+    <nav aria-label="Primary navigation" class="relative isolate flex items-center justify-between gap-2 w-full transition-all duration-500 p-0 overflow-visible border-transparent bg-transparent backdrop-blur-none shadow-none">
       <a class="nav-link relative z-10 flex items-center gap-1.5 lg:gap-2 group shrink-0 transition-all duration-500 rounded-full border px-2.5 py-1 lg:px-3.5 xl:px-4 backdrop-blur-[12px] border-site-400/20 bg-[#17153b]/85 shadow-[0_4px_16px_rgba(0,0,0,0.2)]" href="/">
         <div class="relative w-8 h-8 lg:w-9 lg:h-9 shrink-0">
           <img alt="Genisys" fetchpriority="high" loading="eager" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="/images/branding/genisys-mark.png" />
@@ -149,7 +149,7 @@ function mobileMenuHTML() {
           </span>
         </button>
       </header>
-      <aside id="staggered-menu-panel" class="staggered-menu-panel absolute top-0 right-0 h-full flex flex-col justify-between p-[5em_1.5em_1.5em_1.5em] overflow-y-auto z-10 backdrop-blur-[20px] pointer-events-auto" aria-hidden="true">
+      <aside id="staggered-menu-panel" class="staggered-menu-panel absolute top-0 right-0 h-full flex flex-col justify-between p-[5em_1.5em_1.5em_1.5em] overflow-y-auto z-10 backdrop-blur-[20px] pointer-events-auto" aria-label="Site menu" aria-hidden="true" inert>
         <div class="sm-panel-inner flex-1 flex flex-col justify-center">
           <ul class="sm-panel-list list-none m-0 p-0 flex flex-col gap-2" role="list" data-numbering="true">${items}</ul>
         </div>
@@ -481,7 +481,9 @@ function markdownToHtml(markdown) {
 
     const heading = line.match(/^(#{1,6})\s+(.*)$/);
     if (heading) {
-      const level = Math.min(6, heading[1].length);
+      // The event page already renders the event title as the page's h1, so
+      // shift markdown headings down one level to keep a single h1 per page.
+      const level = Math.min(6, heading[1].length + 1);
       html.push(`<h${level}>${inlineMarkdown(heading[2].trim())}</h${level}>`);
       i++;
       continue;
@@ -792,7 +794,8 @@ let toastTimer = 0;
 let siteBgCleanup = null;
 
 function renderShell() {
-  app.innerHTML = `${desktopHeaderHTML('/')}
+  app.innerHTML = `<a class="cc-skip-link" href="#cc-route">Skip to main content</a>
+${desktopHeaderHTML('/')}
 ${mobileMenuHTML()}
 <div id="cc-site-bg" class="cc-site-bg" aria-hidden="true">
   <div id="cc-shape-grid"></div>
@@ -805,7 +808,7 @@ ${mobileMenuHTML()}
   </div>
 </div>
 <div id="cc-hud" class="pointer-events-none fixed inset-x-0 bottom-6 z-40 flex flex-col items-center gap-3 px-4"></div>
-<div id="cc-route"></div>`;
+<div id="cc-route" tabindex="-1"></div>`;
 }
 
 function normalizePath(path) {
@@ -896,15 +899,39 @@ function renderRoute(path) {
   });
 }
 
-function navigate(path, { push = true } = {}) {
-  const target = normalizePath(path);
+function focusRouteHeading() {
+  const routeRoot = document.getElementById('cc-route');
+  if (!routeRoot) return;
+  const heading = routeRoot.querySelector('h1') || routeRoot.querySelector('h2');
+  if (!heading) return;
+  heading.setAttribute('tabindex', '-1');
+  heading.focus({ preventScroll: true });
+}
+
+function navigate(rawPath, { push = true, focus = false } = {}) {
+  let parsed;
+  try {
+    parsed = new URL(rawPath || '/', location.origin);
+  } catch {
+    parsed = new URL('/', location.origin);
+  }
+  const target = normalizePath(parsed.pathname);
   if (exploring) exitExplore();
   if (menuOpen) setMenu(false);
-  if (target !== location.pathname) {
-    if (push) history.pushState({}, '', target);
-    else history.replaceState({}, '', target);
+  const nextUrl = `${target}${parsed.search}${parsed.hash}`;
+  const currentUrl = `${location.pathname}${location.search}${location.hash}`;
+  if (nextUrl !== currentUrl) {
+    if (push) history.pushState({}, '', nextUrl);
+    else history.replaceState({}, '', nextUrl);
   }
   renderRoute(target);
+  if (parsed.hash) {
+    const id = decodeURIComponent(parsed.hash.slice(1));
+    const anchor = id ? document.getElementById(id) : null;
+    if (anchor) anchor.scrollIntoView();
+  } else if (focus) {
+    focusRouteHeading();
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -916,14 +943,26 @@ function setMenu(open) {
   const toggle = document.getElementById('cc-menu-toggle');
   const panel = document.getElementById('staggered-menu-panel');
   if (!wrapper || !toggle || !panel) return;
+  const wasOpen = menuOpen;
   menuOpen = !!open;
   wrapper.classList.toggle('is-open', menuOpen);
   toggle.classList.toggle('is-open', menuOpen);
   toggle.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
   toggle.setAttribute('aria-label', menuOpen ? 'Close menu' : 'Open menu');
   panel.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
+  panel.inert = !menuOpen;
   document.documentElement.classList.toggle('cc-menu-open', menuOpen);
   document.body.classList.toggle('cc-menu-open', menuOpen);
+  if (menuOpen && !wasOpen) {
+    const firstLink = panel.querySelector('a[href], button');
+    if (firstLink) {
+      window.setTimeout(() => {
+        if (menuOpen) firstLink.focus({ preventScroll: true });
+      }, 80);
+    }
+  } else if (!menuOpen && wasOpen && panel.contains(document.activeElement)) {
+    toggle.focus({ preventScroll: true });
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1136,9 +1175,16 @@ function onDocumentClick(e) {
     return;
   }
   if (targetUrl.origin !== location.origin) return;
+  if (
+    targetUrl.pathname === location.pathname &&
+    targetUrl.search === location.search &&
+    targetUrl.hash
+  ) {
+    return;
+  }
 
   e.preventDefault();
-  navigate(targetUrl.pathname);
+  navigate(`${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`, { focus: true });
 }
 
 function onDocumentKeyDown(e) {
