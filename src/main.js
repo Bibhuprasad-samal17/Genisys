@@ -269,7 +269,7 @@ function footerHTML() {
     <div class="h-px w-full mt-9 md:mt-12 mb-8" style="background:var(--gradient-separator)"></div>
     <div class="flex flex-col sm:flex-row justify-between items-center gap-5">
       <span class="font-artistic text-[10px] sm:text-xs font-semibold tracking-[0.05em] uppercase text-white/40 text-center">Genisys — The Web and Coding Society of Sambalpur University Institute Of Information Technology © 2026</span>
-      <div class="font-artistic text-[9px] sm:text-[11px] font-semibold tracking-[0.03em] uppercase flex w-full sm:w-auto items-center gap-y-1.5 gap-x-0.5 flex-wrap justify-center">
+      <div class="font-artistic text-[10px] sm:text-[11px] font-semibold tracking-[0.03em] uppercase flex w-full sm:w-auto items-center gap-y-1.5 gap-x-0.5 flex-wrap justify-center">
         <span class="text-site-500/70 mr-1">Build by</span>${contributors}
       </div>
     </div>
@@ -974,12 +974,12 @@ function hudHTML() {
     `<kbd class="min-w-[1.5rem] rounded-md border border-white/15 bg-white/[0.07] px-1.5 py-0.5 text-center font-mono text-[10px] font-semibold uppercase leading-4 text-white/85">${label}</kbd>`;
 
   return `<div class="cc-hud-pill flex items-center gap-4 rounded-full border border-white/10 bg-[#17153b]/85 py-2 pl-4 pr-5 shadow-2xl shadow-black/40 backdrop-blur-md">
-    <span class="flex items-center gap-2 font-mono text-[11px] font-medium text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>canvas</span>
-    <span class="h-4 w-px bg-white/15"></span>
-    <span class="flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('drag')}</span>pan</span>
-    <span class="flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('W')}${kbd('A')}${kbd('S')}${kbd('D')}</span>move</span>
-    <span class="flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('Q')}${kbd('E')}</span>up / down</span>
-    <span class="flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('scroll')}</span>zoom</span>
+    <span class="cc-hud-item flex items-center gap-2 font-mono text-[11px] font-medium text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>canvas</span>
+    <span class="cc-hud-sep h-4 w-px bg-white/15"></span>
+    <span class="cc-hud-item flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('drag')}</span>pan</span>
+    <span class="cc-hud-item cc-hud-keys flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('W')}${kbd('A')}${kbd('S')}${kbd('D')}</span>move</span>
+    <span class="cc-hud-item cc-hud-keys flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('Q')}${kbd('E')}</span>up / down</span>
+    <span class="cc-hud-item flex items-center gap-2 font-sans text-xs text-white/50"><span class="flex items-center gap-1">${kbd('scroll')}</span>zoom</span>
   </div>
   <button type="button" id="cc-exit-explore" aria-label="Exit explore mode" class="cc-hud-exit pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-[#17153b]/85 px-4 font-sans text-sm font-medium text-white shadow-2xl shadow-black/40 backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/10">${ICONS.x}Exit<span class="font-mono text-[10px] text-white/40">esc</span></button>`;
 }
@@ -1306,6 +1306,8 @@ function updateHeroScroll() {
   if (currentPath !== '/' || exploring) return;
   const wrap = document.getElementById('cc-hero-scroll');
   const heroInner = document.getElementById('cc-hero-inner');
+  const heroControls = document.getElementById('cc-hero-controls');
+  const skipBtn = document.getElementById('cc-skip-hero');
   const progressFill = document.getElementById('cc-hero-progress-fill');
   const scrollHint = document.getElementById('cc-hero-scroll-hint');
   if (!wrap || !heroInner) return;
@@ -1321,6 +1323,16 @@ function updateHeroScroll() {
   heroInner.style.pointerEvents = fade > 0.5 ? 'none' : '';
   const ctas = heroInner.querySelector('.cc-hero-enter--ctas');
   if (ctas) ctas.style.pointerEvents = fade > 0.5 ? 'none' : 'auto';
+
+  // Fade the bottom controls out just before the hero hands off to the events
+  // section so they never drift over the fixed header or page content.
+  const exitFade = Math.min(1, Math.max(0, (progress - 0.92) / 0.08));
+  const controlOpacity = String(1 - exitFade);
+  for (const el of [heroControls, skipBtn]) {
+    if (!el) continue;
+    el.style.opacity = controlOpacity;
+    el.style.pointerEvents = exitFade > 0.5 ? 'none' : '';
+  }
 
   if (progressFill) progressFill.style.width = `${(progress * 100).toFixed(1)}%`;
   if (scrollHint) {

@@ -325,7 +325,7 @@ html[data-theme='blue'] {
   position: relative;
   color: rgba(255, 255, 255, 0.9);
   font-weight: 600;
-  font-size: 2rem;
+  font-size: clamp(1.55rem, 8.2vw, 2rem);
   cursor: pointer;
   line-height: 1.3;
   letter-spacing: -0.5px;
@@ -1196,6 +1196,9 @@ body.cc-explore-open {
 .cc-btn-ghost {
   cursor: pointer;
   text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
 }
 .cc-btn-primary {
   justify-content: center;
@@ -1304,9 +1307,9 @@ body.cc-explore-open {
   -webkit-backdrop-filter: blur(8px);
   color: #e8d8f0;
   font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: clamp(0.5rem, 2.3cqw, 0.64rem);
+  font-size: clamp(0.64rem, 2.3cqw, 0.68rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.09em;
   line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1367,7 +1370,7 @@ body.cc-explore-open {
 .cc-member-card__year {
   margin: 0.35rem 0 0;
   font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: clamp(0.56rem, 2.8cqw, 0.7rem);
+  font-size: clamp(0.66rem, 2.8cqw, 0.74rem);
   line-height: 1.4;
   letter-spacing: 0.04em;
   color: rgba(234, 220, 242, 0.62);
@@ -1382,8 +1385,8 @@ body.cc-explore-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: clamp(2rem, 10.5cqw, 2.65rem);
-  height: clamp(2rem, 10.5cqw, 2.65rem);
+  width: clamp(2.5rem, 10.5cqw, 2.65rem);
+  height: clamp(2.5rem, 10.5cqw, 2.65rem);
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(23, 21, 59, 0.62);
@@ -1454,11 +1457,11 @@ body.cc-explore-open {
     gap: 0.4rem;
   }
   .cc-member-card__social {
-    width: 1.9rem;
-    height: 1.9rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
   .cc-member-card__year {
-    font-size: 0.54rem;
+    font-size: 0.66rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1536,7 +1539,7 @@ body.cc-explore-open {
   border: 1px solid rgba(200, 172, 214, 0.3);
   background: rgba(200, 172, 214, 0.1);
   color: #e8d8f0;
-  font-size: clamp(0.58rem, 0.8vw, 0.78rem);
+  font-size: clamp(0.64rem, 0.8vw, 0.78rem);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1576,7 +1579,7 @@ body.cc-explore-open {
   color: #c8acd6;
 }
 .cc-project-card__period {
-  font-size: clamp(0.62rem, 0.85vw, 0.8rem);
+  font-size: clamp(0.65rem, 0.85vw, 0.8rem);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1661,7 +1664,7 @@ body.cc-explore-open {
 }
 .cc-meta-label {
   font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 0.6rem;
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1987,5 +1990,306 @@ textarea.cc-input {
   .cc-hero-inner,
   .cc-main-transition {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Mobile / tablet responsive polish                                  */
+/* ------------------------------------------------------------------ */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Skip link: keep it out of flow (it otherwise offsets the whole page
+   by ~24px) and reveal it only when keyboard-focused. */
+.cc-skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgba(200, 172, 214, 0.6);
+  border-radius: 0.85rem;
+  background: #17153b;
+  color: #fff;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transform: translateY(calc(-100% - 1.25rem));
+  transition: transform 0.2s ease;
+}
+.cc-skip-link:focus,
+.cc-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #c8acd6;
+  outline-offset: 2px;
+}
+
+/* Keep the TechText canvas inside narrow / mid-width columns instead of
+   letting its 5% alignment offset bleed past the page padding. */
+@media (max-width: 639px) {
+  .cc-tech-heading--left {
+    margin-left: max(-4.8%, -1.25rem);
+  }
+}
+
+/* Hero bottom controls: proper right anchoring, safe areas, and touch size. */
+#cc-hero-controls {
+  bottom: 1.5rem;
+  transition: opacity 0.25s ease;
+}
+#cc-skip-hero {
+  left: auto;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  min-height: 2.75rem;
+  transition: opacity 0.25s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+#cc-hero-controls.opacity-0,
+#cc-skip-hero.opacity-0 {
+  opacity: 0 !important;
+}
+#cc-explore-btn {
+  min-height: 2.75rem;
+}
+.cc-hero-enter--logo > p {
+  font-size: clamp(0.66rem, 2.6vw, 0.75rem);
+}
+.cc-hero-enter--logo h1 {
+  font-size: clamp(1.5rem, 5.6vw, 4rem);
+}
+@media (min-width: 640px) {
+  #cc-skip-hero {
+    right: 2rem;
+  }
+  .cc-hero-enter--logo > p {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 640px) {
+  #cc-hero-controls {
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  #cc-skip-hero {
+    right: max(0.9rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    height: 2.75rem;
+    padding-inline: 0.9rem;
+  }
+  #cc-explore-btn {
+    gap: 0.6rem;
+    padding: 0.55rem 1rem;
+  }
+}
+@media (max-width: 400px) {
+  /* Drop the decorative scroll progress bar on compact phones so the
+     explore and skip controls fit side by side without colliding. */
+  #cc-hero-controls > button > span:last-child {
+    display: none;
+  }
+  #cc-explore-btn {
+    gap: 0.45rem;
+    padding-inline: 0.8rem;
+  }
+  #cc-hero-scroll-hint {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  #cc-skip-hero {
+    padding-inline: 0.8rem;
+  }
+  #cc-skip-hero > span {
+    display: none;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #cc-hero-scroll {
+    height: 240svh;
+  }
+  .cc-hero-enter--logo {
+    margin-bottom: 0.75rem;
+  }
+  .cc-hero-enter--logo > div:first-child {
+    width: clamp(5.5rem, 26vh, 11rem) !important;
+  }
+  .cc-hero-enter--logo p {
+    margin-top: 0.35rem;
+  }
+  .cc-hero-enter--logo h1 {
+    margin-top: 0.25rem;
+    font-size: clamp(1.25rem, 5.6vw, 2.5rem) !important;
+  }
+  .cc-hero-enter--desc {
+    max-width: 34rem;
+    padding-inline: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  #cc-hero-controls,
+  #cc-skip-hero {
+    bottom: 0.75rem;
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  .cc-hero-enter--logo {
+    margin-bottom: 0.5rem;
+  }
+  .cc-hero-enter--logo > div:first-child {
+    width: clamp(4rem, 21vh, 7rem) !important;
+  }
+  .cc-hero-enter--logo h1 {
+    font-size: clamp(1.15rem, 5vw, 2rem) !important;
+  }
+}
+@media (max-height: 340px) and (orientation: landscape) {
+  .cc-hero-enter--logo {
+    margin-bottom: 0.4rem;
+  }
+  .cc-hero-enter--logo > div:first-child {
+    width: clamp(3.5rem, 18vh, 6.5rem) !important;
+  }
+  .cc-hero-enter--desc {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+}
+
+/* Touch targets in persistent chrome and content links. */
+a.nav-link.shrink-0 {
+  min-height: 2.75rem;
+}
+#cc-route footer a.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.cc-back-link {
+  min-height: 2.75rem;
+  margin-bottom: 1rem;
+}
+.cc-meta-label {
+  font-size: 0.66rem;
+}
+.cc-meta-value {
+  line-height: 1.7;
+}
+
+/* Tablet / collapsed pill navigation. */
+@media (max-width: 1023px) {
+  #cc-route footer {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+  #cc-desktop-header a[href='/contact'] {
+    min-height: 2.75rem;
+  }
+  .cc-pill-nav[data-collapsed] {
+    --pn-h: 44px !important;
+  }
+  .cc-pill-nav[data-collapsed] .pill-nav__toggle {
+    width: 2.75rem !important;
+    height: 2.75rem !important;
+  }
+  .cc-pill-nav[data-collapsed] .pill-nav__row {
+    min-height: 2.75rem;
+  }
+  .cc-pill-nav[data-collapsed] .pill-nav__panel {
+    max-height: calc(100dvh - 3rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Explore-mode HUD: keep the controls within the viewport and hide
+   keyboard-only hints on touch/narrow screens. */
+#cc-hud {
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+.cc-hud-pill {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#cc-exit-explore {
+  min-height: 2.75rem;
+}
+@media (max-width: 640px), (hover: none) {
+  .cc-hud-keys {
+    display: none !important;
+  }
+}
+@media (max-width: 640px) {
+  #cc-hud {
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    gap: 0.6rem;
+    padding-inline: 0.75rem;
+  }
+  .cc-hud-pill {
+    gap: 0.45rem 0.55rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 1.1rem;
+  }
+  .cc-hud-sep {
+    display: none;
+  }
+}
+
+/* Contact form: 16px inputs prevent iOS focus zoom. */
+@media (max-width: 900px) {
+  .cc-contact-link {
+    min-height: 2.75rem;
+  }
+}
+@media (max-width: 640px) {
+  .cc-input {
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+  }
+  .cc-field {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+  textarea.cc-input {
+    min-height: 160px;
+  }
+  .cc-form-note {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .cc-footer-orbital__hint {
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+/* Short landscape phones: keep the full mobile menu visible without
+   forcing a scroll (the panel still scrolls if content ever exceeds it). */
+@media (max-height: 480px) {
+  .sm-scope .staggered-menu-panel {
+    padding: 4em 1.5em 0.75em;
+  }
+  .sm-scope .sm-panel-inner {
+    gap: 0.35rem;
+  }
+  .sm-scope .sm-panel-list {
+    gap: 0;
+  }
+  .sm-scope .sm-panel-item {
+    font-size: clamp(1rem, 5vh, 1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cc-hero-controls,
+  #cc-skip-hero {
+    transition: none !important;
   }
 }
